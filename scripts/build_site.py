@@ -148,7 +148,7 @@ def md_to_html(md_text):
             seen_ids[base_id] = cnt + 1
             hid = base_id if cnt == 0 else f"{base_id}-{cnt}"
             if lvl in (2, 3):
-                plain = re.sub(r"<[^>]+>", "", rendered)
+                plain = html.unescape(re.sub(r"<[^>]+>", "", rendered))
                 toc.append((lvl, hid, plain))
             anchor = f'<a class="anchor-link" href="#{hid}" title="Copy link to section">#</a>' if lvl >= 2 else ""
             out.append(f"<h{lvl} id=\"{hid}\">{rendered}{anchor}</h{lvl}>")
@@ -838,6 +838,7 @@ def run_self_checks(raids):
     for hf in html_files:
         txt = hf.read_text(encoding="utf-8")
         assert "file:///" not in txt, f"Local file:// link leaked in {hf}"
+        assert "&amp;amp;" not in txt and "&amp;#x27;" not in txt and "&amp;gt;" not in txt, f"Double-escaped HTML entity in {hf}"
         m_forb = FORBIDDEN_RE.search(txt)
         assert not m_forb, f"Forbidden term '{m_forb.group(0)}' found in {hf}"
         assert 'property="og:title"' in txt, f"Missing OpenGraph meta in {hf}"
