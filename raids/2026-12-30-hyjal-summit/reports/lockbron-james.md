@@ -1,324 +1,167 @@
-# Lockbron James — Affliction Warlock Full Hyjal Summit GCD-by-GCD Forensic Review
-
-**Report:** `zaw8bdDGL9qJThPH` (Classic+ Forever — Hyjal Summit, Zone 3002, 13/13 Cleared)  
-**Spec & Gear:** Affliction `35/11/5` | `ilvl 62` | Confirmed `Draconic Infused Emblem` Swap (`F44`) & `3/3` `Potion of Elemental Purging` Pre-Pots (`F7`, `F30`, `F43`) | `1` Unenchanted Slot (`Back: Arcanoweave Cloak`)  
-**Overall Output:** **89.3 Avg Boss Parse** | **885.7 Boss DPS (#2 Raid Boss DPS; 7.41% of raid boss damage)** | **792.0 Trash DPS (#1 Raid Trash DPS; 928,544 dmg)** | **0 Deaths**  
-**Wiki References:** [Classic+ Forever Warlock Affliction Wiki Brain](../../wiki/classes/warlock-affliction.html) · [Sim APLs](../../wiki/apls/README.html) · [Hyjal Boss Meta](../../wiki/bosses/hyjal-summit.html) · [Consumables & Enchants](../../wiki/mechanics/consumables-and-enchants.html) · [Forever Global Mechanics](../../wiki/mechanics/forever-global-mechanics.html)
-
-> **Officer Verdict:** Three `99` parses, a `98` on Nythus, `#1` Trash DPS in the raid by a comfortable margin, zero deaths, and zero cancelled boss casts — you clearly know how to push buttons, pre-pot `Potion of Elemental Purging`, and swap `Draconic Infused Emblem` when it counts. Which makes it doubly tragic that you also assassinated your own `Analyzing Weaknesses` trinket on **five** bosses (including vaporizing `92.4%` of it in `1.53s` on Sylvestris and letting a `1,403` `Demonic Rune` *self-crit* execute it on Ancient of Decay), stayed mounted on your Dreadsteed for the first `2.82s` of Old Gloomlurker, tapped your health bar `2.04s` into Nythus's `+1000%` mana regen `Unstable Dream`, and fed `38` GCDs of slow DoTs to disposable Wild Spirits on The Wild King. Clean up the opener discipline and stop sawing `Wrack` channels in half, and `95+` average is sitting right on the table.
-
----
-
-## Section 1: Executive Scorecard (All 13 Hyjal Bosses + ALL_TRASH_COMBINED)
-
-> **Critical Forensic Clarification on Dead Gaps:** The raw inter-cast gap pre-audit flags **`1,014.95s`** of `>2.5s` gaps across the 13 bosses (`1,643.55s` including trash). Millisecond decomposition of `casts_events` proves **`920.46s` (90.7%)** of that boss total was Lockbron **actively channeling `Wrack [1316697]` (`6.0s` channel) and `Hellfire [11684]` (`15.0s` channel)**. True non-channel dead-GCD gaps (`>2.5s`) across all 13 bosses totaled **`94.49s`** (20 gaps) — and `44.9s` of that came from boss mechanics/CC (`Dreadful Screech`, `Piercing Wail`, `Soul Rip`, `Freezing Trap`, wave spawn downtime).
-
-| Fight | Encounter | Dur | DPS | Parse | Raid Dmg % (vs Mirror) | #1 Forever (Z3002) | WCL Active | True Busy % | Naive Gap (`>2.5s`) | **TRUE Dead Gap (`>2.5s`)** | Deaths | Fight-Specific Forensic Headline |
-|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---|
-| **F1** | Bandalar, Summit Guardian | 116.50s | **1,353.3** | **99** | 8.27% (`+377.3`) | 1,471.6 (Gaudi Ftd) | 96.44% | 95.2% | 68.99s | **2.72s** (1) | 0 | Pre-summoned `Inferno` (`147.3 DPS`) + `99` parse; beat by `#1` via `6` Hellfires (`561.7`) vs `2` (`286.3`), late hard-SB (`00:00.18`), late Pot (`00:50.05`), `3/4` Nightfall expired |
-| **F7** | Ancient of Decay | 73.74s | **981.6** | **97** | 7.04% (`+201.3`) | 1,340.5 (Rahoon) | 95.87% | 95.1% | 47.29s | **0.00s** (0) | 0 | `0.00s` true gaps & `-60s` `Elemental Purging` pre-pot (`456.6` Corr avg!); `-60s` timing locked Spellblasting to `01:01.33`, and `00:17.48` **`Demonic Rune` self-crit (`1,403`) killed `AW` at `12.12s`** |
-| **F9** | Time-Lost Battalion | 149.28s | **687.4** | **86** | 6.43% (`+173.0`) | 920.7 | 94.60% | 95.9% | 56.74s | **2.76s** (1) | 0 | `2/2` Pots (`35.75%`), `100%` Corr; worst Wrack avg (`2.78 h/c`, `00:14.62` clipped at `0.89s` by Demonic Rune), `2` Nightfalls expired, `8` Life Taps |
-| **F14** | Sylvestris & Stormwraith | 148.34s | **956.9** | **99** | 7.17% (`+221.0`) | 1,131.6 | 96.63% | 96.6% | 74.76s | **0.00s** (0) | 0 | Elite `99` parse, `0.00s` true gaps, `95%+` on all 3 DoTs, `2/2` Pots; **`00:06.75` SB crit killed `Analyzing Weaknesses` at `1.53s/20.0s` (`92.4%` wasted!)** |
-| **F20** | Priestess of the Eclipse | 95.70s | **769.8** | **88** | 6.36% (`+181.2`) | 1,210.9 | 94.84% | 91.5% | 59.79s | **10.35s** (3) | 0 | Three `3.37–3.58s` zero-cast gaps dodging `Collapsing Star`/`Lunar Mark`; late post-pull hard-cast SB (`00:00.05–00:02.99`), `9/14` Wracks clipped |
-| **F24** | The Restoration of Ala'ro | 224.05s | **575.3** | **69** | 6.80% (`+214.6`) | 1,049.4 | **82.79%** | **84.2%** | 96.84s | **36.96s** (8) | 0 | **`00:00–00:05.78` pull AFK**, `SL` on wrong Huntress before `Wrack`, held Pot/AW/Amp to `02:29` (missed opener Pot + Rune #2), **`17` Life Taps**, SB killed AW at `6.97s` |
-| **F27** | Tracker Stillwind | 130.87s | **812.9** | **91** | 6.59% (`+157.9`) | 1,142.6 | 97.49% | 93.8% | 75.66s | **3.93s** (1) | 0 | Clean pre-cast SB (`00:01.58`) & `3/3` Nightfall; `Freezing Trap` gap (`01:06.13`), `00:12.29` SB killed AW at `6.91s`, `Siphon Life` clipped w/ `22.47s` left |
-| **F30** | Old Gloomlurker | 123.24s | **1,002.4** | **99** | 7.24% (`+271.0`) | 1,286.0 | 95.25% | 94.7% | 69.03s | **2.83s** (1) | 0 | Third `99` parse, `100%` `Elemental Purging` (cast on `F28`), best Wrack (`3.93 h/c`), `4/4` NF; **sat mounted on `Dreadsteed` for `2.82s` at pull**, `Amp` lost to `F29` reset |
-| **F36** | Gharalis the Abyssal | 89.71s | **664.8** | **60** | 6.01% (`+92.1`) | 1,049.7 | 95.12% | **83.3%** | 53.24s | **10.23s** (1) | 0 | Worst parse: raid-wide `01:20.03` `Piercing Wail` (`8s` CC) ate held `00:57.30` Pot, `8.6%` Wrack crit, `3` resists, `SL` clipped (`22.67s` left), `Infallible Mind` died |
-| **F41** | Kathris the Haunted | 133.81s | **772.8** | **90** | 7.18% (`+117.2`) | 1,114.9 | 96.83% | 90.1% | 83.26s | **10.83s** (2) | 0 | **Best opener (`A`)** — dumped SB *before* `AW` (`20.00s`); both gaps (`5.19s`, `5.64s`) are `Soul Tether`/`Soul Rip` (`5.0s` CC x2); `0%` `Infallible Mind`, `2/7` NF expired |
-| **F43** | Council of Thorns | 251.94s | **1,138.9** | **93** | **9.50%** (`+895.6*`) | 1,814.0 (Pao Omega) | **99.03%** | 95.8% | 111.56s | **2.60s** (1) | 0 | Monster `286.9k` dmg (`584.1` Hellfire, `3` `BoD` = `21.6k`, `88.4%` `Elemental Purging`); **`0` `Amplify Curse`**, opened into Barkskinned Sendariel, Pot #1 held to `01:00.12`, **`23` LT** |
-| **F44** | Nythus the Dreambound | 222.24s | **983.4** | **98** | 8.29% (`+236.3`) | 1,209.0 | 98.19% | **97.5%** | 139.45s | **0.00s** (0) | 0 | Peak mechanical play (`97.5%` busy, `0.00s` gaps, **`Draconic Infused Emblem` swap** `17.99%` `+70` SP, `2/2` Pots/Runes); SB killed AW at `7.25s`, `Life Tap` inside `Unstable Dream` (`00:57.87`) |
-| **F46** | The Wild King | 220.13s | **807.0** | **92** | 6.62% (`+70.3`) | 1,085.6 (Toxicfluid) | **99.03%** | 92.3% | 78.34s | **11.29s** (1) | 0 | `11.29s` gap = `10.0s` `Dreadful Screech` Fear (`0.07s` recovery!); **`-175 DPS` on Wrack vs `#1`** from wasting `38` GCDs on Wild Spirits, hard-cast `Inferno` (`00:00.10`), `1/2` Pots, **`16` LT** |
-| **ALL** | **13 Bosses Combined** | **1,979.54s** | **885.7** | **89.3** | **7.41%** (`+280.1`) | — | **95.5%** | **93.2%** | **1,014.95s** | **94.49s** (20) | **0** | **#2 Raid Boss DPS**; `214c/702h` Wrack (`3.28 h/c`), `58/71` Nightfall (`81.7%`), `97` Boss Life Taps (`12.0%` of on-GCD casts), `91.4%` Raid `Faerie Fire` (`CoR` correctly skipped) |
-| **TRASH** | **ALL_TRASH_COMBINED (25 pulls)** | **1,172.42s** | **792.0** | **#1 Raid** | **#1 Trash DPS** | — | **84.4%** | **90.1%** | **628.60s** | **85.36s** (16) | **0** | **#1 Raid Trash DPS (`928,544` dmg)**: `31` Hellfires (`320.3k`), `158` Corruptions (`308.8k`), `26` Oils (`15.6k`); `0.00s` true gaps on `14/25` pulls |
-
-*\*On `F43 Council of Thorns`, Dis Enchanting was assigned Caster-Tank duty (`56` Searing Pain + Felhunter `Zhaadrom` = `243.3 DPS`), explaining the `+895.6 DPS` gap.*
-
----
-
-## Section 2: Opener Audit (Pre-Pull & First 20s vs. Wowsims Forever APL)
-
-### 2.1 Textbook Classic+ Forever Sim APL Opener (`aff_wrack.apl.json`)
-
-Compiled directly from [`aff_wrack.apl.json`](../../wiki/apls/README.html) and the [Classic+ Forever Warlock Affliction Wiki Brain](../../wiki/classes/warlock-affliction.html) (accounting for Lockbron's `1.471s` hasted GCD with `Major Spellstone`):
-
-1. **Out-of-Combat Setup (`-120s` to `-10s`):**
-   - Verify **`Burning Shadow [sp=18789]`** (`+15%` Shadow from sacrificing your **Imp** — *swapped vs. 2004 Vanilla!*), `Demon Armor [11735]`, and **dual weapon imbues** (`Wizard Oil [item=20750]` **+** `Major Spellstone [item=13603]` for ST, or swap Slot B to **`Major Firestone [item=13701]`** `+21` Fire / `+2%` Crit on Bandalar & Council Hellfire fights).
-   - **Elemental Bosses (`F7 Ancient of Decay`, `F30 Old Gloomlurker`, `F43 Council`):** Pre-pot **`Potion of Elemental Purging [item=250954]`** (`[sp=1252558]`, `+105` SP for `5 min`) at **`-120s`** (NOT `-60s`!) so your `2m` Category `4` potion CD finishes *before* pull and `Major Spellblasting Potion` stacks cleanly at `00:05`.
-   - **Outdoor ST Hyjal Parse Tech (`F46 The Wild King`):** Pre-cast **`Inferno [sp=1122]`** pre-pull (coexists with `Burning Shadow`!) so you pull with a full mana bar and `0.00s` in-combat summon time. Save in-combat `Inferno` meteor (`[22699]`) strictly for `5+` add clumps (`F1 Bandalar` Treants).
-2. **`-2.8s` to `-3.5s` (`-0.9 × (SB Cast + Travel)` in `prepullActions`):** Pre-cast **`Shadow Bolt R9 [sp=11661]`** (`2.94s` cast w/ `Major Spellstone`) so it impacts right after tank aggro — fishing for personal, charge-free **`Shadow Vulnerability [sp=17794]` (`+20%` Shadow for `12s`)** from `00:00.00`.
-3. **GCD 1–4 (`00:00.00 → 00:05.88`, Exact `aff_wrack.apl.json` Single-Target Priority):**
-   - **GCD 1 (`00:00.00`):** **`Curse of the Elements [sp=1311680]`** *only if assigned* (if Dis Enchanting covers ST `CoE`, skip straight to `Corruption`!).
-   - **GCD 1/2 (`00:00.00` / `00:01.47`):** **`Corruption R6 [sp=11672]`** (`Single Target DoT Logic [0]` — starts `4%`/tick `Nightfall` procs earliest).
-   - **GCD 2/3 (`00:01.47` / `00:02.94`):** Off-GCD **`Amplify Curse [sp=18288]`** + **`Bane of Agony R6 [sp=11713]`** (snapshots **`+50%`** base + SP for the entire `24s` ramp, including the `1.5×` final third!).
-   - **GCD 3/4 (`00:02.94` / `00:04.41`):** **`Siphon Life R4 [sp=18881]`** (completes **`3/3 Soul Siphon` = `+36%` Wrack damage**).
-4. **Cooldown Stack & Core Channel (`00:04.41` / `00:05.88` → `00:25.00`):**
-   - **STRICTLY AFTER all 3 DoTs are active (`Cooldowns (Aff)`):** Pop off-GCD **`Weakness Analyzer [item=272438]`** (`Analyzing Weaknesses [sp=1291101]`) + **`Major Spellblasting Potion [item=250937]`** (`[sp=1251932]`) → immediately begin **`Wrack [sp=1316697]`** (full `6.0s` channel!).
-   - **The `0:06–0:26` Sacred Rule:** Because `Wrack`, `Corruption`, `BoA`, and `Siphon Life` are `100%` periodic, they **NEVER** consume `Analyzing Weaknesses`. **HOLD every `Shadow Trance` `Shadow Bolt` AND every `Demonic/Dark Rune` until `Analyzing Weaknesses` ends at `20.0s`** (a single `SB` crit OR a `Rune` self-crit deletes `+5%` Crit across all four periodic engines!).
-   - **Multi-Target Opener (`F14`, `F43`, `F24`):** Spread `CoE` (only on assigned targets) → drop **`Bane of Doom [sp=603]`** (`400%` SP!) on any non-Wrack target living `>60s` → `Corruption` + `BoA` across sustained targets → `Siphon Life` + `Wrack` on your **non-DR** priority target (never Barkskinned `Elder Sendariel`!).
-
----
-
-### 2.2 All-13-Boss Opener Scorecard (`-10s` Pre-Pull through `+25s`)
-
-| Boss | Pre-Pull Prep | 1st Event / Cast Offset | Actual First 6–8 GCDs [`0:00–0:20`] | CD / Pot / Trinket Timing | Grade | Exact Leak vs. Wowsims APL |
-|---|---|---:|---|---|:-:|---|
-| **F1 Bandalar** | Pre-summoned `Inferno` (`147.3` DPS!); **no pre-SB** | `0.18s` B / `3.12s` C | `0.18s` Hard-SB → `3.12` Corr → `4.33` Amp → `4.60` BoA → `6.51` SL → `8.09` Wrack → `13.81` Wrack → `17.93` Wrack | `AW` `7.82s` (`20.00s`); **Pot held to `50.05s`**; Greench `17.06s` | **B-** | Started hard-cast SB `0.18s` *after* pull (`-2.94s` lost); `17.06s` `Mechanical Greench` **clipped Wrack #2 at `3.25s`**; Pot missed opener AND both Hellfires |
-| **F7 Decay** | `-60s` `Elemental Purging` (`456.6` Corr!); **Pre-SB** | `1.73s` C | `1.73` Pre-SB → `2.07` Corr → `3.22` Amp → `3.53` BoA → `5.00` SL → `6.47` Wrack → `12.41` Wrack → `17.68` Wrack | `AW` `5.39s` (**dead at `12.12s`!**); Rune `17.48s`; **Pot locked to `01:01.33`** | **B** | Pre-potted `Elemental Purging` `60s` too late (locked Spellblasting until `01:01.33`); `17.48s` `Demonic Rune` clipped Wrack at `5.08s` **AND self-crit (`1,403`) killed `AW`!** |
-| **F9 Battalion** | **Pre-SB** (carryover `Purging` `19.2%`) | `1.24s` C | `1.24` Pre-SB → `1.39` Corr → `2.59` Amp → `2.88` BoA → `4.34` SL → `5.81` Wrack (res) → `7.28` Wrack → `13.16` SB → `14.62` Wrack | `AW+Pot` `5.13s` (`20.00s`); Rune `15.51s` | **B+** | Textbook `0–6s` opener; `13.16s` SB gambled `AW` (survived via non-crit), then **`15.51s` `Demonic Rune` clipped Wrack at `0.89s`**! |
-| **F14 Sylvestris** | **Pre-SB** | `2.21s` C | `2.21` Pre-SB → `2.35` Corr → `3.47` Amp → `3.82` BoA → `5.28` SL → **`6.75` SB** → `8.23` Wrack → `13.53` SB → `15.00` Wrack | `AW+Pot` `5.94s` (**dead at `1.53s`!**); Rune `13.31s` | **C** | `0–5.94s` was A+, then **`00:06.75` Nightfall SB crit murdered `AW` `1.53s` into a `20s` buff (`92.4%` wasted!)**; `13.31s` Rune clipped Wrack at `5.08s` |
-| **F20 Priestess** | **No pre-SB** (post-pull hard-cast) | `0.05s` B / `2.99s` C | `0.05s` Hard-SB → `3.07` Corr → `4.21` Amp → `4.54` BoA → `6.01` SL → `7.47` Wrack → `13.55` Wrack → `19.64` SB | `AW+Pot` `7.02s` (`20.01s`); Rune `13.29s` | **B-** | Started hard-cast SB `0.05s` post-pull (delayed entire DoT/CD cycle `~2.5s`), risked `AW` w/ `19.64s` SB, then hit a `3.58s` dead dodge gap (`19.64–23.22s`) |
-| **F24 Ala'ro** | **None (`5.78s` AFK!)** | **`5.78s` C** | `5.78` Corr (`Ael`) → `7.25` BoA (`Ael`) → `8.72` CoE (`Ael`) → `11.08` BoD (`Syl`) → `12.55` Corr (`Syl`) → `14.02` SL (`Syl`) → `15.48` Wrack (`Ael`!) | **ZERO Amp / AW / Pot in opener** (held `2m 29s`!); Rune `21.37s` | **F** | **Worst opener of the raid:** `5.78s` AFK, put `Siphon Life` on Sylandris then channeled `Wrack` on Aelandra (**`2/3` Soul Siphon**), threw away an entire opener Pot + Amp |
-| **F27 Stillwind** | **Pre-SB** | `1.58s` C | `1.58` Pre-SB → `2.00` Corr → `3.30` Amp → `3.46` BoA → `4.94` SL → `6.40` Wrack → **`12.29` SB** → `13.74` Wrack → `19.40` SB | `AW` `5.94s` (**dead at `6.91s`!**) + Pot `5.95s`; Rune `21.64s` | **C+** | Clean first `6.40s`, then **`12.29s` Nightfall SB crit killed `AW` at `6.91s/20.0s` (`65.5%` wasted!)** |
-| **F30 Gloomlurker** | `Elemental Purging` on `F28` (`100%` up!); **mounted `2.82s`!** | **`2.83s` C** | `2.83` Corr → `4.29` CoE → `5.76` BoA → `7.22` SL → `8.90/10.38` Foglurker DoTs → `11.93` Wrack → `14.87` Wrack → `19.37` Wrack | **`Amp` on CD from `F29` reset!**; `AW+Pot` delayed to `14.61s` (`20.00s`) | **D+** | **Sat on `Dreadsteed` (`2.29%` = `2.82s`) at pull**, lost opener `Amp Curse` on `F29` reset, popped `AW+Pot` mid-Wrack (`14.61s`, **clipping Wrack at `2.68s`**), self-clipped `14.87s` Wrack at `4.50s` |
-| **F36 Gharalis** | **No pre-SB** | `1.15s` C | `1.15` Corr → `2.39` Amp → `2.62` BoA (res!) → `4.08` BoA → `5.56` SL → `7.52` Wrack → `13.44/14.91` Wrack (2x res) → `16.44` Wrack → `17.92` DC | **ZERO AW / Pot in opener** (held to `57.30s` → eaten by `Piercing Wail`!) | **D** | No pre-SB; held ALL burst CDs out of opener straight into `01:20.03` `Piercing Wail`; `17.92s` `Death Coil` clipped Wrack at `1.48s` (compounded by 3 resists) |
-| **F41 Kathris** | **Pre-SB** | `1.76s` C | `1.76` Pre-SB → `1.86` Corr → `3.19` Amp → `3.33` BoA → `4.80` SL → **`6.26` SB** → `7.73` Wrack → `13.78` Wrack → `19.97` Corr | `AW+Pot` `7.27s` (**`20.00s` full!**); Rune `24.97s` | **A** | **Best opener of the night!** Clean pre-SB, dumped `6.26s` Nightfall SB *before* pressing `AW` (`7.27s`), then chained two uninterrupted `6.0s` Wracks |
-| **F43 Council** | `Elemental Purging` (`88.4%`!); **Pre-SB** | `1.00s` C | `1.00` Pre-SB (`Send`) → `1.53` BoA (`Send`) → `3.08` BoD (`Star`) → `4.54` Corr (`Star`) → `6.09/7.54` Mave → `9.81` Corr (`Send`) → `11.29/12.77` CoE → `15.36/16.83` Baelin | **ZERO `Amp Curse` all fight!** `AW` `26.28s`; **Pot #1 delayed to `01:00.12`** | **C** | Great `3.08s` off-target `BoD` on Starsong, but **never cast `Amp Curse`**, opened `Pre-SB/BoA/SL/Wrack` into Barkskinned `Elder Sendariel`, and left `27.43s` Hellfire #1 un-potted |
-| **F44 Nythus** | **`Draconic Emblem` swap** (`+70` SP!); **no pre-SB** | `0.76s` C | `0.76` Corr → `2.02` Amp → `2.22` BoA → `3.70` SL → `5.33` Wrack → **`11.16` SB** → `12.63` Wrack → `19.14` Corr | `AW+Pot` `5.05s` (**dead at `7.25s`!**); Rune `28.71s` | **B-** | Lightning-fast `0.76s` engage & `5.05s` stack, but skipped pre-SB and **`11.16s` Nightfall SB crit killed `AW` at `7.25s/20.0s` (`63.8%` wasted!)** |
-| **F46 Wild King** | **Hard-cast `Inferno` in combat!** | `0.10s` B / `2.07s` C | `0.10s` **Hard-Inferno** → `2.28` Corr → `3.66` Amp → `3.76` BoA → `5.34` SL → `6.82` Wrack → `12.60` Wrack (res) → `14.09` Wrack → `19.66` SB | `AW+Pot` `6.34s` (`20.01s`); Rune `25.77s` | **C+** | Hard-casting `Inferno` at `0.10s` threw away a free pre-SB, `2.0s` opener tempo, and a full mana bar (directly fueling `16` Life Taps vs `#1`'s `6`) |
-
----
-
-### 2.3 Five Razor-Sharp Opener Takeaways
-
-1. **You Executed Your Own `Analyzing Weaknesses [1291101]` on 5 of 13 Bosses (`65.21s` of `+5%` Crit Vaporized):** Look at the contrast between `F41 Kathris` (**Grade `A`** — dumped `Shadow Bolt` at `00:06.26`, *then* popped `AW+Pot` at `00:07.27` for a spotless `20.00s` buff) and `F14 Sylvestris`, `F27 Stillwind`, `F24 Ala'ro`, `F44 Nythus`, and `F7 Decay`: firing a `Shadow Trance` `Shadow Bolt` (`F14 00:06.75` → **`1.53s/20s`**, `F27 00:12.29` → `6.91s`, `F24 02:35.26` → `6.97s`, `F44 00:11.16` → `7.25s`) OR popping a **`Demonic Rune`** (`F7 00:17.48` → **`1,403` self-crit** ending `AW` at `12.12s`!) during `Analyzing Weaknesses` triggers a non-periodic crit and deletes the buff on the spot. **Rule:** Never press `Shadow Bolt`, `Death Coil`, or `Demonic/Dark Rune` inside the `20.0s` `Analyzing Weaknesses` window!
-2. **Pre-Cast Discipline Was `6/13` — Stop Hard-Casting Post-Pull or Opening From Horseback:** Your pre-casts on `F7, F9, F14, F27, F41, F43` landed cleanly at `1.00–2.21s` and immediately got `Corruption` rolling. On `F1 Bandalar` (`0.18s` B) and `F20 Priestess` (`0.05s` B), starting the `2.94s` `Shadow Bolt` *after* combat began shoved your entire opener back `2.5–3.0s`. Worse: on `F30 Old Gloomlurker` you stayed mounted on **`Summon Dreadsteed [sp=23161]` for the first `2.82s` of the boss fight**, and on `F24 Ala'ro` you waited **`5.78s`** to press your first button. Start `Shadow Bolt` at `-2.8s` on every pull timer.
-3. **Stop Sawing Opener `Wrack` Channels in Half With Off-GCD Items (`5` Opener Clips!):** Pressing consumables/trinkets mid-channel cancels `Wrack` in Classic. Inside the first `20s` alone, you chopped `F9 00:14.62` Wrack at **`0.89s`** (`Demonic Rune`), `F30 00:11.93` Wrack at **`2.68s`** (`AW+Pot`), `F1 00:13.81` Wrack at **`3.25s`** (`Mechanical Greench`), and both `F7 00:12.41` & `F14 00:08.23` Wracks at **`5.08s`** (`Demonic Rune`). Weave off-GCD items strictly between instant DoTs or *after* tick 6 of `Wrack`.
-4. **Pre-Pot `Potion of Elemental Purging` at `-120s` (Not `-60s`) & Pre-Summon `Inferno` on ST Pulls:** On `F7 Ancient of Decay`, drinking `Elemental Purging` at `~-60s` (`940.3s`) was great prep — just `60s` too late, locking `Major Spellblasting Potion` out of the opener until `01:01.33`. Drinking it at `-120s` lets BOTH `+105` SP (5m) and `+47` SP (`Major Spellblasting`) stack at `00:05`. And on `F46 Wild King`, copy your own `F1 Bandalar` play: pre-summon `Inferno` before combat instead of hard-casting it at `00:00.10–00:02.07`.
-5. **Stop Holding Opener Burst Out of `00:05` Without a Real Multiplier (`F24`, `F36`, `F43`):** Holding `Pot+AW` until `00:57.30` on `F36 Gharalis` fed a third of your potion straight into `01:20.03` `Piercing Wail`; holding until `02:29.04` on `F24 Ala'ro` threw away a complete free opener potion (a `00:05` Pot is back off CD at `02:05` — 24 seconds *before* `Elder Minderel`!); and holding Pot #1 until `01:00.12` on `F43 Council` left your `00:27.43` `AW` + `Fire Shield` + `Hellfire` #1 completely un-potted and cost you Pot #3.
-
----
-
-## Section 3: GCD-by-GCD Cadence, Wrack Channel Forensics & All 25 Trash Pulls Audit
-
-### 3.1 Boss-by-Boss GCD Cadence, Wrack, Nightfall & Cooldown Matrix (All 13 Bosses)
-
-*Theoretical GCD-equivalents = `floor(Duration / 1.50s)` baseline (note: Lockbron's `Major Spellstone` `+2%` Haste lowers his actual instant GCD to `1.471s`). Actual Busy Time sums exact channel durations (capped at `6.0s` Wrack / `15.0s` Hellfire), exact hard-cast durations (`2.94s` Shadow Bolt / `1.97s` Inferno), and `1.50s` per instant GCD cast (excluding `8` boss-mechanic self-triggers: `7` `Emerald Weakness [1289126]` + `1` `Unstable Dream [1270810]`).*
-
-| Fight | Dur | Theor GCD-eq | Actual Casts (`GCD+Off`) | True Busy (`%`) | Opener (First Action & `0–8s` Pattern) | TRUE Dead Gaps (`>2.5s`) w/ Verified Cause | Wrack (`C/H`, `h/c`, `<5.5s`) | Nightfall (`NF/ST`, Exp) | Pot (`2m`) / Rune (`2m`) / AW (`20s` Act) / Amp (`3m`) / LT |
-|---|---:|---:|---:|---:|---|---|---|---|---|
-| **F1** | 116.5s | 77 | `44+7` | 110.9s (95.2%) | `00:00.18` **Late Hard-SB** → `03.12` Corr → `04.33` Amp+BoA → `06.51` SL → `07.82` AW → `08.09` Wrack | `00:25.15–00:27.86` (**2.72s**, Treant multi-DoT target switch) | `11/41` (**3.73**, `7` clips) | `1/4` (**3 exp**) | Pot `1/1` (`00:50.05` late) · Rune `1` (`01:00.30`) · AW **`20.00s`** · Amp `1` · LT `3` |
-| **F7** | 73.7s | 49 | `27+4` | 70.1s (95.1%) | `00:01.73` **Pre-SB** → `02.07` Corr → `03.22` Amp+BoA → `05.00` SL → `05.39` AW → `06.47` Wrack | **None (0.00s)** | `15/47` (**3.13**, `11` `<5.5s`, `3` res) | `1/1` (`0` exp) | `Purging` (`-60s`) · Pot `1/1` (`01:01.33`, locked by `-60s` Purging!) · Rune `1` (`00:17.48` **1,403 self-crit!**) · AW **`12.12s`** · Amp `1` · LT `0` |
-| **F9** | 149.3s | 99 | `74+5` | 143.2s (95.9%) | `00:01.24` **Pre-SB** → `01.39` Corr → `02.59` Amp+BoA → `04.34` SL → `05.13` AW+Pot → `05.81` Wrack | `02:14.73–02:17.49` (**2.76s**, LT → Corr target swap/move) | `18/50` (**2.78**, `13` `<5.5s`, `2` res) | `6/8` (**2 exp**) | Pot `2/2` (`00:05.13`, `02:05.90`) · Rune `1` (`00:15.51`) · AW **`20.00s`** · Amp `1` · LT `8` |
-| **F14** | 148.3s | 98 | `62+5` | 143.2s (96.6%) | `00:02.21` **Pre-SB** → `02.35` Corr → `03.47` Amp+BoA → `05.28` SL → `05.94` AW+Pot → `06.75` **SB!** | **None (0.00s)** | `19/71` (**3.74**, `11` `<5.5s`, `2` res) | `6/7` (**1 exp**) | Pot `2/2` (`00:05.94`, `02:08.69`) · Rune `1` (`00:13.31`) · AW **`1.53s`!** · Amp `1` · LT `5` |
-| **F20** | 95.7s | 63 | `36+4` | 87.6s (91.5%) | `00:00.05` **Late Hard-SB** → `03.07` Corr → `04.21` Amp+BoA → `06.01` SL → `07.02` AW+Pot → `07.47` Wrack | `00:19.64–23.22` (`3.58s`), `00:37.80–41.17` (`3.37s`), `01:13.72–17.12` (`3.40s`) — **Collapsing Star / Lunar Mark dodging** | `14/45` (**3.21**, `9` `<5.5s`) | `4/5` (**1 exp**) | Pot `1/1` (`00:07.02`) · Rune `1` (`00:13.29`) · AW **`20.01s`** · Amp `1` · LT `4` |
-| **F24** | 224.1s | 149 | `99+5` | 188.7s (**84.2%**) | **`00:05.78` AFK PULL** → Corr → `07.25` BoA → `08.72` CoE → `11.08` BoD → `12.55` Corr | **8 gaps (36.96s):** `00:00–05.78` (**5.78s AFK**), `01:49.82–02:04.42` (**14.61s** wave transition), + six `2.52–3.29s` target/move gaps | `16/48` (**3.00**, `10` `<5.5s`) | `6/6` (`0` exp) | Pot **`1/2`** (`02:29.04` ONLY!) · Rune **`1/2`** (`00:21.37`) · AW **`6.97s`!** · Amp `1` (`02:24.65`) · **LT `17`** |
-| **F27** | 130.9s | 87 | `50+4` | 122.8s (93.8%) | `00:01.58` **Pre-SB** → `02.00` Corr → `03.30` Amp+BoA → `04.94` SL → `05.94` AW+Pot → `06.40` Wrack | `01:04.95–01:08.89` (**3.93s**, hit by `Freezing Trap [1294444]` @ `01:06.13`) | `20/63` (**3.15**, `9` `<5.5s`, `2` res) | `3/3` (`0` exp) | Pot `1/2` (`00:05.95`, tight tail) · Rune `1` (`00:21.64`) · AW **`6.91s`!** · Amp `1` · LT `6` |
-| **F30** | 123.2s | 82 | `49+4` | 116.7s (94.7%) | `00:02.83` (**Dreadsteed `2.82s`!**) → Corr → `04.29` CoE → `05.76` BoA → `07.22` SL → `11.93` Wrack → `14.61` AW+Pot | `00:00.00–00:02.83` (**2.83s**, mounted on `Dreadsteed [23161]` `2.29%`!) | `15/59` (**3.93**, `10` `<5.5s`) | `4/4` (`0` exp) | `Purging` (`100%` from `F28`) · Pot `1/1` (`00:14.61`) · Rune `1` (`00:29.24`) · AW **`20.00s`** · Amp `1` (`01:39.22`, CD from `F29`) · LT `2` |
-| **F36** | 89.7s | 59 | `30+4` | 74.7s (**83.3%**) | `00:01.15` Corr → `02.39` Amp+BoA **(resisted!)** → `04.08` BoA → `05.56` SL → `07.52` Wrack | `01:19.48–01:29.71` (**10.23s**, raid-wide `Piercing Wail [1287735]` `8.01s` CC @ `01:20.03`) | `12/35` (**2.92**, `7` `<5.5s`, `2` res) | `3/3` (`0` exp) | Pot `1/1` (`00:57.30` late → eaten by Wail!) · Rune **`0`** · AW **`20.00s`** (`00:57.30`) · Amp `1` (resisted!) · LT `0` |
-| **F41** | 133.8s | 89 | `49+5` | 120.6s (90.1%) | `00:01.76` **Pre-SB** → `01.86` Corr → `03.19` Amp+BoA → `04.80` SL → `06.26` SB → `07.27` AW+Pot | `00:35.37–40.56` (**5.19s**) & `01:12.64–18.29` (**5.64s**) — **`Soul Tether`/`Soul Rip` (`5.0s` CC x2)** | `16/60` (**3.75**, `9` `<5.5s`, `1` res) | `5/7` (**2 exp**) | Pot `1/2` (`00:07.27`, `6.5s` tail left) · Rune `1` (`00:24.97`) · AW **`20.00s`** · Amp `1` · LT `3` |
-| **F43** | 251.9s | 167 | `103+8` | 241.5s (95.8%) | `00:01.00` **Pre-SB** → `01.53` BoA → `03.08` BoD → `04.54` Corr → multi-DoT → `11.29/12.77` CoE x2 | `00:12.77–00:15.36` (**2.60s**, CoE → Corr positioning) | `7/20` (**2.86**, `5` `<5.5s`) | `6/8` (**2 exp**) | `Purging` (`88.4%`) · Pot **`2/3`** (`01:00.12` late!, `03:22.60`) · Rune **`1/2`** (`03:56.86`!) · AW **`20.00s`** (`00:26.28`) · **Amp `0`!** · **LT `23`** |
-| **F44** | 222.2s | 148 | `80+9` | 216.6s (**97.5%**) | `00:00.76` Corr → `02.02` Amp+BoA → `03.70` SL → `05.05` AW+Pot → `05.33` Wrack → `11.16` **SB!** | **None (0.00s)** | `30/103` (**3.43**, `17` `<5.5s`, `3` res) | `8/9` (**1 exp**) | Pot `2/2` (`00:05.05`, `02:34.37` late `29s`) · Rune `2/2` (`00:28.71`, `02:56.05`) · AW **`7.25s`!** · Amp `1` · LT `10` (`00:57.87` inside `Unstable Dream`!) |
-| **F46** | 220.1s | 146 | `104+6` | 203.2s (92.3%) | `00:00.10` **Hard-Cast `Inferno` (`1.97s` + full mana!)** → `02.28` Corr → `03.66` Amp+BoA → `05.34` SL → `06.34` AW+Pot | `02:13.53–02:24.82` (**11.29s**, `Dreadful Screech [1269585]` **`10.00s` Fear** @ `02:14.75`; `0.07s` recovery!) | `21/60` (**2.86**, `12` `<5.5s`, `2` res) | `5/6` (**1 exp**) | Pot **`1/2`** (`00:06.34`, **`93.8s` left!**) · Rune **`1/2`** (`00:25.77`, `74.4s` left) · AW **`20.01s`** · Amp `1` · **LT `16`** |
-| **TOT** | **1,979.5s** | **1,313** | **807+70** | **1,845.8s (93.2%)** | **6/13 Pre-SB**, **2 Late Hard-SB**, **5 No Pre-Cast** | **20 true gaps = 94.49s** (`0` cancelled boss casts!) | **214/702 (`3.28 h/c`)** | **58/71 (`81.7%`, 13 exp)** | **17/22 Pots · 13 Runes · AW `194.8/260s` (`74.9%`) · 12 Amp · 97 Boss LT (`145.5s`)** |
-
----
-
-### 3.2 Wrack Half-Tick Engine, Channel Clipping vs. Spell Resist Forensics (All 214 Boss Casts)
-
-In Classic+ Forever (verified in the [Affliction Warlock Spec Brain](../../wiki/classes/warlock-affliction.html)), **`Wrack [1316697]`** is a `6.0s` channel (`6` ticks × `1.0s`, `200` mana, unaffected by Haste) powered by **two massive interlocking engines**:
-1. **The Half-Point Tick Multiplier:** While channeling `Wrack`, your active `Corruption` (`1.5s`), `Siphon Life` (`1.5s`), and `Bane of Agony` (`1.0s`) fire **full-strength extra ticks at every half-period** — literally **doubling (`+100%`) your periodic DoT speed** on the channeled target (and accelerating `Bane of Agony`'s `1.5×` final third `16–24s`!).
-2. **`3/3 Soul Siphon [17804]`:** Adds **`+12%` direct `Wrack` damage per active personal `Corruption`, `Siphon Life`, and `Bane of Agony`** (up to **`+36%`**, bringing Wrack from `120.1%` SP to **`163.4%` SP**). `Bane of Doom` and Curses do *not* count.
-
-Lockbron's boss `Wrack` averaged **`3.28 hits/cast`** (`702` hits / `214` casts, `513.1` avg hit, `182.0` DPS) — **nearly a full tick per cast below `#1` Forever benchmarks** (`Toxicfluid Forever`: **`4.21 hits/cast`** on Wild King; `Gaudi Ftd`: **`4.50 hits/cast`** on Bandalar). Cross-referencing `casts_events` with WCL's per-boss `Miss %` separates two distinct causes:
-
-1. **17 Likely Spell Resists (`7.9%` of boss Wracks):** Every single `1.45s–1.53s` same-target `Wrack → Wrack` re-cast (`17` total across `F7, F9, F14, F27, F36, F41, F44, F46`) occurred **exclusively on fights where WCL logged `Wrack` misses**, with **zero** occurrences on zero-resist bosses (`F1, F24, F30, F43`). This matches Classic+ Forever's true Hit math: boss Spell Hit cap is **`17%` (`170` Hit Rating, zero `1%` miss floor!)**, and **`5/5 Suppression [18174]` gives `+5%` Spell Hit to ALL Warlock spells** (including `Shadow Bolt`!), leaving a **`12%` gear Hit cap**. With only `~3–4%` gear Hit + `5%` Suppression (`~8–9%` total), Lockbron carries an `~8–9%` miss chance on *every* spell — directly matching both his **`12.12%` boss `Shadow Bolt` miss rate (`8/66`)** and **`7.9%` `Wrack` resist rate**.
-2. **113 True Non-Resist Clips (`52.8%` of all boss Wracks!):**
-   - **91 clipped by other GCD spells (`<5.5s`):** `Corruption` (`41`), `Bane of Agony` (`21`), `Life Tap` (`17`), `Shadow Bolt` (`6`), `Curse of the Elements` (`2`), `Death Coil` (`2`), `Hellfire` (`2`). Per [`aff_wrack.apl.json`](../../wiki/apls/README.html), you should **ONLY** interrupt `Wrack` after **`>=2` ticks** AND strictly when **`Corruption` or `Bane of Agony`** has already dropped — **never** clip `Wrack` for `Life Tap`, `Siphon Life`, or `Shadow Trance`!
-   - **14 broken mid-channel by OFF-GCD items/consumables/trinkets** — using an item cancels a channeled spell in Classic, immediately forcing a `Wrack` re-cast `0.2–0.9s` later:
-     - `F9 00:14.62` clipped at **`0.89s`** by `Demonic Rune` (re-cast Wrack at `00:16.10`)
-     - `F7 01:00.16` clipped at **`1.16s`** by `Major Spellblasting Potion`
-     - `F14 02:07.21` clipped at **`1.48s`** by `Major Spellblasting Potion`
-     - `F44 00:30.85` clipped at **`1.95s`** by `Fire Shield` (`Oil of Immolation`) & `02:09.22` clipped at **`4.40s`** by `Fire Shield`
-     - `F30 00:11.93` clipped at **`2.68s`** by `Analyzing Weaknesses` & `00:24.38` clipped at **`4.85s`** by `Dark Rune`
-     - `F46 02:50.00` clipped at **`3.05s`** by `Major Healthstone`; `F36 00:46.86` clipped at **`3.22s`** by `Major Healthstone`
-     - `F1 00:13.81` clipped at **`3.25s`** by `Summon Mechanical Greench` & `00:56.68` clipped at **`3.62s`** by `Demonic Rune`
-     - `F41 00:21.44` clipped at **`3.53s`** by `Dark Rune`; `F7 00:12.41` & `F14 00:08.23` clipped at **`5.08s`** by `Demonic Rune`
-   - **8 genuine `Wrack → Wrack` mid-channel self/swap clips (`2.11s–4.50s`):** `F46 01:12.60` (`2.11s`), `F27 00:30.85` (`3.03s`), `F24 02:36.72` (`3.28s`), `F46 03:33.95` (`4.12s` swap), `F30 01:09.15` (`4.38s`), `F7 00:30.33` (`4.49s`), `F30 00:14.87` (`4.50s`), `F36 00:20.06` (`4.50s`).
-3. **Only `76` full channels (`>=5.5s`) + `8` fight-end channels (`39.3%` full completion rate).** Worse, finishing a full `6.0s` `Wrack` expires the **5-Second Rule (`FSR`)** before tick 6 lands — so chaining `Life Tap` *after* a full `Wrack` (instead of clipping Wrack early to tap!) lets your Spirit mana regen tick uninterrupted while tapping!
-
----
-
-### 3.3 All 25 Hyjal Trash Pulls Forensic Audit (`F3–F40`)
-
-Lockbron was **#1 Trash DPS in the entire raid (`792.0 DPS`, `928,544` damage over `1,172.42s`)**, driven by **`31` `Hellfire [11684]` channels (`320,327` dmg)**, **`158` `Corruption [11672]` multi-DoTs (`308,833` dmg)**, **`67` `Bane of Agony` (`142,568` dmg)**, **`52` `Wrack` (`73,342` dmg)**, **`35.8k` `Shadow Bolt`**, and **`26` `Oil of Immolation / Fire Shield [11350]` procs (`15,630` free off-GCD AoE dmg)**.
-
-| Fight | Trash Pack | Dur | DPS | WCL Act | True Busy (`%`) | 1st Cast | Casts (`HF/Wr/LT/Oil`) | TRUE Dead Gap (`>2.5s`) | Forensic Notes |
-|---|---|---:|---:|---:|---:|---:|---|---:|---|
-| F3 | Steelbark Ancient | 54.41s | 586.0 | 93.38% | 53.6s (98.5%) | 0.50s | 22 (`2/2/1/0`) | **0.00s** | Clean `98.5%` busy |
-| F4 | Druid of the Claw | 115.94s | 790.8 | 87.24% | 108.9s (93.9%) | 0.24s | 43 (`4/5/8/4`) | 5.07s | 1 post-LT movement gap; 4x Oil+Hellfire |
-| F5 | Druid of the Claw | 25.70s | **1,015.4** | 81.22% | 25.4s (98.6%) | 0.31s | 12 (`0/2/0/0`) | **0.00s** | 1k+ multi-DoT cleave |
-| F6 | Druid of the Claw | 71.42s | 949.8 | 80.40% | 68.6s (96.0%) | 0.45s | 31 (`3/1/4/3`) | 3.38s | 3x Oil+Hellfire; `3.38s` LT→LT move |
-| F10 | Huntress | 3.21s | 100.0 | 0.00% | 2.3s (72.0%) | 0.90s | 1 (`0/1/0/0`) | **0.00s** | `3.2s` stray mob; 1 Wrack @ `0.90s` |
-| F11 | Blackthorne Sentinel | 39.37s | 950.3 | 80.48% | 38.2s (97.0%) | 0.65s | 14 (`2/1/1/1`) | **0.00s** | Flawless 2x Hellfire + Oil |
-| F12 | Druid of the Claw | 38.93s | 907.6 | 92.17% | 36.4s (93.6%) | 1.41s | 14 (`1/2/1/1`) | **0.00s** | Clean |
-| F13 | Druid of the Claw | 56.79s | 981.7 | 90.89% | 55.5s (97.7%) | 0.08s | 22 (`3/1/4/3`) | **0.00s** | Instant `0.08s` pull, 3x Oil+Hellfire |
-| F15 | Lady Starsong / Council RP | 11.65s | **0.0** | 0% | 4.5s (38.3%) | 5.63s | 2 (`0/0/1/0`) | 5.63s | Brief transit aggro (`5.63s` LT → `7.33s` Dreadsteed) |
-| F16 | Lady Starsong / Sendariel | 17.14s | 661.0 | 78.62% | 16.5s (96.2%) | 0.60s | 6 (`0/2/0/0`) | **0.00s** | Clean |
-| F17 | Blackthorne Sentinel | 28.86s | **1,015.7** | 85.43% | 27.8s (96.2%) | 0.53s | 10 (`1/1/0/1`) | **0.00s** | 1k+ DPS, Oil+Hellfire |
-| F18 | Ancient Protector | 30.36s | 936.1 | 84.11% | 29.0s (95.4%) | 0.70s | 13 (`0/3/0/0`) | **0.00s** | Clean |
-| F19 | Elder Frostsaber | 83.84s | 904.5 | 72.30% | 71.3s (85.0%) | 1.78s | 31 (`3/1/4/3`) | 11.92s | `3.93s` LT→LT + `7.99s` tail idle after LT |
-| F22 | Snow Giant | 159.36s | 684.8 | 71.54% | 142.5s (89.4%) | 2.65s | 65 (`3/10/12/3`) | 9.64s | Chain-pull transit: `Summon Dreadsteed` (`22.05s`) + 1 cancelled Dreadsteed (`59.19s`) |
-| F23 | Stone Giant | 44.60s | 852.1 | 87.46% | 42.8s (96.0%) | 1.60s | 19 (`1/1/1/1`) | **0.00s** | Clean |
-| F25 | Blackthorne Ranger | 34.54s | **1,019.5** | 86.72% | 33.6s (97.2%) | 0.90s | 10 (`2/0/0/1`) | **0.00s** | 1k+ DPS, 2x Hellfire + Oil |
-| F26 | Snow Giant | 16.66s | 758.3 | 81.03% | 15.7s (94.4%) | 0.93s | 7 (`0/4/0/0`) | **0.00s** | Clean |
-| F28 | Council Trash Pack | 111.89s | 691.1 | 73.49% | 88.8s (79.4%) | 4.59s | 48 (`0/7/6/0`) | **23.85s** | `4.59s` late start + `5.82s` + `13.44s` sub-pack gaps; smart **`Potion of Elemental Purging` pre-pot** @ `01:19.96` (`3436.15s`) for `F30`! |
-| F29 | Old Gloomlurker (Reset) | 8.72s | **0.0** | 0% | 4.4s (50.4%) | 1.90s | 4 (`0/0/0/0`) | 3.88s | **Boss reset pre-pull** (`3.32s` `Amplify Curse` burned Amp on 3m CD for `F30`!) |
-| F33 | Underdusk Frenzy | 5.43s | **0.0** | 0% | 0.0s (0.0%) | 5.43s | **0** | 5.43s | `5.4s` micro-pack melted before cast |
-| F35 | Underdusk Frenzy | 5.05s | **0.0** | 0% | 0.0s (0.0%) | 5.05s | **0** | 5.05s | `5.1s` micro-pack melted before cast |
-| F37 | Ancient Protector | 95.65s | 674.8 | 96.59% | 88.1s (92.1%) | 0.22s | 35 (`3/3/6/2`) | 7.98s | `4.50s` SB→BoA + `3.48s` LT→SB gaps |
-| F38 | Stone Giant | 26.19s | 843.8 | 87.41% | 26.1s (99.6%) | 0.02s | 11 (`0/4/0/0`) | **0.00s** | Instant `0.02s` engagement, `99.6%` busy |
-| F39 | Druid of the Claw | 52.78s | 808.5 | 91.78% | 45.7s (86.7%) | 0.73s | 19 (`1/2/1/1`) | 3.53s | `3.53s` gap after Wrack |
-| F40 | Druid of the Claw | 33.93s | **1,052.3** | 90.03% | 30.8s (90.9%) | 1.40s | 13 (`2/1/0/2`) | **0.00s** | Peak trash pull (`1,052.3 DPS`), 2x Oil+Hellfire |
-| **SUM** | **25 Trash Pulls** | **1,172.42s** | **792.0** | **84.4%** | **1,056.3s (90.1%)** | — | **452 (`31/54/50/26`)** | **85.36s** | **Only 1 cancelled cast all raid (`F22 00:59.19` Dreadsteed); `14/25` pulls zero true gaps** |
-
----
-
-## Section 4: Spec-Specific Deep Forensic Audits, Gear/Wiki Check & `#1` Forever Diff
-
-### 4.1 Talent Tree Comparison vs. Classic+ Forever Top-20 Meta
-
-| Build Metric | Lockbron James | Dis Enchanting (Mirror) | #1 Bandalar (`Gaudi Ftd`) | #1 Wild King (`Toxicfluid Forever`) | #1 Council (`Pao Omega`) |
-|---|---|---|---|---|---|
-| **Split & Top-20 Hyjal Adoption** | `35/11/5` (`94.2%` Hyjal Top-20 = `245/260`) | `35/11/5` | `35/11/5` | `35/11/5` | **`40/11/0`** (`3.5%` Hyjal, `#1` Council!) |
-| **Key Affliction** | Suppression `5/5`, Imp Corr `5/5`, Malevolence `5/5`, Imp LT `2/2`, Imp BoA `2/2`, Amp Curse `1/1`, Nightfall `2/2`, Pandemic `3/3`, Siphon Life `1/1`, Soul Siphon `3/3`, Shadow Mastery `5/5`, Wrack `1/1` | Identical `35/11/5` | Identical `35/11/5` | Identical `35/11/5` | Keeps `Nightfall 2/2`; drops `Imp SB 5/5` for **`Fel Concentration 3/3` + `Grim Reach 2/2`** |
-| **Key Demo / Destro** | Demonic Embrace `5/5`, Fel Vitality `3/3`, Demonic Aegis `2/2`, **Demonic Sacrifice `1/1`** + **Imp Shadow Bolt `5/5`** | Identical | Identical | Identical | Keeps `11` Demo (`Demonic Sacrifice`), `0` Destro |
-| **Verdict** | **100% BiS Standard Raid Spec (`35/11/5`)** — exact match to `#1` Bandalar, `#1` Wild King & `94.2%` of Hyjal Top-20! | Identical | `1,471.6 DPS` | `1,085.6 DPS` | `1,814.0 DPS` (`40/11/0` prevents pushback on `17` Hellfires on Council!) |
-
-- **Swapped `Demonic Sacrifice` Verification (Passed!):** In Classic+ Forever, `Demonic Sacrifice [18788]` is **opposite** 2004 Vanilla — sacrificing your **Imp** grants **`Burning Shadow [sp=18789]` (`+15%` Shadow)**, while Succubus gives Fire! Lockbron's neutral-boss non-crit `Corruption` average (`~335–350` dmg/tick) mathematically confirms `Burning Shadow (+15% Shadow)` was properly active all night, and zero non-Infernal pet damage appeared on any fight.
-
----
-
-### 4.2 Gear, Enchants, Dual Weapon Imbues, Spell Hit & Exact-`sp=` Consumable Audit
-
-- **Trinket Swaps (`F44` Caught via Buff ID!):** Although WCL gear snapshots (`F1`, `F24`, `F46`) showed static `Cleansed Vilebranch Icon [item=270276]` (`+24` SP in Hyjal Forest biome — **`74.6%`** combined `Jewel`/`Vilebranch` Top-20 adoption!) + `Weakness Analyzer [item=272438]` (**`91.5%`** Top-20 adoption!), buff forensics prove Lockbron **DID swap in `Draconic Infused Emblem [item=22268]` (`[sp=1318930]`, `4` procs / `17.99%` = `40.0s` of `+70` SP vs. Dragonkin!) on `F44 Nythus the Dreambound`** — directly fueling his `98` parse!
-  - **Undead Swap Reminder (`F36 Gharalis` & `F41 Kathris`):** Because gear wasn't polled on `F36`/`F41` and `Rune of the Dawn [item=19812]` (`+46` SP vs. Undead) has no proc aura, verify you are swapping **`Rune of the Dawn`** over `Cleansed Vilebranch Icon` (`+22` net SP!) on BOTH Undead bosses — **`38/40` (`95.0%`)** of Hyjal Top-20 Affliction Warlocks run `Rune of the Dawn` on `Gharalis` (`19/20`) and `Kathris` (`19/20`).
-- **1 Unenchanted Slot & Enchant Upgrades (Calibrated to Phase 1 [Consumables & Enchants](../../wiki/mechanics/consumables-and-enchants.html)):**
-  - **`Back: Arcanoweave Cloak (ilvl 65)` — COMPLETELY UNENCHANTED (`enchantId: None`) across all 13 bosses.** You remembered `Oil of Immolation` 37 times and still dragged a naked `ilvl 65` cloak through all of Hyjal. Enchant **`Enchant Cloak - Greater Resistance [ench=1888]` (`+5` All Resistances)** — Phase 1 caster BiS worn by `#1` Council (`Pao Omega`) and `#1` Wild King (`Toxicfluid Forever`). *(Note: `Enchant Cloak - Subtlety [2621]` is Phase 2+/AQ40-locked and unavailable in Phase 1.)*
-  - **`Legs: Leggings of Torment` (`+5 SP / +32 Armor [8489]`):** Upgrade to **`Arcanum of Focus [ench=2544]` (`+8` SP)** (`+3` SP, used by `#1` Wild King & `#1` Council) or `Mystic Rugged Armor Kit [8492]` (`+6` SP).
-  - **`Hands: Felcloth Gloves` (`+5 SP / +32 Armor [8489]`):** Upgrade to **`Mystic Rugged Armor Kit [ench=8492]` (`+6` SP / `+40` Armor)** (`+1` SP; AQ40 `+20` Shadow Power is Phase 2+ locked).
-  - **`Feet: Footpads of Final Judgment` (`Speed [ench=8737]` = `+8%` Run Speed):** Elite mobility choice AND huge `+30` SP vs. Humanoids swap!
-- **Weapon Permanent Enchant + Dual-Slot Imbue Stacking (`Rod of the Ogre Magi`):**
-  - Lockbron correctly ran **`Enchant 2H Weapon - Spellblasting [ench=7662]` (`+65` SP permanent enchant)** + Slot A **`Wizard Oil [item=20750, ench=2627]` (`+24` SP)** (WCL concatenates both strings on the weapon line) **+** Slot B **`Major Spellstone [item=13603, ench=8061]` (`+21` Shadow + `+2%` Spell Haste)** — mathematically proven by his `2.94s` `Shadow Bolt` (`3.00 / 1.02`), `1.97s` `Inferno` (`2.00 / 1.02`), and `1.471s` instant GCD (`1.50 / 1.02`)!
-  - **AoE Boss Imbue Upgrade:** On heavy `Hellfire` fights (`F1 Bandalar`, `F43 Council`), swap Slot B from `Major Spellstone` to **`Major Firestone [item=13701]` (`+21` Fire + `+2%` Spell Crit)** — `Hellfire` scales with Fire SP & Crit, whereas `+2%` Haste does not speed up `Hellfire` or `Wrack` ticks!
-- **True Forever Spell Hit & Stat Priority Reality:**
-  - Per [Forever Global Mechanics](../../wiki/mechanics/forever-global-mechanics.html), boss Spell Hit cap is **`17%` (`170` Hit Rating, ZERO `1%` miss floor!)**, and **`5/5 Suppression [18174]` gives `+5%` Spell Hit to ALL Warlock spells** (including `Shadow Bolt`!) + `-20%` threat — making the true gear Hit cap **`12%` (`120` Hit Rating)**.
-  - Lockbron's `~3–4%` gear Hit (`Spellweaver's Turban`, `Arcanoweave Cloak`, `Channeler's Ring`) + `5%` Suppression leaves `~8–9%` miss chance on *every* spell — causing **`8/66` (`12.12%`) boss `Shadow Bolt` misses** and `~28` Affliction resists (including `Amplify Curse`-buffed `Bane of Agony` resists on `F24 02:24.65` and `F36 00:02.62`!).
-  - **Gearing Rule:** For `35/11/5` Wrack, **`Spell Power > Spell Crit (200% Pandemic crits!) > Spell Hit (up to 12% gear cap) > Haste > Int ≈ Spell Pierce`** (periodic DoTs get `0%` negative-resist Spell Pierce bonus!). Adding **2-piece Demonheart (`[sp=1300966]` `+1%` Spell Hit)** (`Spaulders` + `Gloves`/`Boots`) or upgrading toward `Tempestwing Circlet` / `Soulrip Staff` closes the worst resist streaks without sacrificing Crit/SP.
-- **Exact-`sp=` Consumable, Pre-Pot & Raid-Buff Audit (All 13 Bosses):**
-  - **100% Elite Baseline (all 13 bosses):** `Supreme Power [17628]` (`Flask of Supreme Power`, `+150` SP), `Well Fed [1249520]` (`+28` SP stat food, verified separately from `Well Fed XP Boost [1243969]`), `Shadow Power [11474]` (`+40`), `Greater Arcane Elixir [17539]` (`+35`), `Fire Power [7844]` (`+10` Fire — boosts `Hellfire`, `Fire Shield`, and `Infernal Immolation`!), `Elixir of the Mongoose [17538]` (`+2%` All Crit — smart budget pick since `Arcane Brilliance` overwrites `Owl`'s Int!), `Elixir of the Phalanx [1250920]` (`+400` HP / `+500` Armor).
-  - **`3/3` `Potion of Elemental Purging [item=250954, sp=1252558]` Pre-Pots (`+105` SP for `5 min`!):**
-    - **`F7 Ancient of Decay`:** Pre-potted at `~-60s` (`940.3s`, proven by it fading `28.7s` into `F9` at `1240.3s` AND `Corruption` spiking to `456.6` avg hit!) — just drink it at **`-120s`** so `Major Spellblasting` isn't locked out until `01:01.33`.
-    - **`F30 Old Gloomlurker`:** Cast during `F28` at `3436.15s`, covering `100%` of `F30` (`3582.00–3705.24s`, `443.9` Corr avg hit!).
-    - **`F43 Council of Thorns`:** Logged **`88.42%`** uptime (`222.8s` of `251.9s`), matching `#1` Council's `100%` `Elemental Purging` tech!
-  - **Dropped Mid-Raid:** **`Infallible Mind [10692]`** (`Cerebral Cortex Compound`, `+25` Int = `+28` Int w/ Kings) was `100%` on `F1–F30`, **expired at `25.89%` (`00:23.22`) on `F36 Gharalis`**, and sat at **`0%` across `F41 Kathris`, `F43 Council`, `F44 Nythus`, and `F46 Wild King`** (character sheet Intellect visibly dropped from `364 → 336`).
-  - **Explosives Gap (`0` Category `24` Casts All Raid):** Great work weaving **`37` `Oil of Immolation / Fire Shield [11350]`** (`24,367` free Fire dmg), but you used **`0` Category `24` explosives** (`Goblin Sapper Charge [item=10646, sp=13241]` if Engineer, or **`SAF-T Clever Dynamite [item=260814, sp=1269282]`** which requires **zero Engineering** — never throw stun bombs like `Thorium Grenade` on stun-immune raid bosses!).
-  - **Raid Aura Fact-Check (`LotP`/`Moonkin` vs. `Concentration Aura`):** In Classic+ Forever, BOTH `Leader of the Pack [24932]` and `Moonkin Aura [24907]` are **RAID-WIDE (`45 yd`)** and mutually exclusive (`RaidCrit`) — your `F24/F36/F44/F46` logs show them summing to exact `100.00%` whenever Druids shifted forms mid-fight, while the other 9 bosses simply omitted the static passive aura (just like `Burning Shadow`). No group swap is needed for `+3%` Crit — the actual **party-only** buff worth requesting on AoE-pulse fights (`Council`, `Nythus`, `Old Gloomlurker`) is **`Concentration Aura [sp=19746]` (`35%` spell pushback immunity)**!
-
----
-
-### 4.3 Deep Forensic Audits: Low Parses (`F36`, `F24`), `F44` Dream Execution & `#1` Benchmark Diffs
-
-#### A. Why `F36 Gharalis the Abyssal` Dropped to a `60` Parse (`664.8 DPS`, `89.71s`)
-1. **Raid-Wide `Piercing Wail [1287735]` at `01:20.03` (`8.01s` CC hitting all 20 raiders):** Final cast was `01:19.48` (`BoA`), leaving `10.23s` (`11.4%` of the fight) frozen at the tail.
-2. **Self-Inflicted Burst Timing Disaster:** Holding BOTH `Major Spellblasting Potion [1251932]` and `Analyzing Weaknesses [1291101]` until **`00:57.30`** fed **a full third (`10.23s`) of your 30s potion straight into `Piercing Wail`**! Popping at `00:05` gives `100%` clean uptime *before* `Infallible Mind` died at `00:23.22`.
-3. **Triple-Resist & Execution Meltdown:** `00:02.62` `Amp Curse` → `BoA` **resisted** (`00:04.08` re-cast); back-to-back **`Wrack` resists at `00:13.44` and `00:14.91`** followed by a `1.48s` clip into `Death Coil` (`00:17.92`); `Major Healthstone` (`00:50.08`) broke Wrack at `3.22s`; and on target swap (`00:52.27`), you **clipped `Siphon Life` at `01:03.99` just `7.33s` after casting it (`00:56.66`) — throwing away `22.67s` mid-potion!** Add `8.6%` Wrack crit RNG (`3/35`) and `1/3` SB misses, and a 90+ parse melted into `60`.
-
-#### B. Why `F24 The Restoration of Ala'ro` Dropped to a `69` Parse (`575.3 DPS`, `224.05s`)
-1. **`5.78s` Pull AFK + Wrong-Target `Siphon Life`:** Zero casts for `5.78s`, then applied `Siphon Life` to `Huntress Sylandris` (`00:14.02`) and immediately channeled `Wrack` into `Huntress Aelandra` (`00:15.48`) with only **`2/3` `Soul Siphon` stacks** (`-12%` Wrack direct damage + zero accelerated SL half-ticks!).
-2. **Held ALL Major CDs for `2m 29s` (`02:29.04`):** Waiting for `Elder Minderel` forfeited a **complete free opener `Major Spellblasting Potion`** (`00:05` → off CD at `02:05`, 24s before Minderel!), a **2nd `Dark/Demonic Rune`**, and opener `Amplify Curse`. Then, 6 seconds after finally activating `Analyzing Weaknesses` at `02:29.04`, your `02:35.26` `Shadow Bolt` crit **killed your own trinket at `6.97s / 20.0s`!**
-3. **Mana Collapse (`17` Life Taps = `25.5s` of GCDs):** Including **4 consecutive Life Taps** (`01:29.40–01:33.86`) and 2 more at `01:40.55–01:42.03` — plus `3` micro-clipped `Hellfires` (`4.94s`, `3.16s`, `2.21s` = `26.1` DPS), `24.50%` Wrack uptime (`3.00 h/c`), and `Siphon Life` clipped with `24.77s` remaining (`00:52.47 → 00:57.70`).
-
-#### C. `F44 Nythus the Dreambound` (`98` Parse — `1,050+` DPS Left on the Floor!)
-Your `98` parse (`983.4 DPS`, `97.5%` busy, `0.00s` dead gaps, **`Draconic Infused Emblem` swap**) was stellar — and the `0.01s` timeline reveals three surgical tweaks to push it into `100` territory:
-1. **Don't `Life Tap` Inside `+1000%` Mana Regen!** `Unstable Dream [sp=1270643]` landed at **`00:55.83`** (`+1000%` mana regen for `30s`), and at **`00:57.87`** — `2.04s` later — muscle memory hit **`Life Tap [11689]`** while standing inside a literal mana firehose.
-2. **Don't Assassinate Opener `AW`:** `00:11.16` Nightfall `Shadow Bolt` crit killed `00:05.05` `Analyzing Weaknesses` at **`7.25s / 20.0s`** (`63.8%` lost).
-3. **Sync Pot #2 Tighter (`29.3s` Delay):** Pot #1 (`00:05.05`) came off CD at `02:05.05`, but Pot #2 waited until `02:34.37` (and `00:30.85` / `02:09.22` `Fire Shield` clipped two `Wrack` channels at `1.95s` and `4.40s`).
-
-#### D. Head-to-Head vs. `#1` Classic+ Forever Benchmarks (`F1`, `F43`, `F46`)
-
-| Boss | Lockbron vs. #1 Forever | Exact Spell-by-Spell DPS Gap (Verified Child-Row Deduplicated) | Root Cause of Gap |
-|---|---|---|---|
-| **F1 Bandalar** | `1,353.3` vs **`1,471.6`** (`Gaudi Ftd`, `35/11/5`, `-118.3 DPS`) | `Hellfire`: **-275.4** (`286.3` vs `561.7`); `Bane of Agony`: **-166.7** (`223.2` vs `389.9`); `Inferno Meteor [22699]`: **-64.7** (`0` vs `64.7`). Lockbron **BEAT** `#1` on `Corruption` (**+224.1**), `Wrack` (**+83.2**), `Siphon Life` (**+19.2**), `Inferno Pet [1122]` (**+7.0**), `Greench` (**+21.9**), `Fire Shield` (**+21.0**). | Gaudi cast **`6` Hellfires (`35.28%` up, `269` hits)** vs Lockbron's **`2` (`15.78%` up, `135` hits)** and dropped `Inferno [22699]` meteor onto 8 Treants (`7,654` dmg). Lockbron also missed syncing his `00:50.05` Pot with either Hellfire (`00:35.44`, `01:39.18`), stayed on `Major Spellstone` instead of `Major Firestone`, and let `3/4` Nightfalls expire. |
-| **F43 Council** | `1,138.9` vs **`1,814.0`** (`Pao Omega`, `40/11/0`, `-675.1 DPS`) | `Hellfire`: **-932.6** (`584.1`, `661` hits vs `1,516.7`, `1,828` hits). Lockbron **BEAT** `#1` on `Bane of Agony` (**+94.3**), `Corruption` (**+86.4**), `Bane of Doom` (**+47.1**), `Shadow Bolt` (**+24.4**), `Fire Shield` (**+13.2**). | Pure AoE Hellfire scaling & boss targeting: Pao Omega ran `40/11/0` (`Fel Concentration 3/3` + `Grim Reach 2/2`) + `Major Firestone` (`+2%` Crit) and stacked **`17` Hellfires (`44.13%`, `1,828` hits)** onto piled Council/Treants vs Lockbron's `7` Hellfires (`34.01%`, `661` hits). Lockbron also opened `Pre-SB/BoA/SL/Wrack` into **`Barkskin`-armored `Elder Sendariel`** (`-20–28%` DR; `379.3` Wrack avg hit!), cast **`0` `Amplify Curse`**, delayed Pot #1 to `01:00.12` (missing `27.43s` Hellfire #1 & Pot #3), and delayed Rune #1 to `03:56.86` (`23` Life Taps). |
-| **F46 Wild King** | `807.0` vs **`1,085.6`** (`Toxicfluid Forever`, `35/11/5`, `-278.6 DPS`) | **`Wrack`: -175.0** (`130.3`, `21c/60h`, `30.45%` vs `305.3`, `24c/101h`, **`58.02%`!!**); `Corruption`: **-68.6** (`198.2` vs `266.8`); `Bane of Agony`: **-27.6**; `Shadow Bolt`: **-26.5**; `Siphon Life`: **-24.2**. Lockbron gained `+37.4` Hellfire and `+7.1` Inferno total (`125.6` vs `118.5`). | **Massive target-selection error:** Lockbron burned **`38` GCDs (`12` BoA, `6` SL, `2` CoE, `5` Wrack, `13` Corr)** on disposable `Wild Spirit` adds (`8.09` BoA h/c vs `#1`'s `13.17`; `6.58` SL h/c vs `#1`'s `15.17`), gutting boss Wrack uptime (`30.45%` vs `58.02%`). Plus hard-cast `Inferno` (`00:00.10–02.07`), **`1/2` Pots** (`93.8s` unused), **`1/2` Runes** → **`16` Life Taps vs `#1`'s `6`**, `10s` `Dreadful Screech` Fear, and `0%` `Infallible Mind`. |
-
----
-
-### 4.4 Direct Same-Raid Mirror Diff: Lockbron James vs. Dis Enchanting (`35/11/5`)
-
-| Metric | Lockbron James (`ilvl 62`) | Dis Enchanting (`ilvl 57`) | Delta / Forensic Verdict |
-|---|---|---|---|
-| **Overall Boss DPS (13 bosses)** | **885.7 DPS** (`89.3` avg parse) | `605.6 DPS` (`56.2` avg parse) | **Lockbron `+280.1 DPS` (`+33.1` avg parse)** — won `13/13` bosses (`+70.3` to `+895.6*`) |
-| **Raid-Wide `Curse of the Elements [1311680]` & `CoR` Check** | `20` `CoE` casts (`26.62%` up; overlapped on `5` bosses) | **`168` `CoE` casts (`85.99%` up; covered `8` bosses solo)** | Raid `CoE` hit `95.1%–100.0%` on all 13 bosses (`Curse of Recklessness [11717]` was **correctly skipped** — per [Forever Global Mechanics](../../wiki/mechanics/forever-global-mechanics.html), `CoR` does NOT stack with our Druids' `91.4%` `Faerie Fire [9907]`!). Lockbron just needs to stop overlapping Dis's `CoE` on ST pulls (`F30 00:04.29`, `F46`). |
-| **`Major Spellblasting` / `Elemental Purging` / `Runes`** | **`17` Spellblasting / `3` Purging / `13` Runes** (`100%` `Fire Power`, `37` Oils, `Draconic Emblem` on `F44`) | `7` Pots / `3` Runes (`0` Fire Power, `0` Oils, `0` Infallible Mind) | Lockbron vastly out-prepared and out-consumed his mirror |
-| **Raid-Wide `Life Tap` Casts** | **`147` casts** (`97` boss, `50` trash) | `202` casts (`14.36%` of all casts) | Lockbron saved `55` Life Tap GCDs via runes, though still bloated on `F24`/`F43`/`F46` |
-| **4 Things Dis Enchanting Did Cleaner on `F46 Wild King`:** | Hard-cast `Inferno` (`00:00.10`), `1` `Amp Curse`, `2.86` Wrack h/c (`21c/60h`), ate full `10s` Fear | **Pre-summoned `Inferno`** (`casts=-`), **`2` `Amp Curse`**, **`3.69` Wrack h/c (`16c/59h`, `0` resists!)**, broke Fear w/ **`Will to Survive`** + `6` `Shadow Ward` | Dis closed the gap on Wild King to `-70.3 DPS` despite `-5 ilvl` purely via single-target discipline, pre-summoned Infernal, and Fear recovery! |
-
----
-
-### 4.5 Death Forensics
-
-- **0 Deaths across all 13 bosses and all 25 trash pulls.** Kept yourself spotless through `49` self-damaging `Hellfire` casts using `3` `Major Healthstone [11732]` (`6,795` healing), `3` `Death Coil [17926]` (`2,277` healing), and `54,842` passive leech from `Siphon Life [18881]`. Only nitpick: `2/3` Healthstones (`F36 00:50.08`, `F46 02:50.00`) and `2/3` Death Coils (`F36 00:17.92`, `F43`) interrupted active `Wrack` channels — unless you are `1` hit from dying, finish tick 6 or weave between DoTs.
-
----
-
-## Section 5: Legitimate Data-Backed Strengths
-
-1. **#1 Raid Trash DPS (`792.0 DPS`, `928,544` damage) & #2 Raid Boss DPS (`885.7 DPS`, `7.41%` of raid boss damage):** Owned every trash corridor with `31` `Hellfire` channels (`320.3k`), `158` `Corruption` multi-DoTs (`308.8k`), and **`26` off-GCD `Oil of Immolation / Fire Shield [11350]` uses (`15.6k` free trash dmg; `37` total / `24.4k` raid-wide)** — posting `0.00s` true gaps on `14/25` trash pulls and clearing `1,000+ DPS` on four packs (`F5, F17, F25, F40`).
-2. **Three `99` Parses + `98` Nythus with Elite Mechanical Uptime (`93.2%` Boss True Busy, `0` Cancelled Boss Casts):** Posted **`0.00s` true dead gaps (`>2.5s`)** on `F7 Ancient of Decay` (`97`), `F14 Sylvestris` (`99`, `96.6%` busy), and `F44 Nythus` (`98`, `97.5%` busy), executed an **`A`-grade textbook opener on `F41 Kathris`** (dumping `Shadow Bolt` at `00:06.26` *before* `AW` at `00:07.27`), and reacted in **`0.07s`** coming out of the `10.00s` `Dreadful Screech` Fear on `F46 Wild King` (`02:24.75 → 02:24.82`).
-3. **High-IQ Forever Consumable & Swap Prep (`3/3` `Elemental Purging`, `F44 Draconic Emblem`, Dual Imbues, Swapped Imp DS):** Maintained `100%` `Supreme Power [17628]`, `Shadow Power [11474]`, `Greater Arcane [17539]`, `Fire Power [7844]`, `Mongoose [17538]`, `Phalanx [1250920]`, and `Well Fed [1249520]` on all 13 bosses; stacked **`Wizard Oil` + `Major Spellstone`** cleanly (`1.471s` GCD); passed the swapped-Imp `Burning Shadow` check; pre-potted **`Potion of Elemental Purging [1252558]`** (`+105` SP) on `F7`, `F30`, and `F43`; swapped **`Draconic Infused Emblem [1318930]`** (`+70` SP vs. Dragonkin) on `F44 Nythus`; and pre-summoned `Inferno` on `F1 Bandalar` (`147.3` DPS, beating `#1` Gaudi Ftd's Infernal pet `140.3`!).
-4. **Strong Off-Target `Bane of Doom [603]` & Core DoT Maintenance:** Averaged `93.5%–100%` `Corruption` and `86%–96%` `Bane of Agony` across `11/13` bosses (`95.9%` Corr / `96.1%` BoA / `95.0%` SL on `F14`), and nailed textbook APL off-target **`Bane of Doom [603]`** (`400%` SP!) on `F43 Council` (`3/3` hits on `Lady Starsong` = `21,604` dmg, `7.2k` avg hit!) and `F14`/`F30` (`7.1k`/`7.0k`).
-5. **Zero Deaths Across All 38 Fights:** Flawless survival while channeling `49` self-damaging `Hellfire` casts.
-
----
-
-## Section 6: Priority Action Plan (11 Ultra-Specific, `0.01s`-Backed Fixes)
-
-1. **Stop Clipping `Wrack [1316697]` (`113` Non-Resist Clips → `3.28 h/c` vs. `#1`'s `4.21–4.50 h/c` | Est. `+50 to +95 DPS`):**
-   - **Evidence:** Only `76/206` (`36.9%`) non-fight-end boss `Wrack` channels reached `>=5.5s`. Because `Wrack` inserts **full-strength half-period ticks** on `Corruption`/`BoA`/`Siphon Life` (`+100%` DoT tick rate!), every early cut loses both direct Wrack ticks and bonus accelerated DoT ticks. You clipped `91` Wracks with other GCDs (`17` with `Life Tap`!), `8` with mid-channel Wrack re-casts (`2.11s–4.50s`), and **`14` with off-GCD items** (`F9 00:14.62` cut at **`0.89s`** by `Demonic Rune`; `F7 01:00.16` at `1.16s` by Potion; `F14 02:07.21` at `1.48s` by Potion; `F44 00:30.85` at `1.95s` by `Fire Shield`; `F30 00:11.93` at `2.68s` by `AW`; `F1 00:13.81` at `3.25s` by `Mechanical Greench`).
-   - **Fix:** Follow [`aff_wrack.apl.json`](../../wiki/apls/README.html): refresh DoTs with `<4.5s` left *before* starting `Wrack`, ONLY clip `Wrack` after `>=2` ticks if **`Corruption` or `Bane of Agony`** has already fallen off (NEVER clip for `Life Tap`, `Siphon Life`, `Shadow Trance`, or off-GCD items!), wrap `Wrack` in `[nochanneling:Wrack]`, and chain `Life Tap` immediately *after* a full `6.0s` `Wrack` so the expired `5s` FSR lets Spirit regen tick freely while tapping.
-
-2. **Stop Assassinating `Analyzing Weaknesses [1291101]` With `Shadow Bolt` OR `Demonic/Dark Rune` Crits (`65.21s` of `+5%` Crit Deleted | Est. `+25 to +45 DPS`):**
-   - **Evidence:** `Weakness Analyzer [272438]` stays active for the full `20.0s` across all periodic DoTs and `Wrack` *until any non-periodic crit occurs*. You killed it early on **5 bosses**: `F14 Sylvestris` (`00:05.94` → `00:06.75` SB crit → dead in **`1.53s`**, `92.4%` wasted!), `F27 Stillwind` (`00:12.29` SB → **`6.91s`**), `F24 Ala'ro` (`02:35.26` SB → **`6.97s`**), `F44 Nythus` (`00:11.16` SB → **`7.25s`**), and **`F7 Ancient of Decay`** (`00:17.48` **`Demonic Rune` `1,403` self-crit (`100.0%`)** → dead `0.03s` later at **`12.12s`**!).
-   - **Fix:** Copy your own `A`-grade `F41 Kathris` opener (`00:06.26` SB → `00:07.27` AW = `20.00s`!). Hold **both** `Shadow Trance` `Shadow Bolts` AND `Demonic/Dark Runes` until `Analyzing Weaknesses` expires — losing one early Nightfall proc is cheap compared to detonating `13–18s` of `+5%` crit on `200%` `Pandemic` DoTs + `Wrack`.
-
-3. **Fix `F46 The Wild King` Target Selection — Stop Feeding `38` GCDs to `Wild Spirit` Adds (`-175.0 DPS` on `Wrack` Alone vs. `#1`):**
-   - **Evidence:** Casting **`12` `Bane of Agony`, `6` `Siphon Life`, `2` `CoE`, `5` `Wrack`, and `13` `Corruption`** on fast-dying `Wild Spirits` collapsed your `BoA` to `8.09 h/c` (vs `#1` Toxicfluid Forever's `13.17`), `Siphon Life` to `6.58 h/c` (vs `#1`'s `15.17`), and boss `Wrack` uptime to **`30.45%` (`130.3 DPS`)** vs `#1`'s **`58.02%` (`305.3 DPS`)**.
-   - **Fix:** Only toss instant `Corruption` on `Wild Spirits` for `Nightfall` procs — never waste 24s back-loaded `Bane of Agony`, 30s `Siphon Life`, or `CoE` on short-lived adds. Keep all 3 `Soul Siphon` DoTs and continuous 6-tick `Wrack` locked on `Valdrus Blackthorne`.
-
-4. **Pre-Summon `Inferno [1122]` for Single-Target Hyjal Bosses; Save In-Combat Meteor (`[22699]`) for `5+` Add Waves (`+40 to +80 DPS` on `F1`/`F46`):**
-   - **Evidence:** Your pre-summoned `Inferno` on `F1 Bandalar` pumped `147.3 DPS` for `0` in-combat GCDs (and confirmed `Inferno` coexists cleanly with `Burning Shadow`). On `F46 Wild King`, you **hard-cast `Inferno` at `00:00.10–00:02.07`** — burning `2.0s` of opener tempo + a full mana bar for a `909` single-target meteor, directly triggering **`16` Life Taps** vs `#1`'s `6`. Meanwhile on `F1 Bandalar`, `#1` `Gaudi Ftd` gained `+64.7 DPS` (`7,654` dmg across 8 targets) by dropping `Inferno` meteor onto the stacked Treants.
-   - **Fix:** Pre-summon `Inferno` pre-pull on `The Wild King` (and `Ancient of Decay`/`Priestess` if CD is up); save mid-combat `Inferno` exclusively for stacked add waves (`F1 Bandalar`).
-
-5. **Enforce Strict `-120s` `Elemental Purging` Pre-Pots & `2m` `Major Spellblasting` / `Rune` Cadence (`5` Missed Pots, `3+` Missed Runes, `97` Boss Life Taps | Est. `+35 to +60 DPS`):**
-   - **Evidence:**
-     - `F7 Ancient of Decay` (`73.7s`): Pre-potted `Elemental Purging` at `~-60s`, locking `Major Spellblasting` until `01:01.33` (`17.6s` wasted).
-     - `F46 Wild King` (`220.1s`): `1/2` Pots (`00:06.34`, **`93.8s` unused!**), `1/2` Runes (`00:25.77`) → **`16` Life Taps**.
-     - `F24 Ala'ro` (`224.1s`): `1/2` Pots (held to `02:29.04`, **0 opener pot!**), `1/2` Runes (`00:21.37`) → **`17` Life Taps**.
-     - `F43 Council` (`251.9s`): `2/3` Pots (Pot #1 delayed to **`01:00.12`**, leaving `00:27.43` Hellfire #1 un-potted), `1/2` Runes (`03:56.86`!) → **`23` Life Taps**, PLUS **`0` `Amplify Curse`** casts in `4m 12s`!
-     - `F36 Gharalis` (`89.7s`): Pot delayed to **`00:57.30`** (`10.23s` eaten by `Piercing Wail`). `F44 Nythus`: Pot #2 delayed `29.3s` (`02:05.05 → 02:34.37`). `F1 Bandalar`: Pot at `00:50.05` missed both Hellfires (`00:35.44`, `01:39.18`).
-   - **Fix:** Drink `Potion of Elemental Purging` at **`-120s`** on Elemental/Council pulls so `Major Spellblasting` stacks at `00:05`, drink Pot #2 immediately at `02:05` (`04:05` on Council), and pop `Dark/Demonic Rune` at `~00:26` (right *after* `AW` expires!) and `~02:26` to slash boss `Life Taps` in half.
-
-6. **Fix Boss Target, Phase & `CoE` Discipline (`F43` Barkskinned Sendariel, `F44` `Unstable Dream` Tap, `F24` Wrong-Target `SL`, Overlapping `CoE` | Est. `+30 to +70 DPS`):**
-   - **Evidence:** On `F43 Council`, you opened `Pre-SB`, `BoA`, `Siphon Life` (`x2`), `SB`, and `Wrack` directly into **`Elder Sendariel`** while **`Barkskin [1289128]`** (`-20–28%` DR, `95%+` uptime — see [Hyjal Boss Meta](../../wiki/bosses/hyjal-summit.html)) crushed your `Wrack` to `379.3` avg hit (vs `510–568` normal) and skipped `Amplify Curse` completely. On `F44 Nythus`, you cast **`Life Tap` at `00:57.87` — `2.04s` into `Unstable Dream [1270643]` (`+1000%` mana regen!)**. On `F24 Ala'ro`, you cast `Siphon Life` on `Sylandris` (`00:14.02`) then `Wrack` on `Aelandra` (`00:15.48`) with only `2/3` `Soul Siphon`. And you overlapped Dis Enchanting's `Curse of the Elements [1311680]` on `5` bosses (`F30 00:04.29`, `F46`) — remember **`Curse of Recklessness [11717]` does NOT stack with Druid `Faerie Fire [9907]`**, so you only ever need `CoE`!
-   - **Fix:** Never tunnel ST `Wrack`/`SL` into Barkskinned `Elder Sendariel` (focus `Mave`/`Baelin`, keep `BoD` on `Lady Starsong`, and never forget `Amplify Curse` on `F43`); disable your `Life Tap` finger the instant `Unstable Dream` starts on `Nythus`; always confirm all 3 DoTs are on the *same* `Wrack` target; and let Dis Enchanting solo `CoE` on ST pulls while splitting targets cleanly on multi-boss pulls.
-
-7. **Close the Forever Spell Hit Gap Toward `12%` Gear Cap Without Tanking `Pandemic` Crit (`12.12%` Boss `SB` Misses & `~28` Affliction Resists | Est. `+25 to +40 DPS`):**
-   - **Evidence:** Because Classic+ Forever sets the boss Spell Hit cap at **`17%` (zero `1%` miss floor)** and **`5/5 Suppression [18174]` grants `+5%` Spell Hit to ALL Warlock spells**, your `~3–4%` gear Hit leaves `~8–9%` miss chance across your entire kit — producing `8/66` (`12.12%`) boss `Shadow Bolt` misses, `17` `Wrack` resists, and `Amplify Curse`-buffed `BoA` resists on `F24 02:24.65` and `F36 00:02.62`.
-   - **Fix:** Per the [Affliction Warlock Spec Brain](../../wiki/classes/warlock-affliction.html) (`SP > Crit > Hit to 12% gear cap`), target **2-piece Demonheart (`[sp=1300966]` `+1%` Hit)** (`Spaulders` + `Gloves`/`Boots`) and Phase 1 Raid Hit/Crit upgrades (`Tempestwing Circlet`, `Astral Veil`, `Soulrip Staff`, `Signet of Darkhallow`) to slash resist streaks without sacrificing `200%` `Pandemic` Crit scaling.
-
-8. **Delete the `F24` Pull AFK, `F30` Horseback Opener, `F20` Dodge Droughts & `22–25s` `Siphon Life` Clips (`+80 to +140 DPS` on `F24`/`F36`):**
-   - **Evidence:** `00:00.00–00:05.78` dead pull on `F24 Ala'ro`; `00:00.00–00:02.82` **still mounted on `Dreadsteed [23161]`** on `F30 Old Gloomlurker`; `3` micro-Hellfires (`4.94s`, `3.16s`, `2.21s` = `23` hits) on `F24`; `3` avoidable `3.37–3.58s` zero-cast dodge gaps on `F20 Priestess` (`00:19.64`, `00:37.80`, `01:13.72`); and **4 severe DoT clips**: `F24 00:52.47→00:57.70` (`SL` clipped w/ `24.77s` left), `F36 00:56.66→01:03.99` (`SL` clipped w/ `22.67s` left during Pot!), `F27 00:40.84→00:48.38` (`SL` clipped w/ `22.47s` left), and `F46 01:18.86→01:28.57` (`Corr` clipped w/ `8.29s` left).
-   - **Fix:** Dismount by `-5s` on every pull, press instant DoTs / `Life Tap` while sidestepping `Collapsing Star` on `F20`, skip `Hellfire` on `Ala'ro` unless adds live `>=8s`, and stop overwriting `Siphon Life` (`30s`) with `22–25s` left (remember Forever has **no Pandemic rollover** — early recasts wipe remaining ticks!).
-
-9. **Convert `Shadow Trance [17941]` Procs Outside `AW` (`13/71` Expired = `18.3%`) & Standardize `-2.8s` Pre-Cast `Shadow Bolt` (`+15 to +30 DPS`):**
-   - **Evidence:** Expired Nightfalls: `F1 Bandalar` (`3/4` expired, `5.98s` avg hold!), `F9` (`2/8`), `F41` (`2/7`), `F43` (`2/8`, `5.42s` avg hold), `F14/F20/F44/F46` (`1` each). Pre-casting was `6/13` clean (`F7, F9, F14, F27, F41, F43`), `2/13` late post-pull hard-casts (`F1 00:00.18`, `F20 00:00.05`), and `5/13` skipped (`F24, F30, F36, F44, F46`).
-   - **Fix:** Pre-cast `Shadow Bolt` at `-2.8s` on every pull timer for instant `0.0s` `Shadow Vulnerability [17794]` fishing; mid-fight, fire `Shadow Trance` procs immediately *after* the current `Wrack` finishes whenever `Analyzing Weaknesses` is NOT active.
-
-10. **Commit Full `Hellfire [11684]` Cycles + `Major Firestone` Swap on `F1 Bandalar` & `F43 Council` (`+100 to +300 DPS` on AoE Bosses):**
-    - **Evidence:** On `F1 Bandalar`, `#1` `Gaudi Ftd` channeled `6` Hellfires (`35.28%` up = `561.7 DPS`) vs Lockbron's `2` (`15.78%` up = `286.3 DPS`). On `F43 Council`, Lockbron's `7` Hellfires (`34.01%`, `584.1 DPS`) beat `#1` on every DoT (`+228 DPS` combined!) but trailed `#1` `Pao Omega`'s `17` Hellfires (`44.13%`, `1,516.7 DPS`).
-    - **Fix:** Swap Slot B to **`Major Firestone [item=13701]` (`+21` Fire + `+2%` Crit)** alongside `Wizard Oil` on Bandalar & Council; on `F1`, stack `Oil of Immolation` + `Major Spellblasting` + `Hellfire` (plus `Inferno` meteor!) on every Treant wave; on `F43`, pop `Pot #1` on the first Treant/Council pile (`~00:26`) alongside `AW` + `Oil` + `Hellfire` (and consider `40/11/0` `Fel Concentration 3/3` + `Grim Reach 2/2` if chasing a Council `#1`).
-
-11. **Refresh `Infallible Mind [10692]`, Enchant `Arcanoweave Cloak`, Lock `Rune of the Dawn`, Add Cat `24` Explosives & Ask for `Concentration Aura` (`+30 to +55 Passive DPS`):**
-    - **Evidence:** `Infallible Mind [10692]` (`+28` Int w/ Kings) expired at `00:23.22` on `F36 Gharalis` and stayed **`0%`** across the final 4 bosses (`F41–F46`). `Back: Arcanoweave Cloak (ilvl 65)` had **zero enchant** all raid (plus Legs/Hands `+5 SP [8489]` sit below `Arcanum of Focus [2544]` `+8` SP / `Mystic Rugged Kit [8492]` `+6` SP). You logged **`0` Category `24` explosives** across 38 fights. And on AoE-pulse fights (`Council`, `Nythus`, `Old Gloomlurker`), **`Concentration Aura [19746]`** (party-only `35%` pushback immunity) directly protects your `Wrack` and `Hellfire` ticks.
-    - **Fix:** Re-pop `Cerebral Cortex Compound` on the 60m mark before `F36`; put **`+5` All Resistances `[ench=1888]`** on `Arcanoweave Cloak` (Phase 1 BiS — never Phase 2 `Subtlety`) and upgrade Legs/Hands; confirm **`Rune of the Dawn [item=19812]`** (`+46` SP vs. Undead, `95%` Top-20 adoption!) is swapped on `F36 Gharalis` & `F41 Kathris`; bring **`Goblin Sapper Charge`** (or non-Engineering **`SAF-T Clever Dynamite [item=260814]`**); and ask for a Paladin's party-only **`Concentration Aura`** on Council/Nythus/Gloomlurker.
+# Lockbron James — Affliction Warlock Hyjal Summit Review
+
+**Verdict:** You finished **#2 overall Boss DPS (885.7 DPS, 89.3 avg parse, three 99s, 98 Nythus, 0 deaths, 0 cancelled boss casts)** and **#1 Raid Trash DPS (792.0 DPS, 928.5k dmg)**—crushing mirror Dis Enchanting by +280.1 Boss DPS with sharp 3/3 Elemental Purging pre-pots and an F44 Draconic Emblem swap. Reaching a 95+ average comes down to four self-inflicted leaks: cutting 113/214 Wrack channels early (3.28 h/c vs #1 4.21–4.50), assassinating your own Analyzing Weaknesses on 5 bosses (1.53s on F14; 1,403 Rune self-crit on F7), target/opener breakdowns (F46 38 GCDs on Wild Spirits, F24 5.78s AFK, F30 2.82s Dreadsteed, F43 Barkskin Sendariel), and missed Pots/Runes + dropped Infallible Mind and an unenchanted cloak.
+
+## Priority Fixes
+
+1. **Stop Clipping Wrack (`sp=1316697`) Channels (+50–95 Boss DPS):** **Proof:** Only 76/206 non-tail boss Wracks reached ≥5.5s (3.28 h/c across 214c/702h vs #1 4.21–4.50 h/c); outside 17 Spell Resists (7.9%), you clipped 113 channels—91 with GCDs (41 Corr, 21 BoA, 17 Life Tap, 6 SB, 2 CoE, 2 DC, 2 HF), 8 self/swap clips (2.11–4.50s), and 14 with off-GCD items (F9 `00:14.62` at 0.89s Rune, F7 `01:00.16` 1.16s Pot, F14 `02:07.21` 1.48s Pot, F44 `00:30.85` 1.95s Fire Shield, F30 `00:11.93` 2.68s AW, F1 `00:13.81` 3.25s Greench). **Fix:** Refresh DoTs <4.5s before channeling, wrap Wrack in `[nochanneling:Wrack]`, clip only after ≥2 ticks if Corruption or BoA has already dropped (never for Life Tap, Siphon Life, Nightfall, or items), and chain Life Tap after tick 6 so the expired 5s FSR ticks Spirit mana freely while preserving Wrack's half-tick DoT doubling.
+2. **Stop Assassinating Analyzing Weaknesses (`sp=1291101`) With SB or Rune Crits (+25–45 Boss DPS):** **Proof:** Any non-periodic crit instantly deletes Weakness Analyzer (`item=272438`, 20s +5% Crit); you vaporized 65.21s across 5 bosses—F14 (`00:06.75` SB crit → dead in 1.53s, 92.4% lost!), F27 (`00:12.29` SB → 6.91s), F24 (`02:35.26` SB → 6.97s), F44 (`00:11.16` SB → 7.25s), and F7 (`00:17.48` Demonic Rune 1,403 self-crit → dead at 12.12s!). **Fix:** Copy your A-grade F41 opener (`00:06.26` SB → `00:07.27` AW = 20.00s): hold every Shadow Trance (`sp=17941`) SB, Death Coil (`sp=17926`), and Demonic/Dark Rune until AW expires at 20.0s.
+3. **Fix F46 Wild King Target Selection & Pre-Summon Inferno on ST Bosses (+175 DPS Wrack on F46, +40–80 DPS F1/F46):** **Proof:** Dumping 38 GCDs (12 BoA, 6 SL, 2 CoE, 5 Wrack, 13 Corr) onto dying Wild Spirits collapsed F46 boss Wrack uptime to 30.45% (130.3 DPS, 2.86 h/c) vs #1 Toxicfluid Forever's 58.02% (305.3 DPS, 4.21 h/c; BoA 8.09 vs 13.17 h/c; SL 6.58 vs 15.17 h/c), while hard-casting Inferno (`sp=1122`) at `00:00.10–00:02.07` wasted 2.0s + a full mana bar (16 Life Taps vs #1 6) instead of matching your F1 pre-summon (147.3 DPS) or #1 Gaudi's F1 Treant meteor (`sp=22699`, +64.7 DPS / 7,654 dmg). **Fix:** Toss only instant Corruption onto Wild Spirits for Nightfall, keep 3/3 Soul Siphon (`sp=17804`) + 6-tick Wrack locked on Valdrus, pre-summon Inferno pre-pull on outdoor ST bosses (coexists with Burning Shadow `sp=18789`), and save in-combat Inferno meteor for 5+ add waves.
+4. **Enforce -120s Elemental Purging Pre-Pots & Strict 2m Pot/Rune Cadence (+35–60 Boss DPS):** **Proof:** Pre-potting Elemental Purging (`item=250954`, `sp=1252558`, +105 SP 5m) at -60s (940.3s) on F7 locked Major Spellblasting (`item=250937`, `sp=1251932`) until `01:01.33`, while delays cost 5 Pots and 3+ Runes (F46 1/2 Pots 93.8s unused & 1/2 Runes → 16 LT; F24 held to `02:29.04` → 17 LT; F43 Pot #1 `01:00.12` missed `00:27.43` Hellfire #1 & Pot #3, Rune #1 `03:56.86` → 23 LT, 0 Amp Curse; F36 `00:57.30` Pot eaten by `01:20.03` Piercing Wail `sp=1287735`; F44 Pot #2 29.3s late at `02:34.37`; F1 `00:50.05` missed both Hellfires). **Fix:** Pre-pot Elemental Purging at -120s (F7/F30/F43) so Spellblasting stacks at `00:05`, press Pot #2 at `02:05` (`04:05` Council), and pop Runes at `~00:26` (post-AW) & `~02:26` to slash your 97 boss Life Taps (`sp=11689`, 145.5s).
+5. **Fix Boss Target, Phase & CoE Discipline (+30–70 Boss DPS):** **Proof:** On F43 Council you cast 0 Amplify Curse (`sp=18288`) and funneled Pre-SB/BoA/2× SL/SB/Wrack into Barkskin-armored (`sp=1289128`, -20–28% DR, 95%+ up) Elder Sendariel (crashing Wrack to 379.3 avg vs 510–568); on F44 Nythus you pressed Life Tap at `00:57.87` just 2.04s into Unstable Dream's (`sp=1270643`, `00:55.83`) +1000% mana regen; on F24 you put SL on Sylandris (`00:14.02`) then Wrack on Aelandra (`00:15.48`, 2/3 Soul Siphon); and you overlapped Dis Enchanting's CoE (`sp=1311680`) on 5 bosses (F30 `00:04.29`, F46). **Fix:** Focus Mave/Baelin on Council (keep BoD `sp=603` on Starsong + press Amp Curse), never Life Tap in Unstable Dream, verify all 3 DoTs share your Wrack target, and let Dis solo ST CoE (CoR `sp=11717` was rightly skipped since it doesn't stack with our Druids' 91.4% Faerie Fire `sp=9907`).
+6. **Commit Full Hellfire (`sp=11684`) Cycles + Major Firestone Swap on AoE Bosses (+100–300 DPS on F1/F43):** **Proof:** You beat #1 on every DoT on F1 (+224.1 Corr) and F43 (+228 combined DoTs), yet trailed #1 Gaudi Ftd on F1 Hellfire (-275.4 DPS: 2/15.8%/135h vs 6/35.3%/269h) and #1 Pao Omega on F43 Hellfire (-932.6 DPS: 7/34.0%/661h vs 17/44.1%/1,828h in 40/11/0 Fel Conc 3/3 + Grim Reach 2/2). **Fix:** Swap Slot B from Major Spellstone (`item=13603`, `ench=8061`) to Major Firestone (`item=13701`, +21 Fire / +2% Crit—Haste doesn't speed Hellfire or Wrack!) alongside Wizard Oil (`item=20750`, `ench=2627`) on Bandalar & Council, and stack Oil of Immolation (`sp=11350`) + Spellblasting + full Hellfires on Treant waves.
+7. **Delete the F24 Pull AFK, F30 Horseback Pull, F20 Dodge Gaps & 22–25s Siphon Life Clips (+80–140 DPS on F24/F36):** **Proof:** F24 had a 5.78s pull AFK, 3 micro-Hellfires (4.94s, 3.16s, 2.21s = 23h/26.1 DPS), and 4 straight Life Taps (`01:29.40–01:33.86`); F30 sat mounted on Dreadsteed (`sp=23161`) for 2.82s (2.29%); F20 had three 3.37–3.58s zero-cast Collapsing Star gaps (`00:19.64`, `00:37.80`, `01:13.72`); and you clipped 30s Siphon Life (`sp=18881`) with 22–25s left (`F24 00:52.47→00:57.70` 24.77s, `F36 00:56.66→01:03.99` 22.67s mid-Pot!, `F27 00:40.84→00:48.38` 22.47s) plus F46 Corr (`01:18.86→01:28.57` 8.29s). **Fix:** Dismount by -5s, press instant DoTs/Life Tap while dodging F20 stars, skip F24 Hellfire unless adds live ≥8s, and never overwrite DoTs early (Forever has zero Pandemic rollover!).
+8. **Standardize -2.8s Pre-Cast Shadow Bolt & Convert Nightfall Outside AW (+15–30 Boss DPS):** **Proof:** Only 6/13 pulls had clean pre-cast SB (F7, F9, F14, F27, F41, F43); F1 (`00:00.18`) and F20 (`00:00.05`) hard-cast post-pull (-2.5–3.0s delay) and 5 skipped it, while 13/71 Shadow Trance (`sp=17941`) procs expired (18.3%: F1 3/4 at 5.98s hold, F9/F41/F43 2 each, F14/F20/F44/F46 1 each). **Fix:** Pre-cast Shadow Bolt R9 (`sp=11661`, 2.94s) at -2.8s every pull to fish Shadow Vulnerability (`sp=17794`, +20% Shadow 12s), and fire Nightfall immediately after your current Wrack whenever AW is off.
+9. **Close Your Forever Spell Hit Gap Toward 12% Gear Cap (+25–40 Boss DPS):** **Proof:** Forever's boss Spell Hit cap is 17% (170 Rating, zero 1% floor) and 5/5 Suppression (`sp=18174`) grants +5% Hit to ALL Warlock spells (incl. SB) + -20% threat; your ~3–4% gear hit (Spellweaver's Turban, Arcanoweave Cloak, Channeler's Ring) left ~8–9% miss chance, causing 8/66 (12.12%) boss SB misses, 17 Wrack resists, and Amp-buffed BoA resists (F24 `02:24.65`, F36 `00:02.62`). **Fix:** Target 2pc Demonheart (`sp=1300966`, +1% Hit) + Tempestwing Circlet / Astral Veil / Soulrip Staff / Signet of Darkhallow following SP > Crit (200% Pandemic) > Hit (12% gear cap) > Haste > Int ≈ Spell Pierce (0% negative-resist Spell Pierce on DoTs).
+10. **Refresh Infallible Mind, Enchant Arcanoweave Cloak, Confirm Rune of the Dawn & Add Cat 24 Bombs (+30–55 Passive DPS):** **Proof:** Infallible Mind (`sp=10692`, +28 Int w/ Kings) died at `00:23.22` on F36 (25.89%) and stayed 0% across F41–F46 (Int dropped `364→336`), Arcanoweave Cloak (ilvl 65) had zero enchant all raid, Legs/Hands sat on +5 SP (`ench=8489`), and you logged 0 Category 24 explosives across 38 fights. **Fix:** Re-pop Cerebral Cortex Compound at 60m before F36, enchant Cloak +5 All Res (`ench=1888`, P1 BiS; Subtlety `ench=2621` is P2 AQ40), upgrade Legs → Arcanum of Focus (`ench=2544`, +8 SP) & Hands → Mystic Rugged Kit (`ench=8492`, +6 SP), confirm Rune of the Dawn (`item=19812`, +46 SP vs Undead, 38/40 Top-20) on F36/F41, carry Sapper (`item=10646`, `sp=13241`) or non-Eng SAF-T Clever Dynamite (`item=260814`, `sp=1269282`), and request party-only Concentration Aura (`sp=19746`, 35% pushback immunity) on Council/Nythus/Gloomlurker (LotP `sp=24932` & Moonkin `sp=24907` are already 45 yd raid-wide).
+
+## What You Nailed
+
+- **#1 Raid Trash DPS (792.0 DPS, 928.5k dmg) & #2 Boss DPS (885.7 DPS, 7.41% share):** Owned trash via 31 Hellfires (320.3k), 158 Corruptions (308.8k), 26 Oils of Immolation (15.6k; 37/24.4k raid-wide), 0.00s true gaps on 14/25 pulls, and four 1,000+ DPS packs (F5, F17, F25, F40).
+- **Three 99 Parses + 98 Nythus & Zero Cancelled Boss Casts:** 0.00s true dead gaps on F7 (97), F14 (99, 96.6% busy), and F44 (98, 97.5% busy), A-grade F41 opener (`00:06.26` SB → `00:07.27` AW), and 0.07s Fear recovery on F46 (`02:24.75→02:24.82`).
+- **High-IQ Forever Prep & Swaps:** 100% Flask/Food/Shadow/Arcane/Fire/Mongoose/Phalanx, dual Wizard Oil + Major Spellstone (1.471s GCD), swapped-Imp Burning Shadow (`sp=18789`), 3/3 Elemental Purging pre-pots (F7/F30/F43), F44 Draconic Emblem (`sp=1318930`, 18.0% up), and F1 pre-summoned Inferno (147.3 DPS, beat #1's 140.3!).
+- **Zero Deaths Across 38 Fights & Elite Off-Target Bane of Doom:** Survived 49 self-damaging Hellfires (54.8k SL leech + 3 Healthstones `sp=11732` + 3 Death Coils) while hitting 93.5–100% Corruption on 11/13 bosses and 3/3 BoD on F43 Starsong (21.6k, 7.2k avg).
+
+## Boss & Trash Scorecard
+
+| Fight | Encounter | Dur | DPS | Parse | #1 Bench | Active | Key Note |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **F1** | Bandalar | 1:56.5 | **1,353.3** | 99 | 1,471.6 | 96.4% | Pre-Inferno (147.3 DPS); 2 vs 6 Hellfires; late Pot (`00:50`); 3/4 NF exp |
+| **F7** | Ancient of Decay | 1:13.7 | **981.6** | 97 | 1,340.5 | 95.9% | 0 gaps & -60s Purging (locked Pot to `1:01`); Rune self-crit killed AW |
+| **F9** | Time-Lost Battalion | 2:29.3 | **687.4** | 86 | 920.7 | 94.6% | 2/2 Pots, 100% Corr; worst Wrack (2.78 h/c, `00:14.62` 0.89s clip) |
+| **F14** | Sylvestris & Stormwraith | 2:28.3 | **956.9** | 99 | 1,131.6 | 96.6% | 0 gaps, 95%+ DoTs, 2/2 Pots; `00:06.75` SB killed AW (1.53s) |
+| **F20** | Priestess of the Eclipse | 1:35.7 | **769.8** | 88 | 1,210.9 | 94.8% | Three 3.4–3.6s star-dodge gaps; post-pull SB; 9/14 Wracks clipped |
+| **F24** | Restoration of Ala'ro | 3:44.1 | **575.3** | 69 | 1,049.4 | 82.8% | 5.78s pull AFK; wrong-target SL; CDs held 2m29s; 17 LT; SB killed AW |
+| **F27** | Tracker Stillwind | 2:10.9 | **812.9** | 91 | 1,142.6 | 97.5% | Clean pre-SB & 3/3 NF; Freezing Trap `01:06.13`; SB killed AW (6.91s) |
+| **F30** | Old Gloomlurker | 2:03.2 | **1,002.4** | 99 | 1,286.0 | 95.3% | 100% Purging (from F28), best Wrack (3.93 h/c); mounted 2.82s at pull |
+| **F36** | Gharalis the Abyssal | 1:29.7 | **664.8** | 60 | 1,049.7 | 95.1% | Held Pot (`00:57.30`) eaten by `01:20.03` Wail; 3 resists; Infallible died |
+| **F41** | Kathris the Haunted | 2:13.8 | **772.8** | 90 | 1,114.9 | 96.8% | Grade A opener (20.0s AW!); 2× Soul Rip CCs; 0% Infallible; 2/7 NF exp |
+| **F43** | Council of Thorns | 4:11.9 | **1,138.9** | 93 | 1,814.0 | 99.0% | 286.9k (9.5% share, 88.4% Purging, 3 BoD); 0 Amp; Barkskin pull; 23 LT |
+| **F44** | Nythus the Dreambound | 3:42.2 | **983.4** | 98 | 1,209.0 | 98.2% | 0 gaps, Draconic Emblem swap, 2/2 Pots/Runes; SB killed AW; Dream LT |
+| **F46** | The Wild King | 3:40.1 | **807.0** | 92 | 1,085.6 | 99.0% | 38 GCDs on Wild Spirits (-175 Wrack DPS); hard Inferno; 1/2 Pots; 16 LT |
+| **BOSS** | **All 13 Bosses** | **33:00** | **885.7** | **89.3** | — | **95.5%** | **#2 Boss DPS (7.41%), 93.2% true busy, 94.5s true dead, 3.28 Wrack h/c** |
+| **TRASH** | **All 25 Trash Pulls** | **19:32** | **792.0** | — | — | **84.4%** | **#1 Raid Trash DPS (928.5k), 90.1% true busy, 14/25 pulls 0.00s gaps** |
+
+## Opener & Prep Checklist
+
+**Sim APL Opener (`aff_wrack.apl.json`, 1.471s GCD):** -120s Elemental Purging *(F7/F30/F43)* / Pre-summon Inferno *(outdoor ST)* → -2.8s Pre-cast Shadow Bolt R9 → `0:00 CoE` *(if assigned)* → Corruption → Amp Curse + BoA → Siphon Life → Weakness Analyzer + Major Spellblasting → 6.0s Wrack. **Sacred `0:06–0:26` Rule:** Hold all Shadow Bolt, Death Coil, and Demonic/Dark Runes until Analyzing Weaknesses expires at 20.0s.
+
+| Boss | 1st Cast | CD / Pot Sync | Grade | Exact Leak vs. APL |
+| :--- | :---: | :--- | :---: | :--- |
+| **F1** Bandalar | 0.18s B (3.12s C) | AW 7.82s (20s) · Pot 50.05s | B- | Post-pull Hard-SB (-2.94s); 17.06s Greench clipped Wrack (3.25s); Pot missed HF |
+| **F7** Decay | 1.73s C (Pre-SB) | -60s Purging · AW 5.39s (**12.12s!**) · Pot `01:01` | B | -60s Purging locked Pot; 17.48s Rune clipped Wrack (5.08s) & 1,403 self-crit killed AW |
+| **F9** Battalion | 1.24s C (Pre-SB) | AW+Pot 5.13s (20s) · Rune 15.51s | B+ | Textbook 0–6s; 13.16s SB gambled AW; 15.51s Rune clipped Wrack at **0.89s** |
+| **F14** Sylvestris | 2.21s C (Pre-SB) | AW+Pot 5.94s (**1.53s!**) · Rune 13.31s | C | A+ first 5.94s, then 06.75s SB crit killed AW in **1.53s** (92.4% lost); Rune clip |
+| **F20** Priestess | 0.05s B (2.99s C) | AW+Pot 7.02s (20s) · Rune 13.29s | B- | Post-pull Hard-SB (-2.5s); 19.64s SB risked AW + 3.58s dodge gap |
+| **F24** Ala'ro | **5.78s C** | **0 Amp/AW/Pot** (held 2m29s!) | F | 5.78s AFK; SL on Sylandris then Wrack on Aelandra (2/3 SS); lost opener Pot |
+| **F27** Stillwind | 1.58s C (Pre-SB) | AW+Pot 5.94s (**6.91s!**) · Rune 21.64s | C+ | Clean 6.40s, then 12.29s Nightfall SB crit killed AW at **6.91s** (65.5% lost) |
+| **F30** Gloomlurker | **2.83s C (Mounted!)** | 100% Purging · AW+Pot 14.61s · Amp CD | D+ | Sat on Dreadsteed 2.82s; Amp lost on F29 reset; 14.61s AW clipped Wrack (2.68s) |
+| **F36** Gharalis | 1.15s C | **0 AW/Pot** (held to 57.30s!) | D | No pre-SB; held CDs into Wail; 17.92s DC clipped Wrack (1.48s); 3 resists |
+| **F41** Kathris | 1.76s C (Pre-SB) | AW+Pot 7.27s (**20.00s!**) · Rune 24.97s | A | **Best pull:** dumped 6.26s NF SB before AW, then chained two full 6.0s Wracks |
+| **F43** Council | 1.00s C (Pre-SB) | 88.4% Purging · **0 Amp** · AW 26.28s · Pot `01:00` | C | Great 3.08s Starsong BoD, but 0 Amp Curse, Barkskin pull, un-potted HF #1 |
+| **F44** Nythus | 0.76s C | AW+Pot 5.05s (**7.25s!**) · Draconic swap | B- | Fast 0.76s engage & swap; skipped pre-SB; 11.16s SB crit killed AW (7.25s) |
+| **F46** Wild King | 0.10s B (**Hard-Inf**) | AW+Pot 6.34s (20s) · Rune 25.77s | C+ | Hard-cast Inferno (0.10–2.07s) burned tempo + mana bar (16 LT vs #1 6) |
+
+| Prep Category | Current Setup | Upgrade / Forever Rule |
+| :--- | :--- | :--- |
+| **Flask** | 13/13 Supreme Power (`sp=17628`) | 100% BiS locked in |
+| **Weapon & Imbues** | Rod of the Ogre Magi (`ench=7662` +65 SP) + Wizard Oil (`ench=2627`) + Major Spellstone (`ench=8061`) | Swap Slot B to **Major Firestone** (`item=13701`, +21 Fire/+2% Crit) on F1/F43 Hellfire fights; keep Spellstone on ST |
+| **Food & Elixirs** | +28 SP (`sp=1249520`), Shadow/Arcane/Fire/Mongoose/Phalanx; Infallible died F36 | Re-pop **Infallible Mind** (`sp=10692`) at 60m before F36 (lost 0% F41–F46); Mongoose > Owl (Arcane Brilliance overwrites Owl!) |
+| **Pots & Explosives** | 3/3 Purging (`sp=1252558`), 17/22 Spellblasting (`sp=1251932`), 13 Runes, 37 Oils (`sp=11350`), 0 Cat 24 | Pre-pot Purging at **-120s** (not -60s); hit 2m Pot/Rune cycles; add **Sapper** (`item=10646`, `sp=13241`) or non-Eng **SAF-T Dynamite** (`item=260814`, `sp=1269282`) |
+| **Swap Trinkets** | Vilebranch Icon (`item=270276`) + Weakness Analyzer (`item=272438`) + F44 Draconic (`item=22268`) | Confirmed F44 Draconic swap (`sp=1318930`); verify **Rune of the Dawn** (`item=19812`, +46 SP vs Undead, 95% Top-20) on F36/F41 |
+| **Enchants** | **Back (Arcanoweave Cloak) BARE** · Legs/Hands +5 SP (`ench=8489`) · Boots +8% Speed (`ench=8737`) | Enchant Back **+5 All Res** (`ench=1888`, P1 BiS; Subtlety `ench=2621` is P2), Legs **Arcanum of Focus** (`ench=2544`, +8 SP), Hands **Mystic Rugged Kit** (`ench=8492`, +6 SP) |
+| **Talents & Buffs** | 35/11/5 (Imp DS `sp=18789` verified) | **100% P1 Raid BiS** (94.2% Hyjal Top-20); optional 40/11/0 for #1 Council; request party-only **Concentration Aura** (`sp=19746`) on Council/Nythus/Gloom |
+
+## Deep-Dive Forensic Receipts
+
+<details>
+<summary>Full 25-Pull Trash Audit (792.0 DPS · #1 Raid · 928,544 Dmg · 0.00s Gaps on 14/25 Pulls)</summary>
+
+31 Hellfire (320.3k), 158 Corruption (308.8k), 67 BoA (142.6k), 52 Wrack (73.3k), 35.8k SB, 26 Oil of Immolation (15.6k); only 1 cancelled cast all raid (F22 `00:59.19` Dreadsteed).
+
+| Fight | Trash Pack | Dur | DPS | Busy % | 1st Cast | HF/Wr/LT/Oil | Forensic Note |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **F3** | Steelbark Ancient | 54.4s | 586.0 | 98.5% | 0.50s | 2/2/1/0 | 0.00s true gaps; clean 98.5% busy |
+| **F4** | Druid of the Claw | 115.9s | 790.8 | 93.9% | 0.24s | 4/5/8/4 | 5.07s post-LT move gap; 4× Oil+HF |
+| **F5** | Druid of the Claw | 25.7s | **1,015.4** | 98.6% | 0.31s | 0/2/0/0 | 0.00s gaps; 1k+ multi-DoT cleave |
+| **F6** | Druid of the Claw | 71.4s | 949.8 | 96.0% | 0.45s | 3/1/4/3 | 3.38s LT→LT move; 3× Oil+HF |
+| **F10** | Huntress | 3.2s | 100.0 | 72.0% | 0.90s | 0/1/0/0 | 3.2s stray mob; 1 Wrack @ 0.90s |
+| **F11** | Blackthorne Sentinel | 39.4s | 950.3 | 97.0% | 0.65s | 2/1/1/1 | 0.00s gaps; flawless 2× HF+Oil |
+| **F12** | Druid of the Claw | 38.9s | 907.6 | 93.6% | 1.41s | 1/2/1/1 | 0.00s gaps; clean |
+| **F13** | Druid of the Claw | 56.8s | 981.7 | 97.7% | 0.08s | 3/1/4/3 | Instant 0.08s pull, 3× Oil+HF |
+| **F15** | Starsong / Council RP | 11.7s | **0.0** | 38.3% | 5.63s | 0/0/1/0 | Brief transit aggro (5.63s LT → 7.33s mount) |
+| **F16** | Starsong / Sendariel | 17.1s | 661.0 | 96.2% | 0.60s | 0/2/0/0 | 0.00s gaps; clean |
+| **F17** | Blackthorne Sentinel | 28.9s | **1,015.7** | 96.2% | 0.53s | 1/1/0/1 | 0.00s gaps; 1k+ Oil+HF |
+| **F18** | Ancient Protector | 30.4s | 936.1 | 95.4% | 0.70s | 0/3/0/0 | 0.00s gaps; clean |
+| **F19** | Elder Frostsaber | 83.8s | 904.5 | 85.0% | 1.78s | 3/1/4/3 | 11.92s dead (3.93s LT→LT + 7.99s tail) |
+| **F22** | Snow Giant | 159.4s | 684.8 | 89.4% | 2.65s | 3/10/12/3 | 9.64s chain transit; Dreadsteed 22.05s & cancel 59.19s |
+| **F23** | Stone Giant | 44.6s | 852.1 | 96.0% | 1.60s | 1/1/1/1 | 0.00s gaps; clean |
+| **F25** | Blackthorne Ranger | 34.5s | **1,019.5** | 97.2% | 0.90s | 2/0/0/1 | 0.00s gaps; 1k+ 2× HF+Oil |
+| **F26** | Snow Giant | 16.7s | 758.3 | 94.4% | 0.93s | 0/4/0/0 | 0.00s gaps; clean |
+| **F28** | Council Trash Pack | 111.9s | 691.1 | 79.4% | 4.59s | 0/7/6/0 | 23.85s dead (4.59+5.82+13.44s); smart Purging pre-pot `01:19.96` (3436.15s) for F30! |
+| **F29** | Gloomlurker (Reset) | 8.7s | **0.0** | 50.4% | 1.90s | 0/0/0/0 | Reset pre-pull (3.32s Amp burned 3m CD for F30!) |
+| **F33** | Underdusk Frenzy | 5.4s | **0.0** | 0.0% | — | 0/0/0/0 | 5.4s micro-pack melted |
+| **F35** | Underdusk Frenzy | 5.1s | **0.0** | 0.0% | — | 0/0/0/0 | 5.1s micro-pack melted |
+| **F37** | Ancient Protector | 95.7s | 674.8 | 92.1% | 0.22s | 3/3/6/2 | 7.98s dead (4.50s SB→BoA + 3.48s LT→SB) |
+| **F38** | Stone Giant | 26.2s | 843.8 | 99.6% | 0.02s | 0/4/0/0 | Instant 0.02s engage, 99.6% busy |
+| **F39** | Druid of the Claw | 52.8s | 808.5 | 86.7% | 0.73s | 1/2/1/1 | 3.53s gap post-Wrack |
+| **F40** | Druid of the Claw | 33.9s | **1,052.3** | 90.9% | 1.40s | 2/1/0/2 | Peak trash pull (1,052.3 DPS), 2× Oil+HF |
+
+</details>
+
+<details>
+<summary>Boss GCD Cadence, Wrack Clip Forensics, Nightfall & Cooldown Audit (All 13 Bosses)</summary>
+
+Raw >2.5s boss gaps = 1,014.95s, of which **920.46s (90.7%)** was active Wrack (6.0s) and Hellfire (15.0s) channeling; **True Dead Gaps = 94.49s** (20 gaps; 44.9s mechanic CC). Excludes 8 boss-mechanic self-triggers (7 Emerald Weakness `sp=1289126`, 1 Unstable Dream `sp=1270810`).
+
+| Fight | True Busy | True Dead | Wrack (C/H, h/c) | Nightfall | Pot / Rune / AW / Amp | LT | Key Drift / Gap / Clip Receipt |
+| :--- | :---: | :---: | :---: | :---: | :--- | :---: | :--- |
+| **F1** | 95.2% | 2.72s (1) | 11/41 (3.73, 7<5.5s) | 1/4 (3 exp) | 1/1 (`00:50`) · 1 · 20.0s · 1 | 3 | `00:25.15–00:27.86` (2.72s Treant swap); Greench & Rune clips |
+| **F7** | 95.1% | 0.00s (0) | 15/47 (3.13, 11<5.5s, 3r) | 1/1 (0) | Purg -60s · 1/1 (`01:01`) · 1 · **12.1s** · 1 | 0 | `00:17.48` Rune 1,403 self-crit killed AW; `01:00.16` Pot 1.16s clip |
+| **F9** | 95.9% | 2.76s (1) | 18/50 (**2.78**, 13<5.5s, 2r) | 6/8 (2 exp) | 2/2 (`00:05, 02:06`) · 1 · 20.0s · 1 | 8 | `02:14.73–02:17.49` (2.76s swap); `00:14.62` Rune **0.89s** clip |
+| **F14** | 96.6% | 0.00s (0) | 19/71 (3.74, 11<5.5s, 2r) | 6/7 (1 exp) | 2/2 (`00:06, 02:09`) · 1 · **1.5s!** · 1 | 5 | `00:06.75` SB crit killed AW in 1.53s; `02:07.21` Pot 1.48s clip |
+| **F20** | 91.5% | 10.35s (3) | 14/45 (3.21, 9<5.5s) | 4/5 (1 exp) | 1/1 (`00:07`) · 1 · 20.0s · 1 | 4 | `00:19.64` (3.58s), `00:37.80` (3.37s), `01:13.72` (3.40s) star dodges |
+| **F24** | 84.2% | **36.96s** (8) | 16/48 (3.00, 10<5.5s) | 6/6 (0) | **1/2 (`02:29`)** · 1/2 · **7.0s!** · 1 | **17** | `00:00–05.78` AFK; `01:49.82–02:04.42` wave; 4 straight LT `01:29–01:34` |
+| **F27** | 93.8% | 3.93s (1) | 20/63 (3.15, 9<5.5s, 2r) | 3/3 (0) | 1/2 (`00:06`) · 1 · **6.9s!** · 1 | 6 | `01:04.95–01:08.89` (Freezing Trap `sp=1294444`); SL clipped 22.47s left |
+| **F30** | 94.7% | 2.83s (1) | 15/59 (**3.93**, 10<5.5s) | 4/4 (0) | 100% Purg · 1/1 (`00:15`) · 1 · 20.0s · 1 | 2 | `00:00–02.83` mounted on Dreadsteed; `00:11.93` AW 2.68s clip |
+| **F36** | 83.3% | 10.23s (1) | 12/35 (2.92, 7<5.5s, 2r) | 3/3 (0) | 1/1 (`00:57`) · 0 · 20.0s · 1 (res) | 0 | `01:19.48–END` (`01:20.03` Wail 8s CC); 8.6% Wrack crit; SL clipped 22.67s |
+| **F41** | 90.1% | 10.83s (2) | 16/60 (3.75, 9<5.5s, 1r) | 5/7 (2 exp) | 1/2 (`00:07`) · 1 · **20.0s** · 1 | 3 | `00:35.37–40.56` (5.19s) & `01:12.64–18.29` (5.64s) Soul Tether/Rip CCs |
+| **F43** | 95.8% | 2.60s (1) | 7/20 (2.86, 5<5.5s) | 6/8 (2 exp) | 88.4% Purg · **2/3 (`01:00, 03:23`)** · 1/2 · 20.0s · **0** | **23** | `00:12.77–00:15.36` (2.60s); 0 Amp Curse; Rune #1 at `03:56.86` |
+| **F44** | **97.5%** | 0.00s (0) | 30/103 (3.43, 17<5.5s, 3r) | 8/9 (1 exp) | 2/2 (`00:05, 02:34`) · 2/2 · **7.3s!** · 1 | 10 | `00:57.87` LT in Unstable Dream; `00:30.85`/`02:09.22` Fire Shield clips |
+| **F46** | 92.3% | 11.29s (1) | 21/60 (2.86, 12<5.5s, 2r) | 5/6 (1 exp) | **1/2 (`00:06`)** · 1/2 · 20.0s · 1 | **16** | `02:13.53–02:24.82` (10s Dreadful Screech `sp=1269585` Fear, 0.07s recov) |
+
+**Exact 8 Self/Swap Wrack Clips (2.11–4.50s):** F46 `01:12.60` (2.11s), F27 `00:30.85` (3.03s), F24 `02:36.72` (3.28s), F46 `03:33.95` (4.12s), F30 `01:09.15` (4.38s), F7 `00:30.33` (4.49s), F30 `00:14.87` (4.50s), F36 `00:20.06` (4.50s). **Healthstone/DC Wrack Clips:** F36 `00:50.08` (3.22s HS), F46 `02:50.00` (3.05s HS), F36 `00:17.92` (1.48s DC), F43 (1 DC).
+
+</details>
+
+<details>
+<summary>#1 Benchmark Decomposition (F1, F43, F46) + Same-Raid Mirror Diff vs. Dis Enchanting</summary>
+
+| Boss | Lockbron vs. #1 Forever | Exact Spell-by-Spell Delta | Root Cause |
+| :--- | :---: | :--- | :--- |
+| **F1 Bandalar** | 1,353.3 vs **1,471.6** (Gaudi Ftd, -118.3) | Hellfire **-275.4** (286.3 vs 561.7), BoA **-166.7** (223.2 vs 389.9), Inferno Meteor **-64.7** (0 vs 64.7). Beat #1 on Corr (+224.1), Wrack (+83.2), SL (+19.2), Pet (+7.0), Greench (+21.9), Fire Shield (+21.0). | 2 vs 6 Hellfires (15.8%/135h vs 35.3%/269h), missed 8-Treant Inferno meteor (7,654 dmg), Pot missed both HF, Spellstone over Firestone, 3/4 NF expired. |
+| **F43 Council** | 1,138.9 vs **1,814.0** (Pao Omega, -675.1) | Hellfire **-932.6** (584.1/661h vs 1,516.7/1,828h). Beat #1 on BoA (+94.3), Corr (+86.4), BoD (+47.1), SB (+24.4), Fire Shield (+13.2). | #1 ran 40/11/0 + Firestone + 17 stacked Hellfires (44.1%) vs 7 (34.0%); Lockbron hit Barkskin Sendariel (379.3 Wrack avg), 0 Amp, late Pot #1 (`01:00.12`), late Rune (`03:56.86`). |
+| **F46 Wild King** | 807.0 vs **1,085.6** (Toxicfluid, -278.6) | **Wrack -175.0** (130.3/30.5% vs 305.3/58.0%), Corr -68.6, BoA -27.6, SB -26.5, SL -24.2. Beat #1 on HF (+37.4) & Inferno (+7.1). | 38 GCDs wasted on Wild Spirits (BoA 8.09 vs 13.17 h/c, SL 6.58 vs 15.17), hard Inferno (`00:00.10`), 1/2 Pots/Runes (16 vs 6 LT), 10s Fear, 0% Infallible. |
+
+#### Same-Raid Mirror Diff: Lockbron James vs. Dis Enchanting (Both 35/11/5)
+
+| Metric | Lockbron (ilvl 62) | Dis Enchanting (ilvl 57) | Delta | Verdict |
+| :--- | :---: | :---: | :---: | :--- |
+| **Boss DPS (Avg Parse)** | **885.7** (89.3) | 605.6 (56.2) | +280.1 (+33.1) | Lockbron won 13/13 bosses (+70.3 to +895.6*; Dis tanked F43 w/ Felhunter) |
+| **CoE (`sp=1311680`) Duty** | 20 casts (26.6%) | **168 casts (86.0%)** | Dis soloed 8/13 | Raid CoE hit 95.1–100% on 13/13; stop overlapping Dis on ST (F30/F46) |
+| **Pots / Runes / Prep** | **17 SB / 3 Purg / 13 Rune** | 7 Pot / 3 Rune | Huge prep edge | Lockbron ran 100% Fire Power, 37 Oils, F44 Draconic Emblem |
+| **Life Taps (Boss / Trash)** | **97 / 50 (147)** | 202 total (14.4%) | -55 casts saved | Still bloated on F24 (17), F43 (23), F46 (16) |
+| **F46 Wild King Edge** | Hard Inf, 1 Amp, 2.86 h/c, 10s Fear | **Pre-Inf, 2 Amp, 3.69 h/c (0 res), Will to Survive + 6 Shadow Ward** | Gap shrunk to +70.3 | Dis's clean ST discipline & Fear break almost closed a 5-ilvl gap! |
+
+</details>
+
+<details>
+<summary>Talent Tree Comparison vs. Live #1 Meta (35/11/5 vs. 40/11/0)</summary>
+
+| Build Metric | Lockbron (35/11/5) | #1 Bandalar & Wild King (35/11/5) | #1 Council (40/11/0) | Verdict |
+| :--- | :---: | :---: | :---: | :--- |
+| **Top-20 Hyjal Share** | 94.2% (245/260) | 94.2% (245/260) | 3.5% (AoE specialist) | **100% BiS standard raid spec** |
+| **Affliction Core** | Suppression 5/5, Imp Corr 5/5, Malevolence 5/5, Imp LT 2/2, Imp BoA 2/2, Amp 1/1, Nightfall 2/2, Pandemic 3/3, SL 1/1, Soul Siphon 3/3, Shadow Mastery 5/5, Wrack 1/1 | Identical | Keeps Nightfall 2/2; adds **Fel Conc 3/3 + Grim Reach 2/2** | 40/11/0 prevents pushback on 17 Hellfires on F43 |
+| **Demo / Destro** | Demo Embrace 5/5, Fel Vit 3/3, Demo Aegis 2/2, **Demonic Sacrifice 1/1** + **Imp SB 5/5** | Identical | 11 Demo / 0 Destro | Imp sacrifice = **Burning Shadow (`sp=18789`, +15% Shadow)**—opposite 2004 Vanilla! |
+
+</details>

@@ -4,11 +4,11 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Classic+ Forever LLM Wiki — Chronological Audit Log (`log.md`) — MuppetAnalysis Forever Wiki</title>
-  <meta name="description" content="Classic+ Forever LLM Wiki reference: Classic+ Forever LLM Wiki — Chronological Audit Log (`log.md`)"/>
+  <meta name="description" content="Classic+ Forever reference: Classic+ Forever LLM Wiki — Chronological Audit Log (`log.md`)"/>
   <meta property="og:type" content="article"/>
-  <meta property="og:site_name" content="MuppetAnalysis · Speedrun &amp; Forensic Raid Hub"/>
+  <meta property="og:site_name" content="MuppetAnalysis · Classic+ Forever Raid Hub"/>
   <meta property="og:title" content="Classic+ Forever LLM Wiki — Chronological Audit Log (`log.md`) — MuppetAnalysis Forever Wiki"/>
-  <meta property="og:description" content="Classic+ Forever LLM Wiki reference: Classic+ Forever LLM Wiki — Chronological Audit Log (`log.md`)"/>
+  <meta property="og:description" content="Classic+ Forever reference: Classic+ Forever LLM Wiki — Chronological Audit Log (`log.md`)"/>
   <meta property="og:url" content="https://wowrevv.github.io/MuppetAnalysis/wiki/log.html"/>
   <meta name="theme-color" content="#f59e0b"/>
   <link rel="stylesheet" href="../assets/style.css"/>
@@ -16,22 +16,23 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <div class="topbar-left">
         <a class="brand" href="../index.html">
-          <span class="brand-badge">Top-10 Speed</span>
+          <span class="brand-mark">MA</span>
           <span>MuppetAnalysis</span>
         </a>
-        <nav class="breadcrumbs"><a href="../index.html">All Raids</a> <span>/</span> <a href="./index.html">Forever Wiki</a> <span>/</span> <strong>Log</strong></nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">All Raids</a> <span class="sep">/</span> <a href="./index.html">Forever Wiki</a> <span class="sep">/</span> <strong>Log</strong></nav>
       </div>
-      <div class="btn-row">
-        <a class="btn btn-sm" href="../wiki/index.html">Forever Wiki &amp; APLs</a>
-        <button class="btn btn-sm" onclick="copyText(window.location.href, 'Page link copied!')">Copy Page Link</button>
+      <div class="topbar-actions">
+        <a class="btn btn-sm btn-ghost" href="../wiki/index.html">Wiki &amp; APLs</a>
+        <button type="button" class="btn btn-sm" onclick="copyText(window.location.href, 'Link copied!')">Copy Link</button>
       </div>
     </div>
   </header>
   <main class="container">
+    <nav class="mobile-crumbs" aria-label="Breadcrumb"><a href="../index.html">All Raids</a> <span class="sep">/</span> <a href="./index.html">Forever Wiki</a> <span class="sep">/</span> <strong>Log</strong></nav>
     
-        <div class="raider-switcher"><a class="sw-pill" style="--cls-color:#f59e0b" href="./index.html">Wiki Catalog</a><a class="sw-pill" style="--cls-color:#60a5fa" href="./mechanics/forever-global-mechanics.html">Global Mechanics</a><a class="sw-pill" style="--cls-color:#34d399" href="./mechanics/consumables-and-enchants.html">Consumables &amp; Enchants</a><a class="sw-pill" style="--cls-color:#f87171" href="./bosses/hyjal-summit.html">Hyjal Top-20 Meta</a><a class="sw-pill" style="--cls-color:#c084fc" href="./bosses/barrow-deeps.html">Barrow Deeps Meta</a><a class="sw-pill" style="--cls-color:#fbbf24" href="./meta/2026-12-30-weekly-meta.html">Weekly Meta Report</a><a class="sw-pill" style="--cls-color:#38bdf8" href="./apls/README.html">52 Sim APLs</a></div>
+        <div class="switcher-bar has-select"><div class="raider-switcher"><a class="sw-pill" style="--cls-color:#f59e0b" href="./index.html">Wiki Hub</a><a class="sw-pill" style="--cls-color:#60a5fa" href="./mechanics/forever-global-mechanics.html">Global Mechanics</a><a class="sw-pill" style="--cls-color:#34d399" href="./mechanics/consumables-and-enchants.html">Consumables &amp; Enchants</a><a class="sw-pill" style="--cls-color:#f87171" href="./bosses/hyjal-summit.html">Hyjal Meta</a><a class="sw-pill" style="--cls-color:#c084fc" href="./bosses/barrow-deeps.html">Barrow Deeps Meta</a><a class="sw-pill" style="--cls-color:#fbbf24" href="./meta/2026-12-30-weekly-meta.html">Weekly Meta</a><a class="sw-pill" style="--cls-color:#38bdf8" href="./apls/README.html">52 Sim APLs</a></div><select class="mobile-jump" aria-label="Jump to report" onchange="if(this.value)location.href=this.value"><option value="./index.html">Wiki Hub</option><option value="./mechanics/forever-global-mechanics.html">Global Mechanics</option><option value="./mechanics/consumables-and-enchants.html">Consumables &amp; Enchants</option><option value="./bosses/hyjal-summit.html">Hyjal Meta</option><option value="./bosses/barrow-deeps.html">Barrow Deeps Meta</option><option value="./meta/2026-12-30-weekly-meta.html">Weekly Meta</option><option value="./apls/README.html">52 Sim APLs</option></select></div>
         <div class="report-layout">
           <article class="prose"><h1 id="classic-forever-llm-wiki-chronological-audit-log-log-md">Classic+ Forever LLM Wiki — Chronological Audit Log (<code>log.md</code>)</h1>
 <p>Append-only history of wiki ingests, weekly meta refreshes, sim APL syncs, and lint passes.</p>
@@ -43,7 +44,7 @@
         </div>
         
   </main>
-  <div id="toast" class="toast">Copied!</div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
   <script>
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -55,6 +56,42 @@
     function copyText(txt, msg) {
       navigator.clipboard.writeText(txt).then(() => showToast(msg || 'Copied to clipboard!'));
     }
+    function toggleWideTable(btn) {
+      const shell = btn.closest('.table-shell');
+      const layout = document.querySelector('.report-layout');
+      const expanded = shell.classList.toggle('is-expanded');
+      if (layout) layout.classList.toggle('wide-mode', !!document.querySelector('.table-shell.is-expanded'));
+      btn.textContent = expanded ? 'Standard Width' : 'Expand Width';
+    }
+    function toggleCardTable(btn) {
+      const shell = btn.closest('.table-shell');
+      const cards = shell.classList.toggle('mobile-cards');
+      btn.textContent = cards ? 'Table View' : 'Card View';
+    }
+    function toggleAllDrawers(btn) {
+      const ds = document.querySelectorAll('.prose details.forensic-drawer');
+      const anyClosed = Array.from(ds).some(d => !d.open);
+      ds.forEach(d => { d.open = anyClosed; });
+      btn.textContent = anyClosed ? 'Collapse All Receipts' : 'Expand All Receipts';
+    }
+    function openHashTarget() {
+      if (!location.hash) return;
+      const el = document.getElementById(location.hash.slice(1));
+      if (!el) return;
+      let p = el.closest('details');
+      while (p) { p.open = true; p = p.parentElement ? p.parentElement.closest('details') : null; }
+    }
+    function updateScrollHints() {
+      document.querySelectorAll('.table-shell').forEach(sh => {
+        const w = sh.querySelector('.table-wrap');
+        if (w) sh.classList.toggle('can-scroll', w.scrollWidth > w.clientWidth + 3);
+      });
+    }
+    window.addEventListener('resize', updateScrollHints);
+    document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', updateScrollHints));
+    updateScrollHints();
+    window.addEventListener('hashchange', openHashTarget);
+    openHashTarget();
     document.querySelectorAll('.anchor-link').forEach(a => {
       a.addEventListener('click', e => {
         e.preventDefault();

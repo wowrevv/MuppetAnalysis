@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zero-dependency static site generator + verifier for MuppetAnalysis.
 
-Reads raids/*/raid.json + raids/*/reports/*.md and builds static GitHub Pages HTML into docs/.
+Reads raids/*/raid.json + raids/*/reports/*.md + wiki/**/*.md and builds static GitHub Pages HTML into docs/.
 Run:
   python3 scripts/build_site.py          # build docs/
   python3 scripts/build_site.py --test   # build + run integrity & forbidden-term self-checks
@@ -26,15 +26,84 @@ CLASS_COLORS = {
     "Paladin": "#F58CBA",
     "Hunter": "#ABD473",
     "Rogue": "#FFF569",
-    "Priest": "#FFFFFF",
+    "Priest": "#F8FAFC",
     "Shaman": "#3B82F6",
     "Mage": "#69CCF0",
-    "Warlock": "#9482C9",
+    "Warlock": "#A78BFA",
     "Druid": "#FF7D0A",
     "Unknown": "#9AA6BE",
 }
 
+# Crisp 3–4 char non-truncating boss codes for parse heatmap strips
+BOSS_CODES = {
+    "Bandalar": "Band",
+    "Decay": "Dec",
+    "Battalion": "Batt",
+    "Sylvestris": "Sylv",
+    "Priestess": "Prie",
+    "Ala'ro": "Ala",
+    "Tracker": "Trk",
+    "Gloom": "Glm",
+    "Gharalis": "Ghar",
+    "Kathris": "Kath",
+    "Council": "Cnc",
+    "Nythus": "Nyth",
+    "WildKing": "WK",
+    "Well": "Well",
+    "Khalith": "Khal",
+    "Amethrax": "Amet",
+    "Tangleclaw": "Tang",
+    "Chillhowl": "Chil",
+    "Del'lynar": "Del",
+    "Torment": "Torm",
+    "Sonya": "Sony",
+    "Umbrinoth": "Umb",
+}
+
+SPEC_BRAIN_SLUGS = {
+    ("Druid", "Balance"): "druid-balance",
+    ("Druid", "Feral"): "druid-feral",
+    ("Druid", "Feral / Guardian"): "druid-feral",
+    ("Druid", "Guardian"): "druid-guardian",
+    ("Druid", "Restoration"): "druid-restoration",
+    ("Hunter", "Beast Mastery"): "hunter-beast-mastery",
+    ("Hunter", "Marksmanship"): "hunter-marksmanship",
+    ("Hunter", "Survival"): "hunter-survival",
+    ("Mage", "Arcane"): "mage-arcane",
+    ("Mage", "Fire"): "mage-fire",
+    ("Mage", "Frost"): "mage-frost",
+    ("Paladin", "Holy"): "paladin-holy",
+    ("Paladin", "Protection"): "paladin-protection",
+    ("Paladin", "Retribution"): "paladin-retribution",
+    ("Priest", "Discipline"): "priest-discipline",
+    ("Priest", "Holy"): "priest-holy",
+    ("Priest", "Shadow"): "priest-shadow",
+    ("Priest", "Shadow → Holy"): "priest-holy",
+    ("Rogue", "Assassination"): "rogue-assassination",
+    ("Rogue", "Combat"): "rogue-combat",
+    ("Rogue", "Subtlety"): "rogue-subtlety",
+    ("Shaman", "Elemental"): "shaman-elemental",
+    ("Shaman", "Enhancement"): "shaman-enhancement",
+    ("Shaman", "Restoration"): "shaman-restoration",
+    ("Warlock", "Affliction"): "warlock-affliction",
+    ("Warlock", "Demonology"): "warlock-demonology",
+    ("Warlock", "Destruction"): "warlock-destruction",
+    ("Warrior", "Arms"): "warrior-arms",
+    ("Warrior", "Fury"): "warrior-fury",
+    ("Warrior", "Protection"): "warrior-protection",
+}
+
+ZONE_WIKI_SLUGS = {
+    3002: ("hyjal-summit", "Hyjal Summit Meta"),
+    3003: ("barrow-deeps", "Barrow Deeps Meta"),
+}
+
 FORBIDDEN_RE = re.compile(r"\b(dbm_da|combat[-_ ]?timer|libcync|rotation\s+bot)\b", re.IGNORECASE)
+ACTION_HEADING_RE = re.compile(r"(priority\s+(fixes|action\s+plan)|coaching\s+tips|top\s+\d*\s*fixes|action\s+plan)", re.IGNORECASE)
+WIDE_HDR_RE = re.compile(r"(headline|verdict|forensic|leak|cause|note|summary|fix|driver|rule|recap|sequence|proof|detail|upgrade|finding|why|takeaway)", re.IGNORECASE)
+CODE_HDR_RE = re.compile(r"^(fight|#|seg|rank|pull|id)$", re.IGNORECASE)
+PARSE_HDR_RE = re.compile(r"parse", re.IGNORECASE)
+GRADE_HDR_RE = re.compile(r"^grade$", re.IGNORECASE)
 
 
 def parse_tier(p):
@@ -55,10 +124,24 @@ def parse_tier(p):
     return "p-0"
 
 
+def grade_class(g):
+    ch = g.strip()[:1].upper()
+    return f"g-{ch.lower()}" if ch in ("A", "B", "C", "D", "F") else ""
+
+
 def slugify(text):
     s = re.sub(r"<[^>]+>", "", text)
     s = re.sub(r"[^a-zA-Z0-9]+", "-", s.lower()).strip("-")
     return s or "section"
+
+
+def plain_md(text):
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    s = re.sub(r"`([^`]+)`", r"\1", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
+    s = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", s)
+    s = re.sub(r"<[^>]+>", "", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def render_inline(text):
@@ -72,7 +155,6 @@ def render_inline(text):
     text = re.sub(r"`([^`]+)`", stash_code, text)
     text = html.escape(text, quote=False)
 
-    # Links [label](href)
     def repl_link(m):
         lbl, href = m.group(1), html.unescape(m.group(2))
         ext = ' target="_blank" rel="noopener"' if href.startswith(("http://", "https://")) else ""
@@ -97,14 +179,134 @@ def split_table_row(line):
     return [c.strip() for c in re.split(r"(?<!\\)\|", s)]
 
 
-def md_to_html(md_text):
-    """Pure-stdlib Markdown renderer supporting headings+anchors, pipe tables, GFM alerts, lists, code & mermaid."""
+def format_semantic_cell(raw_cell, hdr_plain):
+    """Render cell HTML with automatic WCL parse badges & opener grade pills."""
+    txt = plain_md(raw_cell)
+    if PARSE_HDR_RE.search(hdr_plain):
+        m = re.match(r"^(\d+(?:\.\d+)?)(%?)(?:\s+avg)?$", txt, re.IGNORECASE)
+        if m:
+            val = float(m.group(1))
+            if 0 <= val <= 100:
+                return f'<span class="parse-badge {parse_tier(val)}">{html.escape(txt)}</span>'
+    if GRADE_HDR_RE.match(hdr_plain):
+        m = re.match(r"^([ABCDF][+-]?)$", txt)
+        if m:
+            gc = grade_class(m.group(1))
+            return f'<span class="grade-pill {gc}">{html.escape(m.group(1))}</span>'
+    return render_inline(raw_cell)
+
+
+def render_table(headers, aligns, rows, table_cls=""):
+    """Render an accessible, responsive desktop + mobile-card table with sticky key col & toolbar."""
+    ncols = len(headers)
+    nrows = len(rows)
+    hdr_plains = [plain_md(h) for h in headers]
+
+    # Analyze each column's width profile
+    col_wide = [False] * ncols
+    col_num = [False] * ncols
+    for idx in range(ncols):
+        vals = [plain_md(r[idx]) if idx < len(r) else "" for r in rows]
+        max_len = max((len(v) for v in vals), default=0)
+        if WIDE_HDR_RE.search(hdr_plains[idx]) or max_len > 52:
+            col_wide[idx] = True
+        elif max_len <= 18 and idx > 0:
+            col_num[idx] = True
+
+    # Mobile card header detection: merge short code col 0 (F1 / #1 / Seg) into col 1 title
+    merge_code_into_title = (
+        ncols >= 3
+        and (CODE_HDR_RE.match(hdr_plains[0]) or max((len(plain_md(r[0])) for r in rows if r), default=99) <= 6)
+        and not col_wide[1]
+    )
+
+    shell_classes = ["table-shell", "mobile-cards"]
+    if ncols == 2:
+        shell_classes.append("cols-2")
+    if ncols >= 6:
+        shell_classes.append("is-wide")
+    if nrows >= 16 and ncols >= 8:
+        shell_classes.append("is-tall")
+
+    th_cells = []
+    for idx, h in enumerate(headers):
+        cls = []
+        if idx == 0:
+            cls.append("col-sticky")
+        if col_wide[idx]:
+            cls.append("col-wide")
+        elif col_num[idx]:
+            cls.append("col-num")
+        al = aligns[idx] if idx < len(aligns) else "left"
+        cls_attr = f' class="{" ".join(cls)}"' if cls else ""
+        th_cells.append(f'<th{cls_attr} style="text-align:{al}">{render_inline(h)}</th>')
+
+    tr_html = []
+    for r in rows:
+        # Pad row if truncated
+        padded = list(r) + [""] * max(0, ncols - len(r))
+        code_val = plain_md(padded[0]) if merge_code_into_title else ""
+        tds = []
+        for idx in range(ncols):
+            c = padded[idx]
+            al = aligns[idx] if idx < len(aligns) else "left"
+            cls = []
+            extra = f' data-label="{html.escape(hdr_plains[idx] or f"Col {idx+1}", quote=True)}"'
+            if idx == 0:
+                cls.extend(["col-sticky", "col-key"])
+                if merge_code_into_title:
+                    cls.append("m-hide-mobile")
+                elif ncols >= 3:
+                    cls.append("m-head")
+            elif idx == 1 and merge_code_into_title:
+                cls.extend(["col-key", "m-head"])
+                if code_val:
+                    extra += f' data-code="{html.escape(code_val, quote=True)}"'
+            if col_wide[idx]:
+                cls.append("col-wide")
+            elif col_num[idx] and idx > (1 if merge_code_into_title else 0):
+                cls.append("col-num")
+            cls_attr = f' class="{" ".join(cls)}"' if cls else ""
+            tds.append(f'<td{cls_attr}{extra} style="text-align:{al}">{format_semantic_cell(c, hdr_plains[idx])}</td>')
+        tr_html.append(f"<tr>{''.join(tds)}</tr>")
+
+    toolbar = ""
+    if ncols >= 4:
+        expand_btn = (
+            '<button type="button" class="btn btn-xs btn-ghost tbl-expand-btn" onclick="toggleWideTable(this)">Expand Width</button>'
+            if ncols >= 6
+            else ""
+        )
+        hint = '<span class="tbl-scroll-hint">Scroll ↔</span>' if ncols >= 6 else ""
+        toolbar = (
+            f'<div class="table-toolbar">'
+            f'<span>{nrows} rows · {ncols} columns</span>'
+            f'<div class="table-toolbar-actions">'
+            f'{hint}{expand_btn}'
+            f'<button type="button" class="btn btn-xs btn-ghost tbl-view-btn" onclick="toggleCardTable(this)">Table View</button>'
+            f'</div></div>'
+        )
+
+    tbl_cls_attr = f' class="{table_cls}"' if table_cls else ""
+    return (
+        f'<div class="{" ".join(shell_classes)}">{toolbar}'
+        f'<div class="table-wrap"><table{tbl_cls_attr}>'
+        f'<thead><tr>{"".join(th_cells)}</tr></thead>'
+        f'<tbody>{"".join(tr_html)}</tbody></table></div></div>'
+    )
+
+
+def md_to_html(md_text, strip_leading_h1=False, strip_leading_wiki_quote=False):
+    """Pure-stdlib Markdown renderer supporting headings, semantic tables, <details>, GFM alerts, lists & mermaid."""
     lines = md_text.replace("\r\n", "\n").split("\n")
     out = []
     toc = []
     seen_ids = {}
     i, n = 0, len(lines)
     has_mermaid = False
+    has_details = False
+    current_heading = ""
+    seen_first_block = False
 
     while i < n:
         line = lines[i]
@@ -112,6 +314,40 @@ def md_to_html(md_text):
 
         if not stripped:
             i += 1
+            continue
+
+        # Native <details> drawer block
+        if stripped.lower().startswith("<details"):
+            has_details = True
+            open_attr = " open" if re.search(r"\bopen\b", stripped, re.IGNORECASE) else ""
+            i += 1
+            summary_txt = "Details"
+            body_lines = []
+            depth = 1
+            while i < n and depth > 0:
+                s_cur = lines[i].strip()
+                if s_cur.lower().startswith("<details"):
+                    depth += 1
+                    body_lines.append(lines[i])
+                elif s_cur.lower() == "</details>":
+                    depth -= 1
+                    if depth > 0:
+                        body_lines.append(lines[i])
+                elif depth == 1 and s_cur.lower().startswith("<summary>") and "</summary>" in s_cur.lower():
+                    m_sum = re.match(r"^<summary>(.*?)</summary>$", s_cur, re.IGNORECASE)
+                    if m_sum:
+                        summary_txt = m_sum.group(1).strip()
+                else:
+                    body_lines.append(lines[i])
+                i += 1
+            inner_html, _, sub_m, _ = md_to_html("\n".join(body_lines))
+            has_mermaid = has_mermaid or sub_m
+            out.append(
+                f'<details class="forensic-drawer"{open_attr}>'
+                f'<summary>{render_inline(summary_txt)}</summary>'
+                f'<div class="drawer-body">{inner_html}</div></details>'
+            )
+            seen_first_block = True
             continue
 
         # Fenced code block
@@ -130,11 +366,13 @@ def md_to_html(md_text):
                 out.append(f'<pre class="mermaid">{html.escape(body)}</pre>')
             else:
                 out.append(f"<pre><code>{html.escape(body)}</code></pre>")
+            seen_first_block = True
             continue
 
         # Horizontal rule
         if re.match(r"^-{3,}\s*$", stripped):
-            out.append("<hr/>")
+            if seen_first_block:
+                out.append("<hr/>")
             i += 1
             continue
 
@@ -143,16 +381,21 @@ def md_to_html(md_text):
         if m_h:
             lvl = len(m_h.group(1))
             raw_title = m_h.group(2).strip()
+            if lvl == 1 and strip_leading_h1 and not seen_first_block:
+                i += 1
+                continue
             rendered = render_inline(raw_title)
-            base_id = slugify(re.sub(r"`|[*_]", "", raw_title))
+            plain = plain_md(raw_title)
+            current_heading = plain
+            base_id = slugify(plain)
             cnt = seen_ids.get(base_id, 0)
             seen_ids[base_id] = cnt + 1
             hid = base_id if cnt == 0 else f"{base_id}-{cnt}"
             if lvl in (2, 3):
-                plain = html.unescape(re.sub(r"<[^>]+>", "", rendered))
                 toc.append((lvl, hid, plain))
             anchor = f'<a class="anchor-link" href="#{hid}" title="Copy link to section">#</a>' if lvl >= 2 else ""
-            out.append(f"<h{lvl} id=\"{hid}\">{rendered}{anchor}</h{lvl}>")
+            out.append(f'<h{lvl} id="{hid}">{rendered}{anchor}</h{lvl}>')
+            seen_first_block = True
             i += 1
             continue
 
@@ -173,18 +416,8 @@ def md_to_html(md_text):
             while i < n and "|" in lines[i] and lines[i].strip():
                 rows.append(split_table_row(lines[i]))
                 i += 1
-            th_html = "".join(
-                f'<th style="text-align:{aligns[idx] if idx < len(aligns) else "left"}">{render_inline(h)}</th>'
-                for idx, h in enumerate(headers)
-            )
-            tr_html = []
-            for r in rows:
-                tds = "".join(
-                    f'<td style="text-align:{aligns[idx] if idx < len(aligns) else "left"}">{render_inline(c)}</td>'
-                    for idx, c in enumerate(r)
-                )
-                tr_html.append(f"<tr>{tds}</tr>")
-            out.append(f'<div class="table-wrap"><table><thead><tr>{th_html}</tr></thead><tbody>{"".join(tr_html)}</tbody></table></div>')
+            out.append(render_table(headers, aligns, rows))
+            seen_first_block = True
             continue
 
         # Blockquote / GitHub Alert
@@ -193,16 +426,20 @@ def md_to_html(md_text):
             while i < n and lines[i].strip().startswith(">"):
                 q_lines.append(re.sub(r"^\s*>\s?", "", lines[i]))
                 i += 1
+            joined_q = "\n".join(q_lines)
+            if strip_leading_wiki_quote and not seen_first_block and "Wiki Calibration" in joined_q:
+                continue
             m_al = re.match(r"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$", q_lines[0].strip(), re.IGNORECASE)
             if m_al:
                 kind = m_al.group(1).lower()
                 first_rest = m_al.group(2).strip()
                 body_lines = ([first_rest] if first_rest else []) + q_lines[1:]
-                inner, _, _ = md_to_html("\n".join(body_lines))
+                inner, _, _, _ = md_to_html("\n".join(body_lines))
                 out.append(f'<div class="alert alert-{kind}"><div class="alert-title">{kind.upper()}</div>{inner}</div>')
             else:
-                inner, _, _ = md_to_html("\n".join(q_lines))
+                inner, _, _, _ = md_to_html(joined_q)
                 out.append(f"<blockquote>{inner}</blockquote>")
+            seen_first_block = True
             continue
 
         # Lists (unordered or ordered, supporting nested sub-items by indent)
@@ -220,7 +457,7 @@ def md_to_html(md_text):
                         continue
                     break
                 m_it = re.match(r"^(\s*)([-*]|\d+\.)\s+(.+)$", l_cur)
-                if m_it and len(m_it.group(1)) == base_indent:
+                if m_it and len(m_it.group(1)) == base_indent and m_it.group(2).endswith(".") == ordered:
                     items.append([m_it.group(3)])
                     i += 1
                 elif items and (len(l_cur) - len(l_cur.lstrip()) > base_indent):
@@ -228,34 +465,65 @@ def md_to_html(md_text):
                     i += 1
                 else:
                     break
+            is_action = ordered and base_indent == 0 and bool(ACTION_HEADING_RE.search(current_heading))
             li_out = []
             for it_lines in items:
                 head = render_inline(it_lines[0])
+                if is_action:
+                    m_tip = re.match(r"^<strong>(.+?)</strong>:?\s+(.+)$", head)
+                    if m_tip:
+                        t_head = m_tip.group(1).rstrip(":")
+                        t_body = m_tip.group(2)
+                        t_body = re.sub(r"<strong>Proof:</strong>\s*", '<span class="tip-tag tag-proof">Proof</span>', t_body)
+                        t_body = re.sub(r"<strong>Fix:</strong>\s*", '<br/><span class="tip-tag tag-fix">Fix</span>', t_body)
+                        head = f'<div class="tip-head">{t_head}</div><div class="tip-body">{t_body}</div>'
                 if len(it_lines) > 1:
-                    sub_html, _, _ = md_to_html("\n".join(it_lines[1:]))
+                    sub_html, _, _, _ = md_to_html("\n".join(it_lines[1:]))
                     li_out.append(f"<li>{head}{sub_html}</li>")
                 else:
                     li_out.append(f"<li>{head}</li>")
-            out.append(f"<{tag}>{''.join(li_out)}</{tag}>")
+            ol_cls = ' class="action-list"' if is_action else ""
+            out.append(f"<{tag}{ol_cls}>{''.join(li_out)}</{tag}>")
+            seen_first_block = True
             continue
 
-        # Paragraph
-        p_lines = [stripped]
+        # Paragraph (respect explicit trailing two-space breaks & separate **Label:** metadata lines)
+        p_raw = [line]
         i += 1
         while i < n:
-            nxt = lines[i].strip()
+            nxt_raw = lines[i]
+            nxt = nxt_raw.strip()
             if (
                 not nxt
-                or nxt.startswith(("#", ">", "```", "---"))
-                or re.match(r"^(\s*)([-*]|\d+\.)\s+", lines[i])
+                or nxt.startswith(("#", ">", "```", "---", "<details", "</details"))
+                or re.match(r"^(\s*)([-*]|\d+\.)\s+", nxt_raw)
                 or ("|" in nxt and i + 1 < n and re.match(r"^\|?[\s:|-]+\|[\s:|-]*$", lines[i + 1].strip()))
             ):
                 break
-            p_lines.append(nxt)
+            p_raw.append(nxt_raw)
             i += 1
-        out.append(f"<p>{render_inline(' '.join(p_lines))}</p>")
 
-    return "\n".join(out), toc, has_mermaid
+        # Build paragraph honoring hard breaks (trailing 2 spaces) or consecutive **Key:** lines
+        chunks = []
+        buf_line = []
+        for idx_l, raw_l in enumerate(p_raw):
+            hard_br = raw_l.endswith("  ")
+            s_l = raw_l.strip()
+            is_meta_start = bool(re.match(r"^\*\*[^*]{2,35}:\*\*\s+", s_l))
+            if idx_l > 0 and is_meta_start and buf_line:
+                chunks.append(render_inline(" ".join(buf_line)))
+                buf_line = [s_l]
+            else:
+                buf_line.append(s_l)
+            if hard_br:
+                chunks.append(render_inline(" ".join(buf_line)))
+                buf_line = []
+        if buf_line:
+            chunks.append(render_inline(" ".join(buf_line)))
+        out.append(f"<p>{'<br/>'.join(chunks)}</p>")
+        seen_first_block = True
+
+    return "\n".join(out), toc, has_mermaid, has_details
 
 
 def page_shell(title, description, rel_root, breadcrumbs_html, body_html, theme_color="#f59e0b", canonical_path="", has_mermaid=False):
@@ -276,7 +544,7 @@ def page_shell(title, description, rel_root, breadcrumbs_html, body_html, theme_
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description, quote=True)}"/>
   <meta property="og:type" content="article"/>
-  <meta property="og:site_name" content="MuppetAnalysis · Speedrun &amp; Forensic Raid Hub"/>
+  <meta property="og:site_name" content="MuppetAnalysis · Classic+ Forever Raid Hub"/>
   <meta property="og:title" content="{html.escape(title, quote=True)}"/>
   <meta property="og:description" content="{html.escape(description, quote=True)}"/>
   <meta property="og:url" content="{html.escape(og_url, quote=True)}"/>
@@ -286,23 +554,24 @@ def page_shell(title, description, rel_root, breadcrumbs_html, body_html, theme_
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <div class="topbar-left">
         <a class="brand" href="{rel_root}index.html">
-          <span class="brand-badge">Top-10 Speed</span>
+          <span class="brand-mark">MA</span>
           <span>MuppetAnalysis</span>
         </a>
-        <nav class="breadcrumbs">{breadcrumbs_html}</nav>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumbs_html}</nav>
       </div>
-      <div class="btn-row">
-        <a class="btn btn-sm" href="{rel_root}wiki/index.html">Forever Wiki &amp; APLs</a>
-        <button class="btn btn-sm" onclick="copyText(window.location.href, 'Page link copied!')">Copy Page Link</button>
+      <div class="topbar-actions">
+        <a class="btn btn-sm btn-ghost" href="{rel_root}wiki/index.html">Wiki &amp; APLs</a>
+        <button type="button" class="btn btn-sm" onclick="copyText(window.location.href, 'Link copied!')">Copy Link</button>
       </div>
     </div>
   </header>
   <main class="container">
+    <nav class="mobile-crumbs" aria-label="Breadcrumb">{breadcrumbs_html}</nav>
     {body_html}
   </main>
-  <div id="toast" class="toast">Copied!</div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
   <script>
     function showToast(msg) {{
       const t = document.getElementById('toast');
@@ -314,6 +583,42 @@ def page_shell(title, description, rel_root, breadcrumbs_html, body_html, theme_
     function copyText(txt, msg) {{
       navigator.clipboard.writeText(txt).then(() => showToast(msg || 'Copied to clipboard!'));
     }}
+    function toggleWideTable(btn) {{
+      const shell = btn.closest('.table-shell');
+      const layout = document.querySelector('.report-layout');
+      const expanded = shell.classList.toggle('is-expanded');
+      if (layout) layout.classList.toggle('wide-mode', !!document.querySelector('.table-shell.is-expanded'));
+      btn.textContent = expanded ? 'Standard Width' : 'Expand Width';
+    }}
+    function toggleCardTable(btn) {{
+      const shell = btn.closest('.table-shell');
+      const cards = shell.classList.toggle('mobile-cards');
+      btn.textContent = cards ? 'Table View' : 'Card View';
+    }}
+    function toggleAllDrawers(btn) {{
+      const ds = document.querySelectorAll('.prose details.forensic-drawer');
+      const anyClosed = Array.from(ds).some(d => !d.open);
+      ds.forEach(d => {{ d.open = anyClosed; }});
+      btn.textContent = anyClosed ? 'Collapse All Receipts' : 'Expand All Receipts';
+    }}
+    function openHashTarget() {{
+      if (!location.hash) return;
+      const el = document.getElementById(location.hash.slice(1));
+      if (!el) return;
+      let p = el.closest('details');
+      while (p) {{ p.open = true; p = p.parentElement ? p.parentElement.closest('details') : null; }}
+    }}
+    function updateScrollHints() {{
+      document.querySelectorAll('.table-shell').forEach(sh => {{
+        const w = sh.querySelector('.table-wrap');
+        if (w) sh.classList.toggle('can-scroll', w.scrollWidth > w.clientWidth + 3);
+      }});
+    }}
+    window.addEventListener('resize', updateScrollHints);
+    document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', updateScrollHints));
+    updateScrollHints();
+    window.addEventListener('hashchange', openHashTarget);
+    openHashTarget();
     document.querySelectorAll('.anchor-link').forEach(a => {{
       a.addEventListener('click', e => {{
         e.preventDefault();
@@ -334,6 +639,28 @@ def fmt_mmss(sec):
     return f"{m}:{s:02d}"
 
 
+def boss_code(short_name):
+    return BOSS_CODES.get(short_name, short_name[:4])
+
+
+def render_switcher_bar(sw_items, active_file):
+    pills = []
+    opts = []
+    for href, lbl, col in sw_items:
+        is_act = href == active_file
+        cls = "sw-pill active" if is_act else "sw-pill"
+        pills.append(f'<a class="{cls}" style="--cls-color:{col}" href="{href}">{html.escape(lbl)}</a>')
+        sel = " selected" if is_act else ""
+        opts.append(f'<option value="{href}"{sel}>{html.escape(lbl)}</option>')
+    has_select = " has-select" if len(sw_items) > 4 else ""
+    select_html = (
+        f'<select class="mobile-jump" aria-label="Jump to report" onchange="if(this.value)location.href=this.value">{"".join(opts)}</select>'
+        if len(sw_items) > 4
+        else ""
+    )
+    return f'<div class="switcher-bar{has_select}"><div class="raider-switcher">{"".join(pills)}</div>{select_html}</div>'
+
+
 def build_pace_widget(sc):
     if not sc or not sc.get("runs"):
         return ""
@@ -344,29 +671,37 @@ def build_pace_widget(sc):
         wb = b / max_tot * 100
         wt = tr / max_tot * 100
         wi = idl / max_tot * 100
+        lbl_b = f"<span>Boss {fmt_mmss(b)}</span>" if wb >= 14 else ""
+        lbl_t = f"<span>Trash {fmt_mmss(tr)}</span>" if wt >= 13 else ""
+        lbl_i = f"<span>Idle {fmt_mmss(idl)}</span>" if wi >= 13 else ""
         rows_html.append(f"""
         <div class="pace-row">
           <div class="pace-row-top">
-            <strong>{html.escape(r['label'])} — <code>{html.escape(r['total'])}</code></strong>
-            <span style="color:var(--text-muted);font-size:0.8rem;">{html.escape(r.get('note', ''))}</span>
+            <div><strong>{html.escape(r['label'])}</strong> · <code>{html.escape(r['total'])}</code></div>
+            <div class="pace-splits">
+              <span class="s-b">Boss {fmt_mmss(b)}</span> ·
+              <span class="s-t">Trash {fmt_mmss(tr)}</span> ·
+              <span class="s-i">Idle {fmt_mmss(idl)}</span>
+              {f" · {html.escape(r.get('note', ''))}" if r.get("note") else ""}
+            </div>
           </div>
           <div class="pace-track">
-            <div class="pace-seg boss" style="width:{wb:.2f}%" title="Boss Combat: {fmt_mmss(b)}">Boss {fmt_mmss(b)}</div>
-            <div class="pace-seg trash" style="width:{wt:.2f}%" title="Trash Combat: {fmt_mmss(tr)}">Trash {fmt_mmss(tr)}</div>
-            <div class="pace-seg idle" style="width:{wi:.2f}%" title="Out-of-Combat Idle: {fmt_mmss(idl)}">Idle {fmt_mmss(idl)}</div>
+            <div class="pace-seg boss" style="width:{wb:.2f}%" title="Boss Combat: {fmt_mmss(b)}">{lbl_b}</div>
+            <div class="pace-seg trash" style="width:{wt:.2f}%" title="Trash Combat: {fmt_mmss(tr)}">{lbl_t}</div>
+            <div class="pace-seg idle" style="width:{wi:.2f}%" title="Out-of-Combat Idle: {fmt_mmss(idl)}">{lbl_i}</div>
           </div>
         </div>""")
     return f"""
     <section class="pace-box" id="pace-vs-top10">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
-        <h2 style="margin:0;font-size:1.2rem;">Overall Raid Pace vs. Fastest Zone Clears</h2>
-        <span style="font-size:0.84rem;color:#4ade80;font-weight:700;">Next-Week Target: {html.escape(sc.get('projected_next_week', ''))}</span>
+      <div class="pace-head">
+        <h2>Raid Pace vs. Zone Speed Benchmarks</h2>
+        <span class="pace-target">Target: {html.escape(sc.get('projected_next_week', ''))}</span>
       </div>
       <div class="pace-legend">
         <span><i class="legend-swatch" style="background:#dc2626"></i>Boss Combat</span>
         <span><i class="legend-swatch" style="background:#2563eb"></i>Trash Combat</span>
-        <span><i class="legend-swatch" style="background:#d97706"></i>{html.escape(sc.get("idle_legend_note", "Out-of-Combat Idle / Staging"))}</span>
-        <span>Top-10 Full-Clear Cutoff: <strong>{html.escape(sc.get('target_top10_cutoff', ''))}</strong></span>
+        <span><i class="legend-swatch" style="background:#d97706"></i>{html.escape(sc.get("idle_legend_note", "Out-of-Combat Idle"))}</span>
+        <span>Top-10 Cutoff: <strong>{html.escape(sc.get('target_top10_cutoff', ''))}</strong></span>
       </div>
       {''.join(rows_html)}
     </section>"""
@@ -380,30 +715,20 @@ def build_raid_pages(raid):
     bosses = raid.get("bosses", [])
     attendees = raid.get("attendees", [])
 
-    # Switcher pills shared across all subpages of this raid
-    sw_items = [
-        ("index.html", "Raid Hub & Roster", "#f59e0b"),
-    ]
-    lead_lbl = raid.get("raid_lead_label", "Raid Lead & Speedrun Plan")
+    lead_lbl = raid.get("raid_lead_label", "Raid Lead & Speed Plan")
+    sw_items = [("./index.html", "Raid Hub & Roster", "#f59e0b")]
     if raid.get("raid_lead_report"):
-        sw_items.append((f"{raid['raid_lead_report']}.html", lead_lbl, "#f59e0b"))
+        sw_items.append((f"./{raid['raid_lead_report']}.html", lead_lbl, "#f59e0b"))
     if raid.get("master_report"):
-        sw_items.append((f"{raid['master_report']}.html", "All-in-One Master Sheet", "#60a5fa"))
+        sw_items.append((f"./{raid['master_report']}.html", "Master Copy-Paste Sheet", "#60a5fa"))
     for att in attendees:
         if att.get("report"):
-            sw_items.append((f"{att['report']}.html", att["name"], CLASS_COLORS.get(att["class"], "#9AA6BE")))
-
-    def render_switcher(active_file):
-        pills = []
-        for href, lbl, col in sw_items:
-            cls = "sw-pill active" if href == active_file else "sw-pill"
-            pills.append(f'<a class="{cls}" style="--cls-color:{col}" href="./{href}">{html.escape(lbl)}</a>')
-        return f'<div class="raider-switcher">{"".join(pills)}</div>'
+            sw_items.append((f"./{att['report']}.html", att["name"], CLASS_COLORS.get(att["class"], "#9AA6BE")))
 
     # Discord bulk link block for Raid Lead to paste in #raid-logs
     discord_index_lines = [
-        f"**{raid['date']} · {raid['zone']} ({raid['progress']}, {raid['clear_time']}) — Forensic Reviews & Speed Audit**",
-        f"- Raid Hub & Roster: {SITE_BASE}/raids/{rid}/",
+        f"**{raid['date']} · {raid['zone']} ({raid['progress']}, {raid['clear_time']}) — Raid Reviews**",
+        f"- Raid Hub: {SITE_BASE}/raids/{rid}/",
     ]
     if raid.get("raid_lead_report"):
         discord_index_lines.append(f"- {lead_lbl}: {SITE_BASE}/raids/{rid}/{raid['raid_lead_report']}.html")
@@ -428,10 +753,10 @@ def build_raid_pages(raid):
             cells = []
             for b, bp in zip(bosses, att["boss_parses"]):
                 bp_lbl = str(bp) if bp is not None else "—"
-                bp_title = f"{bp}% parse" if bp is not None else "off-role / no parse"
+                bp_title = f"{b['name']}: {bp}% parse" if bp is not None else f"{b['name']}: no parse"
                 cells.append(
-                    f'<div class="hm-cell" title="{html.escape(b["name"])}: {bp_title}">'
-                    f'<span class="b-short">{html.escape(b["short"])}</span>'
+                    f'<div class="hm-cell" title="{html.escape(bp_title, quote=True)}">'
+                    f'<span class="b-short">{html.escape(boss_code(b["short"]))}</span>'
                     f'<span class="b-val {parse_tier(bp)}">{bp_lbl}</span></div>'
                 )
             hm_html = f'<div class="heatmap-strip">{"".join(cells)}</div>'
@@ -439,20 +764,20 @@ def build_raid_pages(raid):
         share_url = f"{SITE_BASE}/raids/{rid}/{att['report']}.html" if has_rep else ""
         dm_payload = ""
         if att.get("discord_dm") and has_rep:
-            full_dm = f"{att['discord_dm']}\n\nFull 0.01s forensic tables & breakdown: {share_url}"
+            full_dm = f"{att['discord_dm']}\n\nFull breakdown: {share_url}"
             dm_payload = html.escape(json.dumps(full_dm), quote=True)
 
         actions_html = ""
         if has_rep:
             dm_btn = (
-                f'<button class="btn btn-sm" onclick=\'copyText({dm_payload}, "Copied Discord DM for {html.escape(att["name"])}!")\'>Copy Discord DM</button>'
+                f'<button type="button" class="btn btn-sm" onclick=\'copyText({dm_payload}, "Copied Discord DM for {html.escape(att["name"])}!")\'>Discord DM</button>'
                 if dm_payload
                 else ""
             )
             actions_html = f"""
-            <div class="btn-row">
-              <a class="btn btn-primary btn-sm" href="./{att['report']}.html">Open {att.get('tips_count', '')} Forensic Tips →</a>
-              <button class="btn btn-sm" onclick="copyText('{share_url}', 'Copied link for {html.escape(att['name'])}!')">Copy Link</button>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="./{att['report']}.html">Open Report ({att.get('tips_count', '')} Fixes) →</a>
+              <button type="button" class="btn btn-sm btn-ghost" onclick="copyText('{share_url}', 'Copied link for {html.escape(att['name'])}!')">Link</button>
               {dm_btn}
             </div>"""
 
@@ -467,10 +792,10 @@ def build_raid_pages(raid):
               </div>
               <span class="parse-badge {parse_tier(avg_p)}" title="Average Boss Parse">{avg_p if avg_p is not None else '—'}</span>
             </div>
-            <div class="raider-stats" style="margin-top:0.65rem;">
+            <div class="raider-stats" style="margin-top:0.6rem;">
               <div class="r-stat"><span class="k">Boss {html.escape(att.get('metric','DPS'))}</span><span class="v">{att.get('boss_val','—')}</span></div>
               <div class="r-stat"><span class="k">Best Parse</span><span class="v {parse_tier(best_p)}">{best_p if best_p is not None else '—'}%</span></div>
-              <div class="r-stat"><span class="k">Trash / Utility</span><span class="v" style="font-size:0.8rem;">{html.escape(str(trash_str))}</span></div>
+              <div class="r-stat"><span class="k">Trash / Util</span><span class="v" style="font-size:0.8rem;">{html.escape(str(trash_str))}</span></div>
             </div>
           </div>
           {hm_html}
@@ -478,50 +803,48 @@ def build_raid_pages(raid):
           {actions_html}
         </article>""")
 
-    # Boss splits table
-    boss_rows = []
-    for b in bosses:
-        dps_str = f"{b['raid_dps']:,.1f}" if b.get("raid_dps") else "—"
-        boss_rows.append(
-            f"<tr><td><code>F{b['fight']}</code></td><td><strong>{html.escape(b['name'])}</strong></td>"
-            f"<td><code>{html.escape(b['our_time'])}</code></td><td><code>{html.escape(b['prog_time'])}</code></td>"
-            f"<td>{dps_str}</td>"
-            f"<td>{b.get('deaths', 0)}</td></tr>"
+    # Boss splits table using our unified responsive table renderer!
+    boss_table_html = ""
+    if bosses:
+        b_headers = ["Fight", "Encounter", "Our Time", "#1 Speed", "Raid DPS", "Deaths"]
+        b_aligns = ["left", "left", "center", "center", "right", "center"]
+        b_rows = []
+        for b in bosses:
+            dps_str = f"{b['raid_dps']:,.1f}" if b.get("raid_dps") else "—"
+            d_val = b.get("deaths", 0)
+            d_str = f"**{d_val}**" if d_val else "0"
+            b_rows.append([f"F{b['fight']}", b["name"], b["our_time"], b["prog_time"], dps_str, d_str])
+        boss_table_html = (
+            f'<section id="boss-splits"><h2 class="section-heading">Boss Kill Splits vs. #1 Speed Benchmark</h2>'
+            f'{render_table(b_headers, b_aligns, b_rows, table_cls="data-table")}</section>'
         )
-    boss_table_html = (
-        f'<section id="boss-splits"><h2 style="font-size:1.25rem;margin-top:2rem;">Boss Kill Splits vs. #1 Speed Benchmark</h2>'
-        f'<div class="table-wrap"><table class="data-table"><thead><tr><th>Fight</th><th>Encounter</th><th>Our Time</th><th>#1 Speed Time</th><th>Our Raid DPS</th><th>Deaths</th></tr></thead>'
-        f'<tbody>{"".join(boss_rows)}</tbody></table></div></section>'
-        if boss_rows
-        else ""
-    )
 
     lead_btns = []
     if raid.get("raid_lead_report"):
         lead_btns.append(f'<a class="btn btn-primary" href="./{raid["raid_lead_report"]}.html">{html.escape(lead_lbl)} →</a>')
     if raid.get("master_report"):
-        lead_btns.append(f'<a class="btn" href="./{raid["master_report"]}.html">All-in-One Master Copy-Paste Sheet</a>')
-    lead_btns.append(f'<button class="btn" onclick=\'copyText({html.escape(bulk_discord_js, quote=True)}, "Copied all Discord links!")\'>Copy All Discord Share Links</button>')
-    lead_btns.append(f'<a class="btn" href="{html.escape(raid["wcl_url"])}" target="_blank" rel="noopener">Original Warcraft Logs ↗</a>')
+        lead_btns.append(f'<a class="btn" href="./{raid["master_report"]}.html">Master Sheet</a>')
+    lead_btns.append(f'<button type="button" class="btn" onclick=\'copyText({html.escape(bulk_discord_js, quote=True)}, "Copied all Discord links!")\'>Copy All Links</button>')
+    lead_btns.append(f'<a class="btn btn-ghost" href="{html.escape(raid["wcl_url"])}" target="_blank" rel="noopener">Warcraft Logs ↗</a>')
 
     hub_body = f"""
-    {render_switcher("index.html")}
-    <section class="hero" style="padding-top:0.8rem;">
+    {render_switcher_bar(sw_items, "./index.html")}
+    <section class="hero" style="padding-top:0.4rem;">
       <div class="raid-date-row">
         <span class="date-chip">{html.escape(raid['date'])}</span>
         <span class="meta-chip">{html.escape(raid['size'])}</span>
         <span class="meta-chip">{html.escape(raid['progress'])} Bosses · {raid['wipes']} Wipes</span>
-        <span class="meta-chip">Clear: {html.escape(raid['clear_time'])}</span>
+        <span class="meta-chip">Clear {html.escape(raid['clear_time'])}</span>
         <span class="meta-chip coverage">{html.escape(raid['coverage_badge'])}</span>
       </div>
-      <h1>{html.escape(raid['zone'])} — Raid Analysis &amp; Attendee Reports</h1>
+      <h1>{html.escape(raid['zone'])}</h1>
       <p class="hero-sub">{html.escape(raid['summary'])}</p>
-      <div class="btn-row" style="margin-top:1.1rem;">{''.join(lead_btns)}</div>
+      <div class="btn-row" style="margin-top:0.9rem;">{''.join(lead_btns)}</div>
     </section>
     {build_pace_widget(raid.get("speed_comparison"))}
     <section id="attendees">
-      <h2 style="font-size:1.3rem;margin:1.5rem 0 0.4rem;">Attendee Forensic Reports ({len(attendees)} Raiders)</h2>
-      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0;">Click any raider for their full 0.01s timestamped breakdown, or click <strong>Copy Discord DM</strong> to grab their ready-to-send summary + direct link.</p>
+      <h2 class="section-heading">Attendee Reports ({len(attendees)} Raiders)</h2>
+      <p class="section-sub">Open any raider for their prioritized action plan and timestamped tables, or click <strong>Discord DM</strong> for a ready-to-paste summary.</p>
       <div class="roster-grid">{''.join(roster_cards)}</div>
     </section>
     {boss_table_html}
@@ -531,19 +854,24 @@ def build_raid_pages(raid):
         title=f"{raid['date']} · {raid['zone']} ({raid['progress']}, {raid['clear_time']}) — MuppetAnalysis",
         description=raid["summary"],
         rel_root="../../",
-        breadcrumbs_html=f'<a href="../../index.html">All Raids</a> <span>/</span> <strong>{html.escape(raid["date"])} · {html.escape(raid["zone"])}</strong>',
+        breadcrumbs_html=f'<a href="../../index.html">All Raids</a> <span class="sep">/</span> <strong>{html.escape(raid["date"])} · {html.escape(raid["zone"])}</strong>',
         body_html=hub_body,
         canonical_path=f"raids/{rid}/",
     )
     (out_dir / "index.html").write_text(hub_html, encoding="utf-8")
 
-    # Build individual markdown report pages (each attendee report + raid-lead + master-summary)
+    # Individual markdown report pages
     att_by_rep = {a["report"]: a for a in attendees if a.get("report")}
+    zone_wiki = ZONE_WIKI_SLUGS.get(raid.get("zone_id"))
     for md_path in sorted(rep_src_dir.glob("*.md")):
         rep_slug = md_path.stem
         md_raw = md_path.read_text(encoding="utf-8")
-        rendered_html, toc, has_mermaid = md_to_html(md_raw)
         att = att_by_rep.get(rep_slug)
+        rendered_html, toc, has_mermaid, has_details = md_to_html(
+            md_raw,
+            strip_leading_h1=bool(att),
+            strip_leading_wiki_quote=bool(att),
+        )
 
         if att:
             col = CLASS_COLORS.get(att["class"], "#f59e0b")
@@ -555,54 +883,68 @@ def build_raid_pages(raid):
             if att.get("boss_parses") and bosses:
                 for b, bp in zip(bosses, att["boss_parses"]):
                     bp_lbl = str(bp) if bp is not None else "—"
+                    bp_title = f"{b['name']}: {bp}% parse" if bp is not None else f"{b['name']}: no parse"
                     hm_cells.append(
-                        f'<div class="hm-cell"><span class="b-short">{html.escape(b["short"])}</span>'
+                        f'<div class="hm-cell" title="{html.escape(bp_title, quote=True)}">'
+                        f'<span class="b-short">{html.escape(boss_code(b["short"]))}</span>'
                         f'<span class="b-val {parse_tier(bp)}">{bp_lbl}</span></div>'
                     )
-            hm_strip = f'<div class="heatmap-strip" style="margin-top:0.8rem;">{"".join(hm_cells)}</div>' if hm_cells else ""
+            hm_strip = f'<div class="heatmap-strip">{"".join(hm_cells)}</div>' if hm_cells else ""
+
+            spec_slug = SPEC_BRAIN_SLUGS.get((att["class"], att.get("spec", "")))
+            wiki_links = []
+            if spec_slug:
+                wiki_links.append(f'<a href="../../wiki/classes/{spec_slug}.html">{html.escape(att["spec"])} {html.escape(att["class"])} Wiki</a>')
+            wiki_links.append('<a href="../../wiki/apls/README.html">Sim APLs</a>')
+            if zone_wiki:
+                wiki_links.append(f'<a href="../../wiki/bosses/{zone_wiki[0]}.html">{html.escape(zone_wiki[1])}</a>')
+            wiki_links.append('<a href="../../wiki/mechanics/consumables-and-enchants.html">Consumables &amp; Enchants</a>')
 
             dm_card = ""
             if att.get("discord_dm"):
-                full_dm = f"{att['discord_dm']}\n\nFull 0.01s forensic tables & breakdown: {share_url}"
+                full_dm = f"{att['discord_dm']}\n\nFull breakdown: {share_url}"
                 dm_js = html.escape(json.dumps(full_dm), quote=True)
                 dm_card = f"""
                 <details class="dm-box">
-                  <summary class="dm-box-head" style="cursor:pointer;list-style:none;">
+                  <summary class="dm-box-head">
                     <div>
-                      <strong style="color:#c7d2fe;">Discord Quick-Share Coaching Message ({att.get('tips_count', '9+')} Tips + Link)</strong>
-                      <span style="display:block;font-size:0.79rem;color:var(--text-muted);">Click to preview or copy straight into a Discord DM — zero UI/tool spoilers.</span>
+                      <strong style="color:#c7d2fe;font-size:0.86rem;">Discord DM Quick-Share</strong>
+                      <span style="display:block;font-size:0.76rem;color:var(--text-muted);">Click to preview or copy a punchy summary straight into Discord.</span>
                     </div>
                     <div class="btn-row">
                       <button type="button" class="btn btn-primary btn-sm" onclick='event.preventDefault();copyText({dm_js}, "Copied Discord DM for {html.escape(att["name"])}!")'>Copy Discord DM</button>
-                      <button type="button" class="btn btn-sm" onclick="event.preventDefault();copyText('{share_url}', 'Direct report link copied!')">Copy Direct Link</button>
+                      <button type="button" class="btn btn-sm" onclick="event.preventDefault();copyText('{share_url}', 'Direct report link copied!')">Copy Link</button>
                     </div>
                   </summary>
                   <div class="dm-preview">{html.escape(full_dm)}</div>
                 </details>"""
 
             header_banner = f"""
-            <div class="raider-card" style="--cls-color:{col};margin-bottom:1.1rem;">
+            <section class="raider-card raider-hero" style="--cls-color:{col};margin-bottom:1rem;">
               <div class="raider-top">
                 <div>
                   <div class="raid-date-row">
                     <span class="date-chip">{html.escape(raid['date'])}</span>
                     <span class="meta-chip">{html.escape(raid['zone'])} ({html.escape(raid['progress'])})</span>
-                    {f'<span class="meta-chip">Talents {html.escape(att["talents"])}</span>' if att.get("talents") else ""}
+                    {f'<span class="meta-chip">{html.escape(att["talents"])}</span>' if att.get("talents") else ""}
                     {f'<span class="meta-chip">ilvl {att["ilvl"]}</span>' if att.get("ilvl") else ""}
                   </div>
-                  <h2 class="raider-name" style="font-size:1.5rem;margin-top:0.2rem;">{html.escape(att['name'])} — {html.escape(att['spec'])} {html.escape(att['class'])}</h2>
+                  <h1 class="raider-name" style="font-size:clamp(1.3rem,2.4vw,1.65rem);margin-top:0.15rem;">{html.escape(att['name'])} — {html.escape(att['spec'])} {html.escape(att['class'])}</h1>
                 </div>
-                <span class="parse-badge {parse_tier(att.get('avg_parse'))}" style="font-size:1rem;padding:0.25rem 0.6rem;">Avg {att.get('avg_parse','—')}%</span>
+                <span class="parse-badge {parse_tier(att.get('avg_parse'))}" style="font-size:0.95rem;padding:0.22rem 0.58rem;">Avg {att.get('avg_parse','—')}%</span>
               </div>
-              <div class="raider-stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));">
+              <div class="raider-stats">
                 <div class="r-stat"><span class="k">Boss {html.escape(att['metric'])}</span><span class="v">{att['boss_val']}</span></div>
-                <div class="r-stat"><span class="k">Best Boss Parse</span><span class="v {parse_tier(att.get('best_parse'))}">{att.get('best_parse','—')}%</span></div>
-                <div class="r-stat"><span class="k">Trash Output</span><span class="v">{att['trash_val'] if att.get('trash_val') else '—'} ({html.escape(str(att.get('trash_rank','—')))})</span></div>
+                <div class="r-stat"><span class="k">Best Parse</span><span class="v {parse_tier(att.get('best_parse'))}">{att.get('best_parse','—')}%</span></div>
+                <div class="r-stat"><span class="k">Trash / Util</span><span class="v">{att['trash_val'] if att.get('trash_val') else '—'} <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">({html.escape(str(att.get('trash_rank','—')))})</span></span></div>
                 <div class="r-stat"><span class="k">Active (Boss / Trash)</span><span class="v">{html.escape(att.get('active_boss','—'))} / {html.escape(att.get('active_trash','—'))}</span></div>
                 <div class="r-stat"><span class="k">Deaths</span><span class="v">{att.get('deaths', 0)}</span></div>
               </div>
               {hm_strip}
-            </div>
+              <div class="hero-footer-links">
+                <div class="wiki-mini-links"><span>References:</span> {' · '.join(wiki_links)}</div>
+              </div>
+            </section>
             {dm_card}"""
         else:
             col = "#f59e0b"
@@ -611,13 +953,23 @@ def build_raid_pages(raid):
             pg_desc = raid["summary"]
             header_banner = ""
 
+        drawer_btn = (
+            '<div style="margin-top:0.75rem;padding-top:0.65rem;border-top:1px solid var(--border);">'
+            '<button type="button" class="btn btn-xs btn-ghost" style="width:100%;" onclick="toggleAllDrawers(this)">Expand All Receipts</button></div>'
+            if has_details
+            else ""
+        )
         toc_links = "".join(
             f'<a class="toc-h{lvl}" href="#{hid}">{html.escape(lbl)}</a>' for lvl, hid, lbl in toc
         )
-        toc_html = f'<aside class="toc-rail"><div class="toc-title">On This Page</div>{toc_links}</aside>' if toc_links else ""
+        toc_html = (
+            f'<aside class="toc-rail"><div class="toc-title">On This Page</div>{toc_links}{drawer_btn}</aside>'
+            if toc_links
+            else ""
+        )
 
         rep_body = f"""
-        {render_switcher(f"{rep_slug}.html")}
+        {render_switcher_bar(sw_items, f"./{rep_slug}.html")}
         {header_banner}
         <div class="report-layout">
           <article class="prose">{rendered_html}</article>
@@ -630,8 +982,8 @@ def build_raid_pages(raid):
             description=pg_desc,
             rel_root="../../",
             breadcrumbs_html=(
-                f'<a href="../../index.html">All Raids</a> <span>/</span> '
-                f'<a href="./index.html">{html.escape(raid["date"])} · {html.escape(raid["zone"])}</a> <span>/</span> '
+                f'<a href="../../index.html">All Raids</a> <span class="sep">/</span> '
+                f'<a href="./index.html">{html.escape(raid["date"])} · {html.escape(raid["zone"])}</a> <span class="sep">/</span> '
                 f'<strong>{html.escape(att["name"] if att else rep_slug.replace("-", " ").title())}</strong>'
             ),
             body_html=rep_body,
@@ -643,7 +995,6 @@ def build_raid_pages(raid):
 
 
 def build_index(raids):
-    # Aggregate unique attendees across all raids (prioritizing players with full reports)
     att_counts = {}
     for r in raids:
         for a in r.get("attendees", []):
@@ -661,18 +1012,18 @@ def build_index(raids):
     sorted_atts = sorted(att_counts.values(), key=lambda x: (-x["reports"], -x["raids"], x["name"]))
     zones = sorted({r["zone"] for r in raids})
 
-    zone_pills = ['<button class="filter-pill active" data-zone="ALL" onclick="filterZone(\'ALL\', this)">All Zones</button>']
+    zone_pills = ['<button type="button" class="filter-pill active" data-zone="ALL" onclick="filterZone(\'ALL\', this)">All Zones</button>']
     for z in zones:
         zone_pills.append(
-            f'<button class="filter-pill" data-zone="{html.escape(z)}" onclick="filterZone({html.escape(json.dumps(z))}, this)">{html.escape(z)}</button>'
+            f'<button type="button" class="filter-pill" data-zone="{html.escape(z)}" onclick="filterZone({html.escape(json.dumps(z))}, this)">{html.escape(z)}</button>'
         )
 
-    player_pills = ['<button class="filter-pill active" data-player="ALL" onclick="filterPlayer(\'ALL\', this)">All Raiders</button>']
+    player_pills = ['<button type="button" class="filter-pill active" data-player="ALL" onclick="filterPlayer(\'ALL\', this)">All Raiders</button>']
     for p in sorted_atts:
         col = CLASS_COLORS.get(p["class"], "#9AA6BE")
         badge = f" ({p['reports']})" if p["reports"] else ""
         player_pills.append(
-            f'<button class="filter-pill" data-player="{html.escape(p["slug"])}" onclick="filterPlayer(\'{html.escape(p["slug"])}\', this)">'
+            f'<button type="button" class="filter-pill" data-player="{html.escape(p["slug"])}" onclick="filterPlayer(\'{html.escape(p["slug"])}\', this)">'
             f'<span class="class-dot" style="background:{col}"></span>{html.escape(p["name"])}{badge}</button>'
         )
 
@@ -685,10 +1036,11 @@ def build_index(raids):
             col = CLASS_COLORS.get(a["class"], "#9AA6BE")
             has_rep = bool(a.get("report"))
             p_val = a.get("avg_parse")
-            val_lbl = f"{a['boss_val']}" if a.get("boss_val") else ""
+            metric = a.get("metric", "DPS")
+            val_lbl = f"{a['boss_val']} {metric}" if a.get("boss_val") else ""
             inner = f"""
               <div>
-                <span class="att-name">{html.escape(a['name'])}{' ↗' if has_rep else ''}</span>
+                <span class="att-name">{html.escape(a['name'])}</span>
                 <span class="att-spec">{html.escape(a.get('spec',''))} {html.escape(a['class']) if a['class'] != 'Unknown' else ''}</span>
               </div>
               <div class="att-right">
@@ -698,16 +1050,15 @@ def build_index(raids):
             if has_rep:
                 chips.append(
                     f'<a class="attendee-chip" data-att="{html.escape(a["slug"])}" style="--cls-color:{col}" '
-                    f'href="./raids/{rid}/{a["report"]}.html" title="Open full forensic report for {html.escape(a["name"])}">{inner}</a>'
+                    f'href="./raids/{rid}/{a["report"]}.html" title="Open report for {html.escape(a["name"])}">{inner}</a>'
                 )
             else:
                 chips.append(
-                    f'<div class="attendee-chip no-report" data-att="{html.escape(a["slug"])}" style="--cls-color:{col}" '
-                    f'title="Logged attendee (no individual spotlight generated for this raid)">{inner}</div>'
+                    f'<div class="attendee-chip no-report" data-att="{html.escape(a["slug"])}" style="--cls-color:{col}">{inner}</div>'
                 )
 
         lead_link = (
-            f'<a class="btn" href="./raids/{rid}/{r["raid_lead_report"]}.html">Raid Lead &amp; Speed Plan</a>'
+            f'<a class="btn btn-sm" href="./raids/{rid}/{r["raid_lead_report"]}.html">Raid Lead Plan</a>'
             if r.get("raid_lead_report")
             else ""
         )
@@ -724,73 +1075,84 @@ def build_index(raids):
               <h2 class="raid-title"><a href="./raids/{rid}/index.html">{html.escape(r['zone'])}</a></h2>
             </div>
             <div class="btn-row">
-              <a class="btn btn-primary" href="./raids/{rid}/index.html">Open Raid Hub →</a>
+              <a class="btn btn-primary btn-sm" href="./raids/{rid}/index.html">Open Raid Hub →</a>
               {lead_link}
-              <a class="btn" href="{html.escape(r['wcl_url'])}" target="_blank" rel="noopener">WCL Log ↗</a>
+              <a class="btn btn-sm btn-ghost" href="{html.escape(r['wcl_url'])}" target="_blank" rel="noopener">WCL ↗</a>
             </div>
           </div>
           <p class="raid-summary">{html.escape(r['summary'])}</p>
-          <div class="attendee-section-label">Attendees ({len(r.get('attendees', []))} Raiders — Click Any Glowing Raider for Direct Forensic Report)</div>
+          <div class="attendee-section-label">Roster ({len(r.get('attendees', []))} Raiders — Click any player for action plan &amp; logs)</div>
           <div class="attendee-chips">{''.join(chips)}</div>
         </section>""")
 
     latest = next((r for r in raids if r.get("speed_comparison") and r["speed_comparison"].get("runs")), None)
+    hero_ctas = []
+    banner_html = ""
     if latest:
+        hero_ctas.append(f'<a class="btn btn-primary" href="./raids/{latest["id"]}/index.html">Latest: {html.escape(latest["zone"])} ({html.escape(latest["progress"])}) →</a>')
+        if latest.get("raid_lead_report"):
+            hero_ctas.append(f'<a class="btn" href="./raids/{latest["id"]}/{latest["raid_lead_report"]}.html">Raid Lead Plan</a>')
+        hero_ctas.append('<a class="btn btn-ghost" href="./wiki/index.html">Forever Wiki (28 Specs)</a>')
+        hero_ctas.append('<a class="btn btn-ghost" href="./wiki/meta/2026-12-30-weekly-meta.html">Weekly Top-20 Meta</a>')
+
         l_sc = latest["speed_comparison"]
         l_ours = l_sc["runs"][0]
         l_top1 = l_sc["runs"][-1] if l_sc["runs"][-1]["label"].startswith("#1 ") else l_sc["runs"][1]
+        cutoff_parts = l_sc.get("target_top10_cutoff", "").split(" ", 1)
+        cutoff_time = cutoff_parts[0]
+        cutoff_sub = cutoff_parts[1].strip("()") if len(cutoff_parts) > 1 else ""
+        target_main = l_sc.get("projected_next_week", "").split("|")[0].strip()
+        target_sub = l_sc.get("projected_next_week", "").split("|")[1].strip() if "|" in l_sc.get("projected_next_week", "") else l_sc.get("idle_legend_note", "")
+
         banner_html = f"""
     <section class="speed-banner">
       <div class="speed-stat">
-        <div class="label">Latest {html.escape(latest['zone'])} Pace ({html.escape(latest['date'])})</div>
-        <div class="val" style="color:#fbbf24;">{html.escape(latest['clear_time'])} <span style="font-size:0.85rem;color:var(--text-muted);">({html.escape(latest['progress'])}, {latest['wipes']} Wipes)</span></div>
-        <div class="sub">{fmt_mmss(l_ours['boss_sec'])} Boss · {fmt_mmss(l_ours['trash_sec'])} Trash · {fmt_mmss(l_ours['idle_sec'])} Idle</div>
+        <span class="label">Latest {html.escape(latest['zone'])} ({html.escape(latest['date'])})</span>
+        <span class="val" style="color:#fbbf24;">{html.escape(latest['clear_time'])}</span>
+        <span class="sub">{html.escape(latest['progress'])}, {latest['wipes']} wipes · {fmt_mmss(l_ours['boss_sec'])} boss · {fmt_mmss(l_ours['idle_sec'])} idle</span>
       </div>
       <div class="speed-stat">
-        <div class="label">Zone {latest['zone_id']} #1 Speed Benchmark</div>
-        <div class="val" style="color:#f87171;">{html.escape(l_top1['total'])} <span style="font-size:0.85rem;color:var(--text-muted);">({html.escape(l_top1['label'])})</span></div>
-        <div class="sub">{html.escape(l_top1.get('note', ''))}</div>
+        <span class="label">Zone {latest['zone_id']} #1 Speed</span>
+        <span class="val" style="color:#f87171;">{html.escape(l_top1['total'])}</span>
+        <span class="sub">{html.escape(l_top1['label'])} · {html.escape(l_top1.get('note', ''))}</span>
       </div>
       <div class="speed-stat">
-        <div class="label">Zone {latest['zone_id']} Top-10 Speed Cutoff</div>
-        <div class="val" style="color:#60a5fa;">{html.escape(l_sc.get('target_top10_cutoff', '').split(' ')[0])} <span style="font-size:0.85rem;color:var(--text-muted);">{html.escape(' '.join(l_sc.get('target_top10_cutoff', '').split(' ')[1:]))}</span></div>
-        <div class="sub">Any clean {html.escape(latest['progress'])} under cutoff claims Top 10!</div>
+        <span class="label">Top-10 Cutoff</span>
+        <span class="val" style="color:#60a5fa;">{html.escape(cutoff_time)}</span>
+        <span class="sub">{html.escape(cutoff_sub)}</span>
       </div>
       <div class="speed-stat">
-        <div class="label">Our Projected Next-Reset Target</div>
-        <div class="val" style="color:#4ade80;font-size:1.15rem;">{html.escape(l_sc.get('projected_next_week', ''))}</div>
-        <div class="sub">{html.escape(l_sc.get('idle_legend_note', ''))}</div>
+        <span class="label">Next-Reset Target</span>
+        <span class="val" style="color:#4ade80;">{html.escape(target_main)}</span>
+        <span class="sub">{html.escape(target_sub)}</span>
       </div>
     </section>"""
     else:
-        banner_html = ""
+        hero_ctas.append('<a class="btn btn-primary" href="./wiki/index.html">Classic+ Forever Wiki →</a>')
 
     body = f"""
     <section class="hero">
       <div class="raid-date-row">
         <span class="date-chip">Classic+ Forever</span>
-        <span class="meta-chip">0.01s Combat-Log Forensics</span>
-        <span class="meta-chip coverage">Goal: Top-10 Zone Speed Leaderboard</span>
+        <span class="meta-chip">0.01s Combat-Log Reviews</span>
+        <span class="meta-chip coverage">Top-10 Speedrun Tracker</span>
       </div>
-      <h1>MuppetAnalysis — Raid Archive &amp; Speedrun Intelligence</h1>
-      <p class="hero-sub">Every raid indexed by date and attendees — backed by our 28-spec Classic+ Forever Wiki, 52 synced Wowsims APLs, and weekly Top-20 boss meta. Click your name on any raid card for your 0.01s forensic review and opener audit.</p>
-      <div class="btn-row" style="margin-top:1rem;">
-        <a class="btn btn-primary" href="./wiki/index.html">Classic+ Forever Wiki (28 Specs) →</a>
-        <a class="btn" href="./wiki/apls/README.html">52 Wowsims APLs</a>
-        <a class="btn" href="./wiki/bosses/hyjal-summit.html">Hyjal Top-20 Meta</a>
-        <a class="btn" href="./wiki/bosses/barrow-deeps.html">Barrow Deeps Meta</a>
-        <a class="btn" href="./wiki/meta/2026-12-30-weekly-meta.html">Weekly Top-20 Report</a>
-      </div>
+      <h1>MuppetAnalysis — Raid Archive &amp; Speedrun Hub</h1>
+      <p class="hero-sub">Timestamped raid reviews, opener audits, and Top-10 pace tracking—calibrated to our 28-spec Classic+ Forever Wiki and 52 Wowsims APLs. Pick your name below for your top fixes.</p>
+      <div class="btn-row" style="margin-top:0.95rem;">{''.join(hero_ctas)}</div>
     </section>
 
     {banner_html}
 
     <section class="filter-bar">
       <div class="filter-row">
-        <input id="raidSearch" class="search-input" type="search" placeholder="Filter by raid date, zone, boss, or raider name..." oninput="applyFilters()"/>
+        <input id="raidSearch" class="search-input" type="search" placeholder="Search raid, date, zone, or raider..." oninput="applyFilters()"/>
         <div class="pill-list" id="zonePills">{''.join(zone_pills)}</div>
       </div>
-      <div class="pill-list" id="playerPills">{''.join(player_pills)}</div>
+      <details class="filter-drawer">
+        <summary>Filter by Raider ({len(sorted_atts)})</summary>
+        <div class="pill-list" id="playerPills">{''.join(player_pills)}</div>
+      </details>
     </section>
 
     <div id="raidList">
@@ -830,9 +1192,9 @@ def build_index(raids):
 
     idx_html = page_shell(
         title="MuppetAnalysis — Raid Archive & Top-10 Speedrun Hub",
-        description="Raid-by-raid 0.01s combat-log forensics, attendee coaching reports, trash skip routing, and Top-10 speedrun tracking.",
+        description="Raid-by-raid 0.01s combat-log reviews, attendee action plans, trash routing, and Top-10 speedrun tracking.",
         rel_root="./",
-        breadcrumbs_html="<strong>Raid Archive (By Date &amp; Attendees)</strong>",
+        breadcrumbs_html="<strong>Raid Archive</strong>",
         body_html=body,
         canonical_path="",
     )
@@ -857,13 +1219,119 @@ def rewrite_wiki_links(md_text):
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl, md_text)
 
 
+def build_wiki_index_html(out_wiki, meta_rel, nav_pills):
+    """Build a crisp, searchable human-facing Wiki Hub from wiki/index.md."""
+    raw = (WIKI_DIR / "index.md").read_text(encoding="utf-8")
+    spec_cards = []
+    classes_seen = []
+
+    for line in raw.splitlines():
+        m = re.match(
+            r"^\|\s*\*\*(\w+)\*\*\s*\|\s*\[`?classes/([^`\]/]+)\.md`?\]\(\./classes/([^)]+)\.md\)\s*\|\s*\[.*?\]\(([^)]+)\)\s*\|\s*(.+?)\s*\|$",
+            line.strip(),
+        )
+        if m:
+            cls_name, slug_disp, slug_href, _apl_href, desc = m.groups()
+            spec_title = slug_disp.split("-", 1)[1].replace("-", " ").title() if "-" in slug_disp else slug_disp.title()
+            col = CLASS_COLORS.get(cls_name, "#f59e0b")
+            if cls_name not in classes_seen:
+                classes_seen.append(cls_name)
+            spec_cards.append(
+                f'<a class="wiki-card" data-class="{html.escape(cls_name)}" style="--cls-color:{col}" href="./classes/{slug_href}.html">'
+                f'<span class="wiki-card-meta">{html.escape(cls_name)}</span>'
+                f'<span class="wiki-card-title">{html.escape(spec_title)} {html.escape(cls_name)}</span>'
+                f'<p class="wiki-card-desc">{html.escape(desc)}</p></a>'
+            )
+
+    pillars = [
+        ("mechanics/forever-global-mechanics.html", "Server Engine", "Forever Global Mechanics", "Combat ratings, armor buckets, Spell Piercing, all 10 custom racials, raid buff/debuff matrix, and WCL quirks.", "#60a5fa"),
+        ("mechanics/consumables-and-enchants.html", "Prep & BiS", "Consumables & Enchants", "Phase 1 flasks, elixirs, Well Fed foods, potions, explosives, dual-slot imbues, and verified custom enchants.", "#34d399"),
+        ("bosses/hyjal-summit.html", "Zone 3002 · 20-Man", "Hyjal Summit Boss Meta", "All 13 bosses' Top-20 meta, creature-type trinket swaps, normal vs pre-clear speedrun routes, and death traps.", "#f87171"),
+        ("bosses/barrow-deeps.html", "Zone 3003 · 10-Man", "The Barrow Deeps Meta", "All 9 bosses' mechanics, Top-10 speed skips, 28-spec rankings, and Umbrinoth progression guide.", "#c084fc"),
+        (meta_rel, "Live WCL Snapshot", "Weekly Top-20 Meta Report", "12,257 parses across 28 specs × 22 bosses + 78 #1 deep-dives: spec tiers, trinkets, and roster strategy.", "#fbbf24"),
+        ("apls/README.html", "Wowsims Forever", "52 Synced Sim APLs", "Direct mirror of live Classic+ Forever simulator rotations and builds across all 9 classes.", "#38bdf8"),
+    ]
+    pillar_cards = "".join(
+        f'<a class="wiki-card" style="--cls-color:{col}" href="./{href}">'
+        f'<span class="wiki-card-meta">{html.escape(tag)}</span>'
+        f'<span class="wiki-card-title">{html.escape(title)}</span>'
+        f'<p class="wiki-card-desc">{html.escape(desc)}</p></a>'
+        for href, tag, title, desc, col in pillars
+    )
+
+    cls_pills = ['<button type="button" class="filter-pill active" onclick="filterWikiClass(\'ALL\', this)">All Classes (28)</button>']
+    for c in sorted(classes_seen):
+        col = CLASS_COLORS.get(c, "#9AA6BE")
+        cls_pills.append(
+            f'<button type="button" class="filter-pill" onclick="filterWikiClass({html.escape(json.dumps(c))}, this)">'
+            f'<span class="class-dot" style="background:{col}"></span>{html.escape(c)}</button>'
+        )
+
+    body = f"""
+    {render_switcher_bar(nav_pills, "./index.html")}
+    <section class="hero" style="padding-top:0.4rem;">
+      <div class="raid-date-row">
+        <span class="date-chip">Patch 1.60.1</span>
+        <span class="meta-chip">28 Spec Brains</span>
+        <span class="meta-chip">52 Wowsims APLs</span>
+        <span class="meta-chip coverage">12,257 Live Top-20 Parses</span>
+      </div>
+      <h1>Classic+ Forever Knowledge Base</h1>
+      <p class="hero-sub">Compiled from Patch 1.60.1 Forever mechanics, synced <code>wowsims/forever</code> rotations, and weekly Top-20 Warcraft Logs snapshots across Hyjal Summit and The Barrow Deeps.</p>
+    </section>
+
+    <h2 class="section-heading">Core Guides &amp; Raid Meta</h2>
+    <div class="wiki-pillar-grid">{pillar_cards}</div>
+
+    <h2 class="section-heading">All 28 Spec Brains</h2>
+    <section class="filter-bar">
+      <div class="filter-row" style="margin-bottom:0.55rem;">
+        <input id="wikiSearch" class="search-input" type="search" placeholder="Search class, spec, talent build, or mechanic..." oninput="filterWikiSpecs()"/>
+      </div>
+      <div class="pill-list" id="wikiClassPills">{''.join(cls_pills)}</div>
+    </section>
+    <div class="spec-grid" id="wikiSpecGrid">{''.join(spec_cards)}</div>
+
+    <p style="font-size:0.8rem;color:var(--text-dim);margin-top:1.5rem;">
+      Maintenance references: <a href="./SCHEMA.html">Wiki Schema</a> · <a href="./log.html">Update Log</a> · <a href="./apls/README.html">Raw APL Index</a>
+    </p>
+
+    <script>
+      let wikiCls = 'ALL';
+      function filterWikiClass(c, btn) {{
+        wikiCls = c;
+        document.querySelectorAll('#wikiClassPills .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterWikiSpecs();
+      }}
+      function filterWikiSpecs() {{
+        const q = document.getElementById('wikiSearch').value.trim().toLowerCase();
+        document.querySelectorAll('#wikiSpecGrid .wiki-card').forEach(card => {{
+          const cOk = wikiCls === 'ALL' || card.dataset.class === wikiCls;
+          const qOk = !q || card.textContent.toLowerCase().includes(q);
+          card.style.display = (cOk && qOk) ? '' : 'none';
+        }});
+      }}
+    </script>
+    """
+    pg = page_shell(
+        title="Classic+ Forever Knowledge Base — MuppetAnalysis",
+        description="28 Classic+ Forever spec brains, 52 synced Wowsims APLs, global mechanics, consumables, and Hyjal/Barrow Top-20 raid meta.",
+        rel_root="../",
+        breadcrumbs_html='<a href="../index.html">All Raids</a> <span class="sep">/</span> <strong>Forever Wiki</strong>',
+        body_html=body,
+        theme_color="#f59e0b",
+        canonical_path="wiki/index.html",
+    )
+    (out_wiki / "index.html").write_text(pg, encoding="utf-8")
+
+
 def build_wiki_pages():
     if not WIKI_DIR.exists():
         return 0
     out_wiki = DOCS_DIR / "wiki"
     out_wiki.mkdir(parents=True, exist_ok=True)
 
-    # Copy raw APLs & weekly meta JSONs so direct links work on GitHub Pages
     if (WIKI_DIR / "apls").exists():
         for src in (WIKI_DIR / "apls").rglob("*"):
             if src.is_file() and src.name != "README.md":
@@ -885,45 +1353,54 @@ def build_wiki_pages():
 
     for md_path in md_files:
         rel = md_path.relative_to(WIKI_DIR)
-        out_html = out_wiki / rel.with_suffix(".html")
-        out_html.parent.mkdir(parents=True, exist_ok=True)
-        depth = len(rel.parts)  # 1 for wiki/index.md -> rel_root="../", 2 for wiki/classes/x.md -> "../../"
+        cur_rel = rel.with_suffix(".html").as_posix()
+        depth = len(rel.parts)
         rel_root = "../" * depth
         rel_wiki = "./" if depth == 1 else "../" * (depth - 1)
 
+        nav_pills = [
+            (f"{rel_wiki}index.html", "Wiki Hub", "#f59e0b"),
+            (f"{rel_wiki}mechanics/forever-global-mechanics.html", "Global Mechanics", "#60a5fa"),
+            (f"{rel_wiki}mechanics/consumables-and-enchants.html", "Consumables & Enchants", "#34d399"),
+            (f"{rel_wiki}bosses/hyjal-summit.html", "Hyjal Meta", "#f87171"),
+            (f"{rel_wiki}bosses/barrow-deeps.html", "Barrow Deeps Meta", "#c084fc"),
+            (f"{rel_wiki}{meta_rel}", "Weekly Meta", "#fbbf24"),
+            (f"{rel_wiki}apls/README.html", "52 Sim APLs", "#38bdf8"),
+        ]
+
+        if cur_rel == "index.html":
+            build_wiki_index_html(out_wiki, meta_rel, nav_pills)
+            continue
+
+        out_html = out_wiki / rel.with_suffix(".html")
+        out_html.parent.mkdir(parents=True, exist_ok=True)
+
         raw_md = rewrite_wiki_links(md_path.read_text(encoding="utf-8"))
-        rendered, toc, has_mermaid = md_to_html(raw_md)
+        rendered, toc, has_mermaid, has_details = md_to_html(raw_md)
         first_h1 = next((l.lstrip("# ").strip() for l in raw_md.splitlines() if l.startswith("# ")), rel.stem)
 
-        # Class color accent for spec brains
         cls_key = rel.stem.split("-", 1)[0].title() if rel.parts[0] == "classes" else ""
         col = CLASS_COLORS.get(cls_key, "#f59e0b")
 
-        nav_pills = [
-            (f"{rel_wiki}index.html", "Wiki Catalog", "#f59e0b"),
-            (f"{rel_wiki}mechanics/forever-global-mechanics.html", "Global Mechanics", "#60a5fa"),
-            (f"{rel_wiki}mechanics/consumables-and-enchants.html", "Consumables & Enchants", "#34d399"),
-            (f"{rel_wiki}bosses/hyjal-summit.html", "Hyjal Top-20 Meta", "#f87171"),
-            (f"{rel_wiki}bosses/barrow-deeps.html", "Barrow Deeps Meta", "#c084fc"),
-            (f"{rel_wiki}{meta_rel}", "Weekly Meta Report", "#fbbf24"),
-            (f"{rel_wiki}apls/README.html", "52 Sim APLs", "#38bdf8"),
-        ]
-        cur_rel = rel.with_suffix(".html").as_posix()
-        pills_html = "".join(
-            f'<a class="sw-pill{" active" if href.endswith(cur_rel) else ""}" style="--cls-color:{c}" href="{href}">{html.escape(lbl)}</a>'
-            for href, lbl, c in nav_pills
+        active_nav = next((h for h, _, _ in nav_pills if h.endswith(cur_rel)), "")
+        drawer_btn = (
+            '<div style="margin-top:0.75rem;padding-top:0.65rem;border-top:1px solid var(--border);">'
+            '<button type="button" class="btn btn-xs btn-ghost" style="width:100%;" onclick="toggleAllDrawers(this)">Expand All</button></div>'
+            if has_details
+            else ""
         )
         toc_links = "".join(
             f'<a class="toc-h{lvl}" href="#{hid}">{html.escape(lbl)}</a>' for lvl, hid, lbl in toc
         )
-        toc_html = f'<aside class="toc-rail"><div class="toc-title">On This Page</div>{toc_links}</aside>' if toc_links else ""
+        toc_html = f'<aside class="toc-rail"><div class="toc-title">On This Page</div>{toc_links}{drawer_btn}</aside>' if toc_links else ""
 
-        crumbs = f'<a href="{rel_root}index.html">All Raids</a> <span>/</span> <a href="{rel_wiki}index.html">Forever Wiki</a>'
-        if cur_rel != "index.html":
-            crumbs += f' <span>/</span> <strong>{html.escape(rel.stem.replace("-", " ").title())}</strong>'
-
+        crumbs = (
+            f'<a href="{rel_root}index.html">All Raids</a> <span class="sep">/</span> '
+            f'<a href="{rel_wiki}index.html">Forever Wiki</a> <span class="sep">/</span> '
+            f'<strong>{html.escape(rel.stem.replace("-", " ").title())}</strong>'
+        )
         body = f"""
-        <div class="raider-switcher">{pills_html}</div>
+        {render_switcher_bar(nav_pills, active_nav)}
         <div class="report-layout">
           <article class="prose">{rendered}</article>
           {toc_html}
@@ -931,7 +1408,7 @@ def build_wiki_pages():
         """
         pg = page_shell(
             title=f"{first_h1} — MuppetAnalysis Forever Wiki",
-            description=f"Classic+ Forever LLM Wiki reference: {first_h1}",
+            description=f"Classic+ Forever reference: {first_h1}",
             rel_root=rel_root,
             breadcrumbs_html=crumbs,
             body_html=body,
@@ -968,13 +1445,21 @@ def run_self_checks(raids):
         assert "file:///" not in txt, f"Local file:// link leaked in {hf}"
         assert ">None</span>" not in txt, f"Literal None rendered in badge/span in {hf}"
         assert "&amp;amp;" not in txt and "&amp;#x27;" not in txt and "&amp;gt;" not in txt, f"Double-escaped HTML entity in {hf}"
+        assert 'data-label=""' not in txt, f"Empty mobile data-label in {hf}"
+        assert "UI/tool spoilers" not in txt, f"Internal phrasing leaked in {hf}"
         m_forb = FORBIDDEN_RE.search(txt)
         assert not m_forb, f"Forbidden term '{m_forb.group(0)}' found in {hf}"
         assert 'property="og:title"' in txt, f"Missing OpenGraph meta in {hf}"
-        # Verify every relative ./something.html or ../../something.html link resolves on disk
         for m in re.finditer(r'href="(\.[^"#?]+\.html)', txt):
             target = (hf.parent / m.group(1)).resolve()
             assert target.exists(), f"Broken relative link {m.group(1)} in {hf} -> {target}"
+
+    for r in raids:
+        rid = r["id"]
+        for att in r.get("attendees", []):
+            if att.get("discord_dm") and att.get("report"):
+                full_dm = f"{att['discord_dm']}\n\nFull breakdown: {SITE_BASE}/raids/{rid}/{att['report']}.html"
+                assert len(full_dm) <= 2000, f"Discord DM exceeds 2000-char limit ({len(full_dm)}) for {rid}/{att['slug']}"
 
     print(f"SELF-CHECK PASSED: {len(html_files)} static HTML pages generated across {len(raids)} raids, 0 broken links, 0 forbidden terms.")
 

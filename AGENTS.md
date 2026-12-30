@@ -25,3 +25,6 @@ This repository hosts **MuppetAnalysis**, our guild's static raid-forensics arch
    - Always read [`wiki/index.md`](wiki/index.md) before analyzing a raid or answering Classic+ Forever class/boss questions.
    - Every Stage 2 per-raider analyst MUST read their spec's compiled brain (`wiki/classes/<class>-<spec>.md`), synced sim APLs (`wiki/apls/<class>/`), global mechanics (`wiki/mechanics/forever-global-mechanics.md`, `wiki/mechanics/consumables-and-enchants.md`), and zone boss guide (`wiki/bosses/<zone>.md`) so zero 2004 Vanilla/TBC myths slip into coaching.
    - Whenever a raid log reveals a new server hotfix, nerf, or boss trick, ingest it back into `wiki/` following `wiki/SCHEMA.md` and run `python3 scripts/lint_wiki.py`. Use `.agents/skills/update-wiki/SKILL.md` for weekly Top-20 meta + `wowsims/forever` APL refreshes.
+
+6. **Rebuild, Verify, Commit & Push to GitHub Pages by Default:**
+   - After completing any site, report, asset, or wiki update, always run `python3 scripts/build_site.py --test` (and `python3 scripts/lint_wiki.py` if `wiki/` changed), then commit all updated files and push directly to `origin main` so live GitHub Pages (`https://wowrevv.github.io/MuppetAnalysis/`) stays up to date automatically.
