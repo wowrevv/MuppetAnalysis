@@ -24,9 +24,10 @@ Run this 3-stage pipeline whenever a new `https://forever.warcraftlogs.com/repor
 1. Read the `run-workflow` skill and [`../speedrun-pace-audit/SKILL.md`](../speedrun-pace-audit/SKILL.md).
 2. Adapt [`./scripts/workflow_template.py`](./scripts/workflow_template.py) for the current roster (`1` agent per attendee + `1` Raid Pace & Raid Lead strategist, all `type_name="self"`, `model="inherit"`).
 3. Require every analyst to:
+   - Read their spec's Classic+ Forever LLM Wiki brain (`wiki/classes/<class>-<spec>.md`), synced sim APLs (`wiki/apls/<class>/`), `wiki/mechanics/forever-global-mechanics.md`, `wiki/mechanics/consumables-and-enchants.md`, and `wiki/bosses/<zone>.md` BEFORE evaluating casts or gear.
    - Run `python3` scripts against their assigned dossier to compute exact `0.01s` cooldown drifts, channel/shot clips, seal twists, downrank HoT blocks, frontal-arc parries, and F1→Final gear swaps.
    - Deliver an executive scorecard (bosses + `ALL_TRASH_COMBINED`), data-backed strengths, and **at least 8–10 specific, non-obvious, numbers-backed tips** with **zero references to any private addon or UI tool**.
-4. Cross-check cross-analyst claims (e.g., verify flasks & `Well Fed` by exact `sp=` ID across per-player `[BUFFS]`, and verify unbroken cocoons/CC before blaming a tank for missed taunts).
+4. Cross-check cross-analyst claims (e.g., verify flasks & `Well Fed` by exact `sp=` ID across per-player `[BUFFS]`, and verify unbroken cocoons/CC before blaming a tank for missed taunts), and ingest any newly discovered Classic+ Forever mechanics or live patch shifts back into `wiki/` (`python3 scripts/lint_wiki.py`).
 
 ## Stage 3 — Scaffold, Verify & Publish (`publish-raid`)
 

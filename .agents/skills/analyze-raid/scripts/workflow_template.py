@@ -10,10 +10,11 @@ os.makedirs(REVIEWS, exist_ok=True)
 
 RULES = """
 STRICT OPERATING RULES:
-1. NEVER mention any private addon, rotation bot, UI checkbox, or automation. Write 100% pure Warcraft Logs coaching.
-2. Read your ENTIRE assigned dossier file and run `python3` scripts via `run_command` to compute exact 0.01s cast/cooldown/clip/parry/downrank math across BOTH all bosses AND all trash pulls.
-3. Verify Classic+ Forever custom mechanics directly from decoded talent trees, exact spell IDs (`sp=`), and `#1` parse breakdowns in your dossier.
-4. Deliver: (a) Executive Scorecard (all bosses + ALL_TRASH_COMBINED), (b) Legitimate data-backed strengths, and (c) At least 8-10 ultra-specific, non-obvious, numbers-backed tips ("things they will not know").
+1. NEVER mention any private addon, automation helper, UI checkbox, or local workspace path. Write 100% pure Warcraft Logs coaching.
+2. Consult the Classic+ Forever LLM Wiki FIRST (`wiki/index.md`, your spec page `wiki/classes/<class>-<spec>.md`, synced APLs under `wiki/apls/<class>/`, `wiki/mechanics/forever-global-mechanics.md`, and `wiki/bosses/<zone>.md`) so every claim reflects live Classic+ Forever mechanics.
+3. Read your ENTIRE assigned dossier file and run `python3` scripts via `run_command` to compute exact 0.01s cast/cooldown/clip/parry/downrank math across BOTH all bosses AND all trash pulls.
+4. Verify Classic+ Forever custom mechanics directly from decoded talent trees, exact spell IDs (`sp=`), and `#1` parse breakdowns in your dossier.
+5. Deliver: (a) Executive Scorecard (all bosses + ALL_TRASH_COMBINED), (b) Legitimate data-backed strengths, and (c) At least 8-10 ultra-specific, non-obvious, numbers-backed tips ("things they will not know").
 """
 
 # Populate one tuple per attendee + ("raid-lead", "Raid Pace, Route & Raid Leader Strategist", "...")
