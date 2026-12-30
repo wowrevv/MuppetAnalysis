@@ -363,7 +363,7 @@ def build_pace_widget(sc):
       <div class="pace-legend">
         <span><i class="legend-swatch" style="background:#dc2626"></i>Boss Combat</span>
         <span><i class="legend-swatch" style="background:#2563eb"></i>Trash Combat</span>
-        <span><i class="legend-swatch" style="background:#d97706"></i>Out-of-Combat Idle / Staging (46.7% of our gap!)</span>
+        <span><i class="legend-swatch" style="background:#d97706"></i>{html.escape(sc.get("idle_legend_note", "Out-of-Combat Idle / Staging"))}</span>
         <span>Top-10 Full-Clear Cutoff: <strong>{html.escape(sc.get('target_top10_cutoff', ''))}</strong></span>
       </div>
       {''.join(rows_html)}
@@ -382,8 +382,9 @@ def build_raid_pages(raid):
     sw_items = [
         ("index.html", "Raid Hub & Roster", "#f59e0b"),
     ]
+    lead_lbl = raid.get("raid_lead_label", "Raid Lead & Speedrun Plan")
     if raid.get("raid_lead_report"):
-        sw_items.append((f"{raid['raid_lead_report']}.html", "Raid Lead & Umbrinoth Plan", "#f59e0b"))
+        sw_items.append((f"{raid['raid_lead_report']}.html", lead_lbl, "#f59e0b"))
     if raid.get("master_report"):
         sw_items.append((f"{raid['master_report']}.html", "All-in-One Master Sheet", "#60a5fa"))
     for att in attendees:
@@ -403,7 +404,7 @@ def build_raid_pages(raid):
         f"- Raid Hub & Roster: {SITE_BASE}/raids/{rid}/",
     ]
     if raid.get("raid_lead_report"):
-        discord_index_lines.append(f"- Raid Lead Strategy, Pace & Umbrinoth Call Sheet: {SITE_BASE}/raids/{rid}/{raid['raid_lead_report']}.html")
+        discord_index_lines.append(f"- {lead_lbl}: {SITE_BASE}/raids/{rid}/{raid['raid_lead_report']}.html")
     for att in attendees:
         if att.get("report"):
             discord_index_lines.append(
@@ -424,10 +425,12 @@ def build_raid_pages(raid):
         if att.get("boss_parses") and bosses:
             cells = []
             for b, bp in zip(bosses, att["boss_parses"]):
+                bp_lbl = str(bp) if bp is not None else "—"
+                bp_title = f"{bp}% parse" if bp is not None else "off-role / no parse"
                 cells.append(
-                    f'<div class="hm-cell" title="{html.escape(b["name"])}: {bp}% parse">'
+                    f'<div class="hm-cell" title="{html.escape(b["name"])}: {bp_title}">'
                     f'<span class="b-short">{html.escape(b["short"])}</span>'
-                    f'<span class="b-val {parse_tier(bp)}">{bp}</span></div>'
+                    f'<span class="b-val {parse_tier(bp)}">{bp_lbl}</span></div>'
                 )
             hm_html = f'<div class="heatmap-strip">{"".join(cells)}</div>'
 
@@ -493,7 +496,7 @@ def build_raid_pages(raid):
 
     lead_btns = []
     if raid.get("raid_lead_report"):
-        lead_btns.append(f'<a class="btn btn-primary" href="./{raid["raid_lead_report"]}.html">Raid Lead Strategy, Trash Skips &amp; Umbrinoth Plan →</a>')
+        lead_btns.append(f'<a class="btn btn-primary" href="./{raid["raid_lead_report"]}.html">{html.escape(lead_lbl)} →</a>')
     if raid.get("master_report"):
         lead_btns.append(f'<a class="btn" href="./{raid["master_report"]}.html">All-in-One Master Copy-Paste Sheet</a>')
     lead_btns.append(f'<button class="btn" onclick=\'copyText({html.escape(bulk_discord_js, quote=True)}, "Copied all Discord links!")\'>Copy All Discord Share Links</button>')
@@ -549,9 +552,10 @@ def build_raid_pages(raid):
             hm_cells = []
             if att.get("boss_parses") and bosses:
                 for b, bp in zip(bosses, att["boss_parses"]):
+                    bp_lbl = str(bp) if bp is not None else "—"
                     hm_cells.append(
                         f'<div class="hm-cell"><span class="b-short">{html.escape(b["short"])}</span>'
-                        f'<span class="b-val {parse_tier(bp)}">{bp}</span></div>'
+                        f'<span class="b-val {parse_tier(bp)}">{bp_lbl}</span></div>'
                     )
             hm_strip = f'<div class="heatmap-strip" style="margin-top:0.8rem;">{"".join(hm_cells)}</div>' if hm_cells else ""
 
@@ -728,6 +732,37 @@ def build_index(raids):
           <div class="attendee-chips">{''.join(chips)}</div>
         </section>""")
 
+    latest = next((r for r in raids if r.get("speed_comparison") and r["speed_comparison"].get("runs")), None)
+    if latest:
+        l_sc = latest["speed_comparison"]
+        l_ours = l_sc["runs"][0]
+        l_top1 = l_sc["runs"][-1] if l_sc["runs"][-1]["label"].startswith("#1 ") else l_sc["runs"][1]
+        banner_html = f"""
+    <section class="speed-banner">
+      <div class="speed-stat">
+        <div class="label">Latest {html.escape(latest['zone'])} Pace ({html.escape(latest['date'])})</div>
+        <div class="val" style="color:#fbbf24;">{html.escape(latest['clear_time'])} <span style="font-size:0.85rem;color:var(--text-muted);">({html.escape(latest['progress'])}, {latest['wipes']} Wipes)</span></div>
+        <div class="sub">{fmt_mmss(l_ours['boss_sec'])} Boss · {fmt_mmss(l_ours['trash_sec'])} Trash · {fmt_mmss(l_ours['idle_sec'])} Idle</div>
+      </div>
+      <div class="speed-stat">
+        <div class="label">Zone {latest['zone_id']} #1 Speed Benchmark</div>
+        <div class="val" style="color:#f87171;">{html.escape(l_top1['total'])} <span style="font-size:0.85rem;color:var(--text-muted);">({html.escape(l_top1['label'])})</span></div>
+        <div class="sub">{html.escape(l_top1.get('note', ''))}</div>
+      </div>
+      <div class="speed-stat">
+        <div class="label">Zone {latest['zone_id']} Top-10 Speed Cutoff</div>
+        <div class="val" style="color:#60a5fa;">{html.escape(l_sc.get('target_top10_cutoff', '').split(' ')[0])} <span style="font-size:0.85rem;color:var(--text-muted);">{html.escape(' '.join(l_sc.get('target_top10_cutoff', '').split(' ')[1:]))}</span></div>
+        <div class="sub">Any clean {html.escape(latest['progress'])} under cutoff claims Top 10!</div>
+      </div>
+      <div class="speed-stat">
+        <div class="label">Our Projected Next-Reset Target</div>
+        <div class="val" style="color:#4ade80;font-size:1.15rem;">{html.escape(l_sc.get('projected_next_week', ''))}</div>
+        <div class="sub">{html.escape(l_sc.get('idle_legend_note', ''))}</div>
+      </div>
+    </section>"""
+    else:
+        banner_html = ""
+
     body = f"""
     <section class="hero">
       <div class="raid-date-row">
@@ -739,28 +774,7 @@ def build_index(raids):
       <p class="hero-sub">Every raid indexed by date and attendees. Click your name on any raid card below for your shareable 0.01s cast-bar forensic review, `#1` server benchmark comparison, and next-reset checklist.</p>
     </section>
 
-    <section class="speed-banner">
-      <div class="speed-stat">
-        <div class="label">Latest Barrow Deeps Pace (to B8)</div>
-        <div class="val" style="color:#fbbf24;">1:12:13 <span style="font-size:0.85rem;color:var(--text-muted);">(8/9, 0 Wipes)</span></div>
-        <div class="sub">22:42 Boss · 25:56 Trash · 23:38 Idle</div>
-      </div>
-      <div class="speed-stat">
-        <div class="label">Zone 3003 #1 Speed Benchmark</div>
-        <div class="val" style="color:#f87171;">1:04:00 <span style="font-size:0.85rem;color:var(--text-muted);">(Progress, 9/9)</span></div>
-        <div class="sub">49:44 to Sonya + 7:32 Umbrinoth (1T/2H/7D)</div>
-      </div>
-      <div class="speed-stat">
-        <div class="label">Zone 3003 Top-10 Speed Cutoff</div>
-        <div class="val" style="color:#60a5fa;">1:24:22 <span style="font-size:0.85rem;color:var(--text-muted);">(#10 ONSLAUGHT)</span></div>
-        <div class="sub">Any clean 9/9 under 1:24:22 claims Top 10!</div>
-      </div>
-      <div class="speed-stat">
-        <div class="label">Our Projected Next-Reset 9/9</div>
-        <div class="val" style="color:#4ade80;">~1:06 – 1:11</div>
-        <div class="sub">-10m idle, -5m trash skips, 1-tank + clean Khalith/Chillhowl</div>
-      </div>
-    </section>
+    {banner_html}
 
     <section class="filter-bar">
       <div class="filter-row">
@@ -838,6 +852,7 @@ def run_self_checks(raids):
     for hf in html_files:
         txt = hf.read_text(encoding="utf-8")
         assert "file:///" not in txt, f"Local file:// link leaked in {hf}"
+        assert ">None</span>" not in txt, f"Literal None rendered in badge/span in {hf}"
         assert "&amp;amp;" not in txt and "&amp;#x27;" not in txt and "&amp;gt;" not in txt, f"Double-escaped HTML entity in {hf}"
         m_forb = FORBIDDEN_RE.search(txt)
         assert not m_forb, f"Forbidden term '{m_forb.group(0)}' found in {hf}"

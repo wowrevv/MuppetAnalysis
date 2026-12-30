@@ -40,39 +40,221 @@
       <p class="hero-sub">Every raid indexed by date and attendees. Click your name on any raid card below for your shareable 0.01s cast-bar forensic review, `#1` server benchmark comparison, and next-reset checklist.</p>
     </section>
 
+    
     <section class="speed-banner">
       <div class="speed-stat">
-        <div class="label">Latest Barrow Deeps Pace (to B8)</div>
-        <div class="val" style="color:#fbbf24;">1:12:13 <span style="font-size:0.85rem;color:var(--text-muted);">(8/9, 0 Wipes)</span></div>
-        <div class="sub">22:42 Boss · 25:56 Trash · 23:38 Idle</div>
+        <div class="label">Latest Hyjal Summit Pace (2026-12-30)</div>
+        <div class="val" style="color:#fbbf24;">1:33:34 <span style="font-size:0.85rem;color:var(--text-muted);">(13/13, 0 Wipes)</span></div>
+        <div class="sub">33:00 Boss · 19:32 Trash · 41:02 Idle</div>
       </div>
       <div class="speed-stat">
-        <div class="label">Zone 3003 #1 Speed Benchmark</div>
-        <div class="val" style="color:#f87171;">1:04:00 <span style="font-size:0.85rem;color:var(--text-muted);">(Progress, 9/9)</span></div>
-        <div class="sub">49:44 to Sonya + 7:32 Umbrinoth (1T/2H/7D)</div>
+        <div class="label">Zone 3002 #1 Speed Benchmark</div>
+        <div class="val" style="color:#f87171;">46:24 <span style="font-size:0.85rem;color:var(--text-muted);">(#1 not a good look)</span></div>
+        <div class="sub">Pre-clear route -&gt; Gloomlurker 1st · 2 trash pulls</div>
       </div>
       <div class="speed-stat">
-        <div class="label">Zone 3003 Top-10 Speed Cutoff</div>
-        <div class="val" style="color:#60a5fa;">1:24:22 <span style="font-size:0.85rem;color:var(--text-muted);">(#10 ONSLAUGHT)</span></div>
-        <div class="sub">Any clean 9/9 under 1:24:22 claims Top 10!</div>
+        <div class="label">Zone 3002 Top-10 Speed Cutoff</div>
+        <div class="val" style="color:#60a5fa;">1:01:46 <span style="font-size:0.85rem;color:var(--text-muted);">(#10 Hoagie Haven Heroes - A, 13/13)</span></div>
+        <div class="sub">Any clean 13/13 under cutoff claims Top 10!</div>
       </div>
       <div class="speed-stat">
-        <div class="label">Our Projected Next-Reset 9/9</div>
-        <div class="val" style="color:#4ade80;">~1:06 – 1:11</div>
-        <div class="sub">-10m idle, -5m trash skips, 1-tank + clean Khalith/Chillhowl</div>
+        <div class="label">Our Projected Next-Reset Target</div>
+        <div class="val" style="color:#4ade80;font-size:1.15rem;">~58:00 – 1:01:00 Normal (Top 10!) | ~48:00 – 52:00 Pre-Clear (Top 3!)</div>
+        <div class="sub">Out-of-Combat Idle / Respecs (80.0% of our Top-10 gap!)</div>
       </div>
     </section>
 
     <section class="filter-bar">
       <div class="filter-row">
         <input id="raidSearch" class="search-input" type="search" placeholder="Filter by raid date, zone, boss, or raider name..." oninput="applyFilters()"/>
-        <div class="pill-list" id="zonePills"><button class="filter-pill active" data-zone="ALL" onclick="filterZone('ALL', this)">All Zones</button><button class="filter-pill" data-zone="Hyjal Summit &amp; The Undergrove" onclick="filterZone(&quot;Hyjal Summit &amp; The Undergrove&quot;, this)">Hyjal Summit &amp; The Undergrove</button><button class="filter-pill" data-zone="The Barrow Deeps" onclick="filterZone(&quot;The Barrow Deeps&quot;, this)">The Barrow Deeps</button></div>
+        <div class="pill-list" id="zonePills"><button class="filter-pill active" data-zone="ALL" onclick="filterZone('ALL', this)">All Zones</button><button class="filter-pill" data-zone="Hyjal Summit" onclick="filterZone(&quot;Hyjal Summit&quot;, this)">Hyjal Summit</button><button class="filter-pill" data-zone="Hyjal Summit &amp; The Undergrove" onclick="filterZone(&quot;Hyjal Summit &amp; The Undergrove&quot;, this)">Hyjal Summit &amp; The Undergrove</button><button class="filter-pill" data-zone="The Barrow Deeps" onclick="filterZone(&quot;The Barrow Deeps&quot;, this)">The Barrow Deeps</button></div>
       </div>
-      <div class="pill-list" id="playerPills"><button class="filter-pill active" data-player="ALL" onclick="filterPlayer('ALL', this)">All Raiders</button><button class="filter-pill" data-player="dis-enchanting" onclick="filterPlayer('dis-enchanting', this)"><span class="class-dot" style="background:#9482C9"></span>Dis Enchanting (2)</button><button class="filter-pill" data-player="mass-totems" onclick="filterPlayer('mass-totems', this)"><span class="class-dot" style="background:#3B82F6"></span>Mass Totems (2)</button><button class="filter-pill" data-player="claude-pal" onclick="filterPlayer('claude-pal', this)"><span class="class-dot" style="background:#F58CBA"></span>Claude Pal (1)</button><button class="filter-pill" data-player="dingyy-il" onclick="filterPlayer('dingyy-il', this)"><span class="class-dot" style="background:#C79C6E"></span>Dingyy Il (1)</button><button class="filter-pill" data-player="eg-bert" onclick="filterPlayer('eg-bert', this)"><span class="class-dot" style="background:#F58CBA"></span>Eg Bert (1)</button><button class="filter-pill" data-player="jet-lagg" onclick="filterPlayer('jet-lagg', this)"><span class="class-dot" style="background:#FF7D0A"></span>Jet Lagg (1)</button><button class="filter-pill" data-player="maes-tro" onclick="filterPlayer('maes-tro', this)"><span class="class-dot" style="background:#FFFFFF"></span>Maes Tro (1)</button><button class="filter-pill" data-player="mega-pint" onclick="filterPlayer('mega-pint', this)"><span class="class-dot" style="background:#FFF569"></span>Mega Pìnt (1)</button><button class="filter-pill" data-player="syntak-arrow" onclick="filterPlayer('syntak-arrow', this)"><span class="class-dot" style="background:#ABD473"></span>Syntak Arrow (1)</button><button class="filter-pill" data-player="vro-vro" onclick="filterPlayer('vro-vro', this)"><span class="class-dot" style="background:#C79C6E"></span>Vro Vro (1)</button><button class="filter-pill" data-player="chikin-karaage" onclick="filterPlayer('chikin-karaage', this)"><span class="class-dot" style="background:#69CCF0"></span>Chikin Karaage</button><button class="filter-pill" data-player="childish-gambeno" onclick="filterPlayer('childish-gambeno', this)"><span class="class-dot" style="background:#FFF569"></span>Childish Gambeno</button><button class="filter-pill" data-player="copper-locks" onclick="filterPlayer('copper-locks', this)"><span class="class-dot" style="background:#9482C9"></span>Copper Locks</button><button class="filter-pill" data-player="fatdog-notdrowz" onclick="filterPlayer('fatdog-notdrowz', this)"><span class="class-dot" style="background:#9AA6BE"></span>Fatdog Notdrowz</button><button class="filter-pill" data-player="hatsune-mikuu" onclick="filterPlayer('hatsune-mikuu', this)"><span class="class-dot" style="background:#FF7D0A"></span>Hatsune Míkuu</button><button class="filter-pill" data-player="kasperxd-ontop" onclick="filterPlayer('kasperxd-ontop', this)"><span class="class-dot" style="background:#FFFFFF"></span>Kasperxd Ontop</button><button class="filter-pill" data-player="misty-mauve" onclick="filterPlayer('misty-mauve', this)"><span class="class-dot" style="background:#69CCF0"></span>Misty Mauve</button><button class="filter-pill" data-player="ous-ous" onclick="filterPlayer('ous-ous', this)"><span class="class-dot" style="background:#C79C6E"></span>Ous Ous</button><button class="filter-pill" data-player="pikz-gg" onclick="filterPlayer('pikz-gg', this)"><span class="class-dot" style="background:#C79C6E"></span>Pikz Gg</button><button class="filter-pill" data-player="sammish-goodtouch" onclick="filterPlayer('sammish-goodtouch', this)"><span class="class-dot" style="background:#FFFFFF"></span>Sammish Goodtouch</button><button class="filter-pill" data-player="savik-havik" onclick="filterPlayer('savik-havik', this)"><span class="class-dot" style="background:#C79C6E"></span>Savik Havik</button><button class="filter-pill" data-player="shifty-shapeshifter" onclick="filterPlayer('shifty-shapeshifter', this)"><span class="class-dot" style="background:#FF7D0A"></span>Shifty Shapeshifter</button><button class="filter-pill" data-player="slam-crunk" onclick="filterPlayer('slam-crunk', this)"><span class="class-dot" style="background:#C79C6E"></span>Slam Crunk</button><button class="filter-pill" data-player="vaper-dad" onclick="filterPlayer('vaper-dad', this)"><span class="class-dot" style="background:#9AA6BE"></span>Vaper Dad</button><button class="filter-pill" data-player="vista-light" onclick="filterPlayer('vista-light', this)"><span class="class-dot" style="background:#F58CBA"></span>Vista Light</button><button class="filter-pill" data-player="yung-cig" onclick="filterPlayer('yung-cig', this)"><span class="class-dot" style="background:#9AA6BE"></span>Yung Cig</button></div>
+      <div class="pill-list" id="playerPills"><button class="filter-pill active" data-player="ALL" onclick="filterPlayer('ALL', this)">All Raiders</button><button class="filter-pill" data-player="dis-enchanting" onclick="filterPlayer('dis-enchanting', this)"><span class="class-dot" style="background:#9482C9"></span>Dis Enchanting (3)</button><button class="filter-pill" data-player="mass-totems" onclick="filterPlayer('mass-totems', this)"><span class="class-dot" style="background:#3B82F6"></span>Mass Totems (3)</button><button class="filter-pill" data-player="claude-pal" onclick="filterPlayer('claude-pal', this)"><span class="class-dot" style="background:#F58CBA"></span>Claude Pal (2)</button><button class="filter-pill" data-player="dingyy-il" onclick="filterPlayer('dingyy-il', this)"><span class="class-dot" style="background:#C79C6E"></span>Dingyy Il (2)</button><button class="filter-pill" data-player="eg-bert" onclick="filterPlayer('eg-bert', this)"><span class="class-dot" style="background:#F58CBA"></span>Eg Bert (2)</button><button class="filter-pill" data-player="jet-lagg" onclick="filterPlayer('jet-lagg', this)"><span class="class-dot" style="background:#FF7D0A"></span>Jet Lagg (2)</button><button class="filter-pill" data-player="mega-pint" onclick="filterPlayer('mega-pint', this)"><span class="class-dot" style="background:#FFF569"></span>Mega Pìnt (2)</button><button class="filter-pill" data-player="syntak-arrow" onclick="filterPlayer('syntak-arrow', this)"><span class="class-dot" style="background:#ABD473"></span>Syntak Arrow (2)</button><button class="filter-pill" data-player="sammish-goodtouch" onclick="filterPlayer('sammish-goodtouch', this)"><span class="class-dot" style="background:#FFFFFF"></span>Sammish Goodtouch (1)</button><button class="filter-pill" data-player="arabella-ivanovic" onclick="filterPlayer('arabella-ivanovic', this)"><span class="class-dot" style="background:#FFFFFF"></span>Arabella Ivanovic (1)</button><button class="filter-pill" data-player="archdruid-bam" onclick="filterPlayer('archdruid-bam', this)"><span class="class-dot" style="background:#FF7D0A"></span>Archdruid Bam (1)</button><button class="filter-pill" data-player="barn-pew" onclick="filterPlayer('barn-pew', this)"><span class="class-dot" style="background:#69CCF0"></span>Barn Pew (1)</button><button class="filter-pill" data-player="doubt-cleanfuse" onclick="filterPlayer('doubt-cleanfuse', this)"><span class="class-dot" style="background:#69CCF0"></span>Doubt Cleanfuse (1)</button><button class="filter-pill" data-player="gondor-gondor" onclick="filterPlayer('gondor-gondor', this)"><span class="class-dot" style="background:#C79C6E"></span>Gondor Gondor (1)</button><button class="filter-pill" data-player="lockbron-james" onclick="filterPlayer('lockbron-james', this)"><span class="class-dot" style="background:#9482C9"></span>Lockbron James (1)</button><button class="filter-pill" data-player="maes-tro" onclick="filterPlayer('maes-tro', this)"><span class="class-dot" style="background:#FFFFFF"></span>Maes Tro (1)</button><button class="filter-pill" data-player="miz-xx" onclick="filterPlayer('miz-xx', this)"><span class="class-dot" style="background:#FF7D0A"></span>Miz Xx (1)</button><button class="filter-pill" data-player="orianna-heals" onclick="filterPlayer('orianna-heals', this)"><span class="class-dot" style="background:#FFFFFF"></span>Orianna Heals (1)</button><button class="filter-pill" data-player="pikz-xo" onclick="filterPlayer('pikz-xo', this)"><span class="class-dot" style="background:#FFF569"></span>Pikz Xo (1)</button><button class="filter-pill" data-player="shadowform-oz" onclick="filterPlayer('shadowform-oz', this)"><span class="class-dot" style="background:#FFFFFF"></span>Shadowform Oz (1)</button><button class="filter-pill" data-player="shakin-bacon" onclick="filterPlayer('shakin-bacon', this)"><span class="class-dot" style="background:#F58CBA"></span>Shakin Bacøn (1)</button><button class="filter-pill" data-player="vro-vro" onclick="filterPlayer('vro-vro', this)"><span class="class-dot" style="background:#C79C6E"></span>Vro Vro (1)</button><button class="filter-pill" data-player="chikin-karaage" onclick="filterPlayer('chikin-karaage', this)"><span class="class-dot" style="background:#69CCF0"></span>Chikin Karaage</button><button class="filter-pill" data-player="childish-gambeno" onclick="filterPlayer('childish-gambeno', this)"><span class="class-dot" style="background:#FFF569"></span>Childish Gambeno</button><button class="filter-pill" data-player="copper-locks" onclick="filterPlayer('copper-locks', this)"><span class="class-dot" style="background:#9482C9"></span>Copper Locks</button><button class="filter-pill" data-player="fatdog-notdrowz" onclick="filterPlayer('fatdog-notdrowz', this)"><span class="class-dot" style="background:#9AA6BE"></span>Fatdog Notdrowz</button><button class="filter-pill" data-player="hatsune-mikuu" onclick="filterPlayer('hatsune-mikuu', this)"><span class="class-dot" style="background:#FF7D0A"></span>Hatsune Míkuu</button><button class="filter-pill" data-player="kasperxd-ontop" onclick="filterPlayer('kasperxd-ontop', this)"><span class="class-dot" style="background:#FFFFFF"></span>Kasperxd Ontop</button><button class="filter-pill" data-player="misty-mauve" onclick="filterPlayer('misty-mauve', this)"><span class="class-dot" style="background:#69CCF0"></span>Misty Mauve</button><button class="filter-pill" data-player="ous-ous" onclick="filterPlayer('ous-ous', this)"><span class="class-dot" style="background:#C79C6E"></span>Ous Ous</button><button class="filter-pill" data-player="pikz-gg" onclick="filterPlayer('pikz-gg', this)"><span class="class-dot" style="background:#C79C6E"></span>Pikz Gg</button><button class="filter-pill" data-player="savik-havik" onclick="filterPlayer('savik-havik', this)"><span class="class-dot" style="background:#C79C6E"></span>Savik Havik</button><button class="filter-pill" data-player="shifty-shapeshifter" onclick="filterPlayer('shifty-shapeshifter', this)"><span class="class-dot" style="background:#FF7D0A"></span>Shifty Shapeshifter</button><button class="filter-pill" data-player="slam-crunk" onclick="filterPlayer('slam-crunk', this)"><span class="class-dot" style="background:#C79C6E"></span>Slam Crunk</button><button class="filter-pill" data-player="vaper-dad" onclick="filterPlayer('vaper-dad', this)"><span class="class-dot" style="background:#9AA6BE"></span>Vaper Dad</button><button class="filter-pill" data-player="vista-light" onclick="filterPlayer('vista-light', this)"><span class="class-dot" style="background:#F58CBA"></span>Vista Light</button><button class="filter-pill" data-player="yung-cig" onclick="filterPlayer('yung-cig', this)"><span class="class-dot" style="background:#9AA6BE"></span>Yung Cig</button></div>
     </section>
 
     <div id="raidList">
       
+        <section class="raid-card" data-zone="Hyjal Summit" data-attendees="pikz-xo syntak-arrow lockbron-james mass-totems miz-xx barn-pew mega-pint shakin-bacon archdruid-bam doubt-cleanfuse claude-pal gondor-gondor shadowform-oz dis-enchanting sammish-goodtouch dingyy-il eg-bert jet-lagg arabella-ivanovic orianna-heals">
+          <div class="raid-card-header">
+            <div>
+              <div class="raid-date-row">
+                <span class="date-chip">2026-12-30</span>
+                <span class="meta-chip">20-Man</span>
+                <span class="meta-chip">13/13 · 1:33:34</span>
+                <span class="meta-chip coverage">Full 20/20 GCD-by-GCD + Speedrun Audit</span>
+              </div>
+              <h2 class="raid-title"><a href="./raids/2026-12-30-hyjal-summit/index.html">Hyjal Summit</a></h2>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="./raids/2026-12-30-hyjal-summit/index.html">Open Raid Hub →</a>
+              <a class="btn" href="./raids/2026-12-30-hyjal-summit/raid-lead.html">Raid Lead &amp; Speed Plan</a>
+              <a class="btn" href="https://forever.warcraftlogs.com/reports/zaw8bdDGL9qJThPH" target="_blank" rel="noopener">WCL Log ↗</a>
+            </div>
+          </div>
+          <p class="raid-summary">Zero-wipe 13/13 Hyjal Summit full clear audited GCD-by-GCD (0.001s casts) across all 20 attendees and all 25 trash pulls against #1 not a good look (46:24), #2 Ashes (47:04), #3 RATS (49:53), #10 Hoagie Haven Heroes - A (1:01:46), and 45 #1 Classic+ Forever spec parses. 80.0% (+25:27) of our Top-10 gap came from 41:02 of out-of-combat idle (16:00 across 4 respec pauses alone!).</p>
+          <div class="attendee-section-label">Attendees (20 Raiders — Click Any Glowing Raider for Direct Forensic Report)</div>
+          <div class="attendee-chips"><a class="attendee-chip" data-att="pikz-xo" style="--cls-color:#FFF569" href="./raids/2026-12-30-hyjal-summit/pikz-xo.html" title="Open full forensic report for Pikz Xo">
+              <div>
+                <span class="att-name">Pikz Xo ↗</span>
+                <span class="att-spec">Subtlety Rogue</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">950.2</span>
+                <span class="parse-badge p-75">86</span>
+              </div></a><a class="attendee-chip" data-att="syntak-arrow" style="--cls-color:#ABD473" href="./raids/2026-12-30-hyjal-summit/syntak-arrow.html" title="Open full forensic report for Syntak Arrow">
+              <div>
+                <span class="att-name">Syntak Arrow ↗</span>
+                <span class="att-spec">Marksmanship Hunter</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">888.1</span>
+                <span class="parse-badge p-95">96</span>
+              </div></a><a class="attendee-chip" data-att="lockbron-james" style="--cls-color:#9482C9" href="./raids/2026-12-30-hyjal-summit/lockbron-james.html" title="Open full forensic report for Lockbron James">
+              <div>
+                <span class="att-name">Lockbron James ↗</span>
+                <span class="att-spec">Affliction Warlock</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">885.7</span>
+                <span class="parse-badge p-75">89</span>
+              </div></a><a class="attendee-chip" data-att="mass-totems" style="--cls-color:#3B82F6" href="./raids/2026-12-30-hyjal-summit/mass-totems.html" title="Open full forensic report for Mass Totems">
+              <div>
+                <span class="att-name">Mass Totems ↗</span>
+                <span class="att-spec">Enhancement Shaman</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">881.6</span>
+                <span class="parse-badge p-75">86</span>
+              </div></a><a class="attendee-chip" data-att="miz-xx" style="--cls-color:#FF7D0A" href="./raids/2026-12-30-hyjal-summit/miz-xx.html" title="Open full forensic report for Miz Xx">
+              <div>
+                <span class="att-name">Miz Xx ↗</span>
+                <span class="att-spec">Balance Druid</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">773.9</span>
+                <span class="parse-badge p-75">86</span>
+              </div></a><a class="attendee-chip" data-att="barn-pew" style="--cls-color:#69CCF0" href="./raids/2026-12-30-hyjal-summit/barn-pew.html" title="Open full forensic report for Barn Pew">
+              <div>
+                <span class="att-name">Barn Pew ↗</span>
+                <span class="att-spec">Fire Mage</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">771.5</span>
+                <span class="parse-badge p-75">86</span>
+              </div></a><a class="attendee-chip" data-att="mega-pint" style="--cls-color:#FFF569" href="./raids/2026-12-30-hyjal-summit/mega-pint.html" title="Open full forensic report for Mega Pìnt">
+              <div>
+                <span class="att-name">Mega Pìnt ↗</span>
+                <span class="att-spec">Subtlety Rogue</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">761.8</span>
+                <span class="parse-badge p-50">64</span>
+              </div></a><a class="attendee-chip" data-att="shakin-bacon" style="--cls-color:#F58CBA" href="./raids/2026-12-30-hyjal-summit/shakin-bacon.html" title="Open full forensic report for Shakin Bacøn">
+              <div>
+                <span class="att-name">Shakin Bacøn ↗</span>
+                <span class="att-spec">Retribution Paladin</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">735.1</span>
+                <span class="parse-badge p-75">75</span>
+              </div></a><a class="attendee-chip" data-att="archdruid-bam" style="--cls-color:#FF7D0A" href="./raids/2026-12-30-hyjal-summit/archdruid-bam.html" title="Open full forensic report for Archdruid Bam">
+              <div>
+                <span class="att-name">Archdruid Bam ↗</span>
+                <span class="att-spec">Feral / Guardian Druid</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">721.5</span>
+                <span class="parse-badge p-75">81</span>
+              </div></a><a class="attendee-chip" data-att="doubt-cleanfuse" style="--cls-color:#69CCF0" href="./raids/2026-12-30-hyjal-summit/doubt-cleanfuse.html" title="Open full forensic report for Doubt Cleanfuse">
+              <div>
+                <span class="att-name">Doubt Cleanfuse ↗</span>
+                <span class="att-spec">Arcane Mage</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">713.3</span>
+                <span class="parse-badge p-50">71</span>
+              </div></a><a class="attendee-chip" data-att="claude-pal" style="--cls-color:#F58CBA" href="./raids/2026-12-30-hyjal-summit/claude-pal.html" title="Open full forensic report for Claude Pal">
+              <div>
+                <span class="att-name">Claude Pal ↗</span>
+                <span class="att-spec">Retribution Paladin</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">661.9</span>
+                <span class="parse-badge p-50">70</span>
+              </div></a><a class="attendee-chip" data-att="gondor-gondor" style="--cls-color:#C79C6E" href="./raids/2026-12-30-hyjal-summit/gondor-gondor.html" title="Open full forensic report for Gondor Gondor">
+              <div>
+                <span class="att-name">Gondor Gondor ↗</span>
+                <span class="att-spec">Arms Warrior</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">647.6</span>
+                <span class="parse-badge p-50">57</span>
+              </div></a><a class="attendee-chip" data-att="shadowform-oz" style="--cls-color:#FFFFFF" href="./raids/2026-12-30-hyjal-summit/shadowform-oz.html" title="Open full forensic report for Shadowform Oz">
+              <div>
+                <span class="att-name">Shadowform Oz ↗</span>
+                <span class="att-spec">Shadow Priest</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">644.1</span>
+                <span class="parse-badge p-50">65</span>
+              </div></a><a class="attendee-chip" data-att="dis-enchanting" style="--cls-color:#9482C9" href="./raids/2026-12-30-hyjal-summit/dis-enchanting.html" title="Open full forensic report for Dis Enchanting">
+              <div>
+                <span class="att-name">Dis Enchanting ↗</span>
+                <span class="att-spec">Affliction Warlock</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">605.6</span>
+                <span class="parse-badge p-50">56</span>
+              </div></a><a class="attendee-chip" data-att="sammish-goodtouch" style="--cls-color:#FFFFFF" href="./raids/2026-12-30-hyjal-summit/sammish-goodtouch.html" title="Open full forensic report for Sammish Goodtouch">
+              <div>
+                <span class="att-name">Sammish Goodtouch ↗</span>
+                <span class="att-spec">Shadow Priest</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">406.2</span>
+                <span class="parse-badge p-0">24</span>
+              </div></a><a class="attendee-chip" data-att="dingyy-il" style="--cls-color:#C79C6E" href="./raids/2026-12-30-hyjal-summit/dingyy-il.html" title="Open full forensic report for Dingyy Il">
+              <div>
+                <span class="att-name">Dingyy Il ↗</span>
+                <span class="att-spec">Protection Warrior</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">449.7</span>
+                <span class="parse-badge p-75">91</span>
+              </div></a><a class="attendee-chip" data-att="eg-bert" style="--cls-color:#F58CBA" href="./raids/2026-12-30-hyjal-summit/eg-bert.html" title="Open full forensic report for Eg Bert">
+              <div>
+                <span class="att-name">Eg Bert ↗</span>
+                <span class="att-spec">Protection Paladin</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">343.8</span>
+                <span class="parse-badge p-75">77</span>
+              </div></a><a class="attendee-chip" data-att="jet-lagg" style="--cls-color:#FF7D0A" href="./raids/2026-12-30-hyjal-summit/jet-lagg.html" title="Open full forensic report for Jet Lagg">
+              <div>
+                <span class="att-name">Jet Lagg ↗</span>
+                <span class="att-spec">Restoration Druid</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">844.8</span>
+                <span class="parse-badge p-75">94</span>
+              </div></a><a class="attendee-chip" data-att="arabella-ivanovic" style="--cls-color:#FFFFFF" href="./raids/2026-12-30-hyjal-summit/arabella-ivanovic.html" title="Open full forensic report for Arabella Ivanovic">
+              <div>
+                <span class="att-name">Arabella Ivanovic ↗</span>
+                <span class="att-spec">Holy Priest</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">629.3</span>
+                <span class="parse-badge p-50">72</span>
+              </div></a><a class="attendee-chip" data-att="orianna-heals" style="--cls-color:#FFFFFF" href="./raids/2026-12-30-hyjal-summit/orianna-heals.html" title="Open full forensic report for Orianna Heals">
+              <div>
+                <span class="att-name">Orianna Heals ↗</span>
+                <span class="att-spec">Shadow → Holy Priest</span>
+              </div>
+              <div class="att-right">
+                <span class="att-val">535.1</span>
+                <span class="parse-badge p-50">68</span>
+              </div></a></div>
+        </section>
         <section class="raid-card" data-zone="The Barrow Deeps" data-attendees="syntak-arrow mega-pint mass-totems vro-vro claude-pal dis-enchanting dingyy-il eg-bert jet-lagg maes-tro">
           <div class="raid-card-header">
             <div>
