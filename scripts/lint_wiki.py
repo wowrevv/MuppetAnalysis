@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WIKI = ROOT / "wiki"
 COMPILED_DIRS = ("classes", "bosses", "mechanics", "meta")
 FORBIDDEN_RE = re.compile(r"(dbm_da|combat[-_ ]?timer|libcync|rotation\s+bot|file:///|/home/\w+)", re.IGNORECASE)
+MYTH_RE = re.compile(r"(moonkin\s+aura\s+(?:never\s+)?overwrit(?:es|ing)\s+melee\s+crit|overwritten\s+by\s+`?moonkin\s+aura`?,?\s+fix)", re.IGNORECASE)
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
 
@@ -57,6 +58,9 @@ def main():
         m = FORBIDDEN_RE.search(txt)
         if m:
             errors.append(f"Forbidden term or local path leak '{m.group(0)}' in {rel_fp}")
+        mm = MYTH_RE.search(txt)
+        if mm:
+            errors.append(f"Vanilla RaidCrit myth regression '{mm.group(0)}' in {rel_fp}")
 
         # Unbalanced code fences
         fences = len(re.findall(r"^```", txt, re.M))

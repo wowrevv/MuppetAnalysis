@@ -51,7 +51,7 @@ Classic+ Forever transforms Balance Druid from 2004 Vanilla's OOM `Starfire` tur
    - Verified in live `#1` logs: `Moonfire` DoT ticks crit at `25%–37.5%`, and `Insect Swarm` ticks crit at `12.9%–20.3%`, scaling with `Vengeance [sp=16909]` (`+100%` crit damage bonus → `200%` crits on Arcane and Nature spells!).
 
 5. **`Moonkin Form [sp=24858]` + Passives `[sp=24905]` & `[sp=24907]`:**
-   - **Raid-Wide Aura:** `Moonkin Aura [sp=24907]` is `E_APPLY_AREA_AURA_RAID` with a **`45 yd` radius** (`+3%` Spell Crit to the entire raid, NOT just your 5-man party!).
+   - **Raid-Wide `RaidCrit` Aura:** `Moonkin Aura [sp=24907]` is `E_APPLY_AREA_AURA_RAID` with a **`45 yd` radius** granting **`+3%` ALL Crit (Melee, Ranged, AND Spell — identical raid-wide buff to Feral's `Leader of the Pack [sp=24932]`, sharing the single mutually exclusive `RaidCrit` slot!)** to the entire raid, NOT just your 5-man party and NOT spell-only! Because they give the exact same `+3%` All Crit, dynamic transitions between `Moonkin Aura` and `LotP` cost zero crit to anyone, and WCL omits untouched `100%`-uptime passive raid auras when no Druid shifts form mid-fight.
    - Absorbs old `Moonfury`: **`+10%` Arcane & Nature damage**, `+360%` base & bonus Armor, Polymorph immunity, and `Omen of Clarity` `2×` RPPM / `0.5×` ICD. `Remove Curse [sp=2782]` is castable in `Moonkin Form`; `Abolish Poison [sp=2893]` and heals drop form.
 
 6. **Cooldown-Free, Haste-Scaled `Hurricane [sp=17402]` → Tick `[sp=1278759]`:**

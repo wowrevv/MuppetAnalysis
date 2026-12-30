@@ -17,7 +17,7 @@
 - **Mountainous Biome Multiplier (`13/13` Bosses):**
   - Healer mana trinket **`Second Wind [item=11819]`** doubles its on-use mana return to **`126 MP/s` (`1,260` mana over `10s`)**, dramatically outperforming `Burst of Knowledge [item=11832]` for Resto Shamans, Resto Druids, and Holy Paladins in Hyjal.
 - **Outdoor Zone Advantages:** Druids can cast **`Hurricane [sp=17402]`** and travel-form between camps, Hunters keep full pet/range space, and **`Dragonbreath Chili [item=15851]`** stacks *on top of* stat `Well Fed` (`[sp=1248406–1249927]`) for free Fire-proc DPS (amplified further by *Council of Thorns* `Emerald Weakness [sp=1289126]`!). See [Consumables & Enchants](../mechanics/consumables-and-enchants.md).
-- **Crit Aura Stacking Rule (`Leader of the Pack` vs `Moonkin Aura`):** On Classic+ Forever, proximity to [Feral Druid](../classes/druid-feral.md) (`Leader of the Pack [sp=24932]`) vs [Balance Druid](../classes/druid-balance.md) (`Moonkin Aura [sp=24907]`) dynamically assigns the aura — keep melee stacked inside the Feral Druid's radius so `Moonkin Aura` never overwrites melee crit.
+- **Raid-Wide `RaidCrit` Rule (`Leader of the Pack [sp=24932]` & `Moonkin Aura [sp=24907]`):** On Classic+ Forever (`buffs_auto_gen.go`), **BOTH `Leader of the Pack` and `Moonkin Aura` are `45 yd` RAID-WIDE AND grant the EXACT SAME `+3%` ALL Crit (Melee, Ranged, AND Spell)** in the mutually exclusive `RaidCrit` (`SingleAura`) slot. Dynamic swaps between `Moonkin` and `LotP` lose **ZERO** crit for either melee or casters, no party placement is required, and WCL omits untouched `100%`-uptime passive raid auras when no Druid shifts form mid-fight (always verify Druid form uptime before flagging missing crit!).
 
 ---
 
