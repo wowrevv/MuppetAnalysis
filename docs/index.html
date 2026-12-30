@@ -11,6 +11,7 @@
   <meta property="og:description" content="Raid-by-raid 0.01s combat-log reviews, attendee action plans, trash routing, and Top-10 speedrun tracking."/>
   <meta property="og:url" content="https://wowrevv.github.io/MuppetAnalysis/"/>
   <meta name="theme-color" content="#f59e0b"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='1.5' y='1.5' width='33' height='33' rx='8' fill='%233b0718' stroke='%23f59e0b' stroke-width='2'/%3E%3Cpath d='M18 8.5L20 12.8L24.6 13.4L21.2 16.6L22 21.1L18 18.9L14 21.1L14.8 16.6L11.4 13.4L16 12.8Z' fill='%23fbbf24'/%3E%3Cpath d='M6 30L10.5 23L14.2 27.6L18 22.6L21.8 27.6L25.5 23L30 30Z' fill='%2322c55e'/%3E%3C/svg%3E"/>
   <link rel="stylesheet" href="./assets/style.css"/>
 </head>
 <body>
@@ -18,13 +19,14 @@
     <div class="topbar-inner">
       <div class="topbar-left">
         <a class="brand" href="./index.html">
-          <span class="brand-mark">MA</span>
+          <svg class="brand-emblem" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="#3b0718" stroke="#f59e0b" stroke-width="1.8"/><path d="M6 27V14C6 8.5 11.4 5 18 5C24.6 5 30 8.5 30 14V27" stroke="#fbbf24" stroke-width="1.6" stroke-opacity="0.7"/><path d="M18 9.2L19.9 13.1L24.2 13.7L21.1 16.7L21.8 21L18 18.9L14.2 21L14.9 16.7L11.8 13.7L16.1 13.1L18 9.2Z" fill="#fbbf24"/><path d="M6.5 29.5L10.5 23.2L14.2 27.6L18 22.8L21.8 27.6L25.5 23.2L29.5 29.5Z" fill="#22c55e" stroke="#14532d" stroke-width="0.9" stroke-linejoin="round"/></svg>
           <span>MuppetAnalysis</span>
+          <span class="brand-guild">&lt;Muppets&gt;</span>
         </a>
         <nav class="breadcrumbs" aria-label="Breadcrumb"><strong>Raid Archive</strong></nav>
       </div>
       <div class="topbar-actions">
-        <a class="btn btn-sm btn-ghost" href="./wiki/index.html">Wiki &amp; APLs</a>
+        <a class="btn btn-sm btn-ghost" href="./wiki/index.html">Wiki</a>
         <button type="button" class="btn btn-sm" onclick="copyText(window.location.href, 'Link copied!')">Copy Link</button>
       </div>
     </div>
@@ -34,17 +36,23 @@
     
     <section class="hero">
       <div class="raid-date-row">
-        <span class="date-chip">Classic+ Forever</span>
-        <span class="meta-chip">0.01s Combat-Log Reviews</span>
-        <span class="meta-chip coverage">Top-10 Speedrun Tracker</span>
+        <span class="date-chip">&lt;Muppets&gt; Guild</span>
+        <span class="meta-chip">Classic+ Forever</span>
+        <span class="meta-chip coverage">Top-10 Speedrun Theater</span>
       </div>
-      <h1>MuppetAnalysis — Raid Archive &amp; Speedrun Hub</h1>
-      <p class="hero-sub">Timestamped raid reviews, opener audits, and Top-10 pace tracking—calibrated to our 28-spec Classic+ Forever Wiki and 52 Wowsims APLs. Pick your name below for your top fixes.</p>
+      <h1>MuppetAnalysis — Raid Theater &amp; Speedrun Hub</h1>
+      <p class="guild-tagline">“It&apos;s time to play the music. It&apos;s time to pop the flasks.”</p>
+      <p class="hero-sub">Timestamped 0.01s raid reviews, opener audits, and Top-10 pace tracking for <strong>&lt;Muppets&gt;</strong>—backed by our 28-spec Backstage Wiki and 52 Wowsims APLs. Pick your name below for your balcony verdict and top fixes.</p>
       <div class="btn-row" style="margin-top:0.95rem;"><a class="btn btn-primary" href="./raids/2026-12-30-hyjal-summit/index.html">Latest: Hyjal Summit (13/13) →</a><a class="btn" href="./raids/2026-12-30-hyjal-summit/raid-lead.html">Raid Lead Plan</a><a class="btn btn-ghost" href="./wiki/index.html">Forever Wiki (28 Specs)</a><a class="btn btn-ghost" href="./wiki/meta/2026-12-30-weekly-meta.html">Weekly Top-20 Meta</a></div>
     </section>
 
     
     <section class="speed-banner">
+      <div class="marquee-bulbs">
+        <span class="bulb-dots"><i></i><i></i><i></i><i></i></span>
+        <span>★ Now Playing · &lt;Muppets&gt; Speedrun Showbill ★</span>
+        <span class="bulb-dots"><i></i><i></i><i></i><i></i></span>
+      </div>
       <div class="speed-stat">
         <span class="label">Latest Hyjal Summit (2026-12-30)</span>
         <span class="val" style="color:#fbbf24;">1:33:34</span>
@@ -98,7 +106,7 @@
             </div>
           </div>
           <p class="raid-summary">Zero-wipe 13/13 Hyjal Summit clear (1:33:34) benchmarked against #1 not a good look (46:24) and #10 Hoagie Haven Heroes - A (1:01:46). 80.0% (+25:27) of our Top-10 gap came from 41:02 of out-of-combat idle (16:00 across 4 respec pauses) plus three slow kills (Council, Ala&#x27;ro, Nythus).</p>
-          <div class="attendee-section-label">Roster (20 Raiders — Click any player for action plan &amp; logs)</div>
+          <div class="attendee-section-label">Cast &amp; Crew (20 Raiders — Click any Muppet for fixes &amp; logs)</div>
           <div class="attendee-chips"><a class="attendee-chip" data-att="pikz-xo" style="--cls-color:#FFF569" href="./raids/2026-12-30-hyjal-summit/pikz-xo.html" title="Open report for Pikz Xo">
               <div>
                 <span class="att-name">Pikz Xo</span>
@@ -279,7 +287,7 @@
             </div>
           </div>
           <p class="raid-summary">Zero-wipe 8/9 Barrow Deeps clear (1:12:13 to Sonya) benchmarked against #1 Progress (49:44) and #10 ONSLAUGHT (1:24:22 9/9). 46.7% of our pace gap came from 23:38 out-of-combat idle, 31.2% from Khalith &amp; Chillhowl execution, and 22.1% from +499.5k unskipped trash.</p>
-          <div class="attendee-section-label">Roster (10 Raiders — Click any player for action plan &amp; logs)</div>
+          <div class="attendee-section-label">Cast &amp; Crew (10 Raiders — Click any Muppet for fixes &amp; logs)</div>
           <div class="attendee-chips"><a class="attendee-chip" data-att="syntak-arrow" style="--cls-color:#ABD473" href="./raids/2026-12-29-barrow-deeps/syntak-arrow.html" title="Open report for Syntak Arrow">
               <div>
                 <span class="att-name">Syntak Arrow</span>
@@ -395,6 +403,10 @@
     </script>
     
   </main>
+  <footer class="site-footer">
+    <div><strong>&lt;Muppets&gt; Raid Theater</strong> · Classic+ Forever 0.01s Combat-Log Forensics</div>
+    <div><em>“That wasn’t half bad.” — “Nope, it was ALL bad! Now pop your flasks.”</em></div>
+  </footer>
   <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
   <script>
     function showToast(msg) {

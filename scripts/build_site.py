@@ -98,6 +98,25 @@ ZONE_WIKI_SLUGS = {
     3003: ("barrow-deeps", "Barrow Deeps Meta"),
 }
 
+# Custom inline SVG emblem: velvet theater arch + marquee gold star + Kermit-style pointed felt collar
+MUPPET_EMBLEM_SVG = (
+    '<svg class="brand-emblem" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    '<rect x="1.5" y="1.5" width="33" height="33" rx="8" fill="#3b0718" stroke="#f59e0b" stroke-width="1.8"/>'
+    '<path d="M6 27V14C6 8.5 11.4 5 18 5C24.6 5 30 8.5 30 14V27" stroke="#fbbf24" stroke-width="1.6" stroke-opacity="0.7"/>'
+    '<path d="M18 9.2L19.9 13.1L24.2 13.7L21.1 16.7L21.8 21L18 18.9L14.2 21L14.9 16.7L11.8 13.7L16.1 13.1L18 9.2Z" fill="#fbbf24"/>'
+    '<path d="M6.5 29.5L10.5 23.2L14.2 27.6L18 22.8L21.8 27.6L25.5 23.2L29.5 29.5Z" fill="#22c55e" stroke="#14532d" stroke-width="0.9" stroke-linejoin="round"/>'
+    "</svg>"
+)
+
+FAVICON_DATA_URI = (
+    "data:image/svg+xml,"
+    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E"
+    "%3Crect x='1.5' y='1.5' width='33' height='33' rx='8' fill='%233b0718' stroke='%23f59e0b' stroke-width='2'/%3E"
+    "%3Cpath d='M18 8.5L20 12.8L24.6 13.4L21.2 16.6L22 21.1L18 18.9L14 21.1L14.8 16.6L11.4 13.4L16 12.8Z' fill='%23fbbf24'/%3E"
+    "%3Cpath d='M6 30L10.5 23L14.2 27.6L18 22.6L21.8 27.6L25.5 23L30 30Z' fill='%2322c55e'/%3E"
+    "%3C/svg%3E"
+)
+
 FORBIDDEN_RE = re.compile(r"\b(dbm_da|combat[-_ ]?timer|libcync|rotation\s+bot)\b", re.IGNORECASE)
 ACTION_HEADING_RE = re.compile(r"(priority\s+(fixes|action\s+plan)|coaching\s+tips|top\s+\d*\s*fixes|action\s+plan)", re.IGNORECASE)
 WIDE_HDR_RE = re.compile(r"(headline|verdict|forensic|leak|cause|note|summary|fix|driver|rule|recap|sequence|proof|detail|upgrade|finding|why|takeaway)", re.IGNORECASE)
@@ -520,7 +539,16 @@ def md_to_html(md_text, strip_leading_h1=False, strip_leading_wiki_quote=False):
                 buf_line = []
         if buf_line:
             chunks.append(render_inline(" ".join(buf_line)))
-        out.append(f"<p>{'<br/>'.join(chunks)}</p>")
+        joined_p = "<br/>".join(chunks)
+        m_verdict = re.match(r"^<strong>Verdict:</strong>\s*(.+)$", joined_p, re.S)
+        if m_verdict:
+            out.append(
+                f'<div class="balcony-verdict">'
+                f'<span class="balcony-label">★ From the Balcony · Verdict</span>'
+                f'<p>{m_verdict.group(1)}</p></div>'
+            )
+        else:
+            out.append(f"<p>{joined_p}</p>")
         seen_first_block = True
 
     return "\n".join(out), toc, has_mermaid, has_details
@@ -549,6 +577,7 @@ def page_shell(title, description, rel_root, breadcrumbs_html, body_html, theme_
   <meta property="og:description" content="{html.escape(description, quote=True)}"/>
   <meta property="og:url" content="{html.escape(og_url, quote=True)}"/>
   <meta name="theme-color" content="{html.escape(theme_color, quote=True)}"/>
+  <link rel="icon" href="{FAVICON_DATA_URI}"/>
   <link rel="stylesheet" href="{rel_root}assets/style.css"/>
 </head>
 <body>
@@ -556,13 +585,14 @@ def page_shell(title, description, rel_root, breadcrumbs_html, body_html, theme_
     <div class="topbar-inner">
       <div class="topbar-left">
         <a class="brand" href="{rel_root}index.html">
-          <span class="brand-mark">MA</span>
+          {MUPPET_EMBLEM_SVG}
           <span>MuppetAnalysis</span>
+          <span class="brand-guild">&lt;Muppets&gt;</span>
         </a>
         <nav class="breadcrumbs" aria-label="Breadcrumb">{breadcrumbs_html}</nav>
       </div>
       <div class="topbar-actions">
-        <a class="btn btn-sm btn-ghost" href="{rel_root}wiki/index.html">Wiki &amp; APLs</a>
+        <a class="btn btn-sm btn-ghost" href="{rel_root}wiki/index.html">Wiki</a>
         <button type="button" class="btn btn-sm" onclick="copyText(window.location.href, 'Link copied!')">Copy Link</button>
       </div>
     </div>
@@ -571,6 +601,10 @@ def page_shell(title, description, rel_root, breadcrumbs_html, body_html, theme_
     <nav class="mobile-crumbs" aria-label="Breadcrumb">{breadcrumbs_html}</nav>
     {body_html}
   </main>
+  <footer class="site-footer">
+    <div><strong>&lt;Muppets&gt; Raid Theater</strong> · Classic+ Forever 0.01s Combat-Log Forensics</div>
+    <div><em>“That wasn’t half bad.” — “Nope, it was ALL bad! Now pop your flasks.”</em></div>
+  </footer>
   <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
   <script>
     function showToast(msg) {{
@@ -843,8 +877,8 @@ def build_raid_pages(raid):
     </section>
     {build_pace_widget(raid.get("speed_comparison"))}
     <section id="attendees">
-      <h2 class="section-heading">Attendee Reports ({len(attendees)} Raiders)</h2>
-      <p class="section-sub">Open any raider for their prioritized action plan and timestamped tables, or click <strong>Discord DM</strong> for a ready-to-paste summary.</p>
+      <h2 class="section-heading">Tonight&apos;s Cast &amp; Crew ({len(attendees)} Raiders)</h2>
+      <p class="section-sub">Open any Muppet for their prioritized action plan and timestamped tables, or click <strong>Discord DM</strong> for a ready-to-paste summary.</p>
       <div class="roster-grid">{''.join(roster_cards)}</div>
     </section>
     {boss_table_html}
@@ -1081,7 +1115,7 @@ def build_index(raids):
             </div>
           </div>
           <p class="raid-summary">{html.escape(r['summary'])}</p>
-          <div class="attendee-section-label">Roster ({len(r.get('attendees', []))} Raiders — Click any player for action plan &amp; logs)</div>
+          <div class="attendee-section-label">Cast &amp; Crew ({len(r.get('attendees', []))} Raiders — Click any Muppet for fixes &amp; logs)</div>
           <div class="attendee-chips">{''.join(chips)}</div>
         </section>""")
 
@@ -1106,6 +1140,11 @@ def build_index(raids):
 
         banner_html = f"""
     <section class="speed-banner">
+      <div class="marquee-bulbs">
+        <span class="bulb-dots"><i></i><i></i><i></i><i></i></span>
+        <span>★ Now Playing · &lt;Muppets&gt; Speedrun Showbill ★</span>
+        <span class="bulb-dots"><i></i><i></i><i></i><i></i></span>
+      </div>
       <div class="speed-stat">
         <span class="label">Latest {html.escape(latest['zone'])} ({html.escape(latest['date'])})</span>
         <span class="val" style="color:#fbbf24;">{html.escape(latest['clear_time'])}</span>
@@ -1133,12 +1172,13 @@ def build_index(raids):
     body = f"""
     <section class="hero">
       <div class="raid-date-row">
-        <span class="date-chip">Classic+ Forever</span>
-        <span class="meta-chip">0.01s Combat-Log Reviews</span>
-        <span class="meta-chip coverage">Top-10 Speedrun Tracker</span>
+        <span class="date-chip">&lt;Muppets&gt; Guild</span>
+        <span class="meta-chip">Classic+ Forever</span>
+        <span class="meta-chip coverage">Top-10 Speedrun Theater</span>
       </div>
-      <h1>MuppetAnalysis — Raid Archive &amp; Speedrun Hub</h1>
-      <p class="hero-sub">Timestamped raid reviews, opener audits, and Top-10 pace tracking—calibrated to our 28-spec Classic+ Forever Wiki and 52 Wowsims APLs. Pick your name below for your top fixes.</p>
+      <h1>MuppetAnalysis — Raid Theater &amp; Speedrun Hub</h1>
+      <p class="guild-tagline">“It&apos;s time to play the music. It&apos;s time to pop the flasks.”</p>
+      <p class="hero-sub">Timestamped 0.01s raid reviews, opener audits, and Top-10 pace tracking for <strong>&lt;Muppets&gt;</strong>—backed by our 28-spec Backstage Wiki and 52 Wowsims APLs. Pick your name below for your balcony verdict and top fixes.</p>
       <div class="btn-row" style="margin-top:0.95rem;">{''.join(hero_ctas)}</div>
     </section>
 
@@ -1276,7 +1316,7 @@ def build_wiki_index_html(out_wiki, meta_rel, nav_pills):
         <span class="meta-chip">52 Wowsims APLs</span>
         <span class="meta-chip coverage">12,257 Live Top-20 Parses</span>
       </div>
-      <h1>Classic+ Forever Knowledge Base</h1>
+      <h1>&lt;Muppets&gt; Backstage Wiki — Classic+ Forever</h1>
       <p class="hero-sub">Compiled from Patch 1.60.1 Forever mechanics, synced <code>wowsims/forever</code> rotations, and weekly Top-20 Warcraft Logs snapshots across Hyjal Summit and The Barrow Deeps.</p>
     </section>
 
