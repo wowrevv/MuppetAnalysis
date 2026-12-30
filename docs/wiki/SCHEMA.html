@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>MuppetAnalysis Classic+ Forever LLM Wiki — Compiler Schema — MuppetAnalysis Forever Wiki</title>
+  <meta name="description" content="Classic+ Forever LLM Wiki reference: MuppetAnalysis Classic+ Forever LLM Wiki — Compiler Schema"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="MuppetAnalysis · Speedrun &amp; Forensic Raid Hub"/>
+  <meta property="og:title" content="MuppetAnalysis Classic+ Forever LLM Wiki — Compiler Schema — MuppetAnalysis Forever Wiki"/>
+  <meta property="og:description" content="Classic+ Forever LLM Wiki reference: MuppetAnalysis Classic+ Forever LLM Wiki — Compiler Schema"/>
+  <meta property="og:url" content="https://wowrevv.github.io/MuppetAnalysis/wiki/SCHEMA.html"/>
+  <meta name="theme-color" content="#f59e0b"/>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+        <a class="brand" href="../index.html">
+          <span class="brand-badge">Top-10 Speed</span>
+          <span>MuppetAnalysis</span>
+        </a>
+        <nav class="breadcrumbs"><a href="../index.html">All Raids</a> <span>/</span> <a href="./index.html">Forever Wiki</a> <span>/</span> <strong>Schema</strong></nav>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-sm" href="../wiki/index.html">Forever Wiki &amp; APLs</a>
+        <button class="btn btn-sm" onclick="copyText(window.location.href, 'Page link copied!')">Copy Page Link</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    
+        <div class="raider-switcher"><a class="sw-pill" style="--cls-color:#f59e0b" href="./index.html">Wiki Catalog</a><a class="sw-pill" style="--cls-color:#60a5fa" href="./mechanics/forever-global-mechanics.html">Global Mechanics</a><a class="sw-pill" style="--cls-color:#34d399" href="./mechanics/consumables-and-enchants.html">Consumables &amp; Enchants</a><a class="sw-pill" style="--cls-color:#f87171" href="./bosses/hyjal-summit.html">Hyjal Top-20 Meta</a><a class="sw-pill" style="--cls-color:#c084fc" href="./bosses/barrow-deeps.html">Barrow Deeps Meta</a><a class="sw-pill" style="--cls-color:#fbbf24" href="./meta/2026-12-30-weekly-meta.html">Weekly Meta Report</a><a class="sw-pill" style="--cls-color:#38bdf8" href="./apls/README.html">52 Sim APLs</a></div>
+        <div class="report-layout">
+          <article class="prose"><h1 id="muppetanalysis-classic-forever-llm-wiki-compiler-schema">MuppetAnalysis Classic+ Forever LLM Wiki — Compiler Schema</h1>
+<p>This directory (<code>wiki/</code>) implements the <strong>LLM Wiki</strong> knowledge architecture for <strong>Classic+ Forever</strong> (<code>Patch 1.60.1+</code>). Instead of re-researching custom Forever mechanics, APLs, or Top-20 meta from scratch on every raid log, every analyst reads <a href="./index.html"><code>index.md</code></a> first, targets the relevant compiled spec/boss/mechanics pages, and writes new discoveries back into the wiki.</p>
+<h2 id="1-directory-layers">1. Directory Layers<a class="anchor-link" href="#1-directory-layers" title="Copy link to section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Layer</th><th style="text-align:left">Path</th><th style="text-align:left">Mutability</th><th style="text-align:left">Purpose</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Schema</strong></td><td style="text-align:left"><code>wiki/SCHEMA.md</code></td><td style="text-align:left">Maintainer-edited</td><td style="text-align:left">Ruleset for Ingest, Query, Weekly-Meta, and Lint operations.</td></tr><tr><td style="text-align:left"><strong>Catalog</strong></td><td style="text-align:left"><code>wiki/index.md</code></td><td style="text-align:left">LLM-maintained</td><td style="text-align:left">Content-oriented master catalog of EVERY wiki page + 1-line summary. <strong>Always read this first.</strong></td></tr><tr><td style="text-align:left"><strong>Audit Trail</strong></td><td style="text-align:left"><code>wiki/log.md</code></td><td style="text-align:left">Append-only</td><td style="text-align:left">Chronological log (<code>## [YYYY-MM-DD] &lt;action&gt; \| &lt;title&gt;</code>) of every ingest, meta refresh, and lint pass.</td></tr><tr><td style="text-align:left"><strong>Raw Sources</strong></td><td style="text-align:left"><code>wiki/raw/</code></td><td style="text-align:left"><strong>Immutable</strong></td><td style="text-align:left">Snapshots from Wowhead Forever guides (<code>raw/wowhead/</code>) and dated WCL Top-20 meta dumps (<code>raw/weekly-meta/</code>). Never hand-edit raw files; add new dated snapshots instead.</td></tr><tr><td style="text-align:left"><strong>Sim APL Repo</strong></td><td style="text-align:left"><code>wiki/apls/</code></td><td style="text-align:left">Synced via script</td><td style="text-align:left">Exact <code>.apl.json</code>, <code>.apl.siml</code>, and SIML rotations mirrored from <code>https://github.com/wowsims/forever</code> via <code>python3 scripts/sync_apls.py</code>.</td></tr><tr><td style="text-align:left"><strong>Spec Brains</strong></td><td style="text-align:left"><code>wiki/classes/</code></td><td style="text-align:left">LLM-compiled</td><td style="text-align:left">One authoritative page per Classic+ Forever spec (28 total), triangulating Wowhead Guides + Wowsims APLs/Go code + Live Top-20 &amp; <code>#1</code> WCL parses.</td></tr><tr><td style="text-align:left"><strong>Boss Brains</strong></td><td style="text-align:left"><code>wiki/bosses/</code></td><td style="text-align:left">LLM-compiled</td><td style="text-align:left">Per-zone, per-boss Top-20 spec dominance, fight mechanics, trinket/talent swaps, tips &amp; tricks, and speedrun routing.</td></tr><tr><td style="text-align:left"><strong>Global Mechanics</strong></td><td style="text-align:left"><code>wiki/mechanics/</code></td><td style="text-align:left">LLM-compiled</td><td style="text-align:left">Server-wide Classic+ Forever engine rules, racials, consumables/enchants (<code>sp=</code> / <code>ench=</code> IDs), buff/debuff stacking, and WCL logging quirks.</td></tr><tr><td style="text-align:left"><strong>Weekly Meta</strong></td><td style="text-align:left"><code>wiki/meta/</code></td><td style="text-align:left">LLM-compiled</td><td style="text-align:left">Dated weekly cross-spec Top-20 meta reports tracking rising builds, trinket shifts, and live patch nerfs.</td></tr></tbody></table></div>
+<h2 id="2-mandatory-conventions">2. Mandatory Conventions<a class="anchor-link" href="#2-mandatory-conventions" title="Copy link to section">#</a></h2>
+<ol><li><strong>Zero Private Tool References:</strong> This repo is public and shared with guildmates. Never reference private addons, automation tools, UI checkboxes, or local absolute paths anywhere in <code>wiki/</code>.</li><li><strong>Relative Markdown Cross-Links:</strong> Always link between wiki pages using standard relative paths (<code>../classes/warrior-arms.md</code>, <code>../apls/warrior/dps/arms.apl.json</code>, <code>../mechanics/forever-global-mechanics.md</code>) so links work both in GitHub and in automated linting (<code>scripts/lint_wiki.py</code>).</li><li><strong>Exact Spell &amp; Item IDs:</strong> Always verify and cite <code>[sp=ID]</code>, <code>[item=ID]</code>, and <code>[ench=ID]</code> rather than relying on ambiguous display names (e.g., <code>Supreme Power [sp=17628]</code> vs <code>Distilled Wisdom [sp=17627]</code>, stat <code>Well Fed</code> vs <code>Well Fed XP Boost [sp=1243969]</code>).</li><li><strong>Explicitly Document Discrepancies:</strong> When Wowhead guides, <code>wowsims/forever</code> APLs, and live WCL Top-20 logs disagree (e.g., post-nerf <code>Shadow Oil</code> vs <code>Elemental Sharpening Stone</code>), document the conflict explicitly and cite the live Top-20 adoption ratio (<code>N/260</code>).</li></ol>
+<h2 id="3-core-operational-loops">3. Core Operational Loops<a class="anchor-link" href="#3-core-operational-loops" title="Copy link to section">#</a></h2>
+<h3 id="a-query-before-every-raid-analysis">A. Query (Before Every Raid Analysis)<a class="anchor-link" href="#a-query-before-every-raid-analysis" title="Copy link to section">#</a></h3>
+<ol><li>Read <code>wiki/index.md</code>.</li><li>Every per-raider Stage 2 analyst reads:<ul><li><code>wiki/classes/&lt;spec-slug&gt;.md</code></li><li>The linked APL file(s) under <code>wiki/apls/&lt;class&gt;/</code></li><li><code>wiki/mechanics/forever-global-mechanics.md</code> &amp; <code>wiki/mechanics/consumables-and-enchants.md</code></li><li>The relevant <code>wiki/bosses/&lt;zone&gt;.md</code> page.</li></ul></li><li>Never invent Vanilla/TBC assumptions that contradict the compiled spec brain.</li></ol>
+<h3 id="b-ingest-new-patch-new-guide-update-or-raid-discovery">B. Ingest (New Patch, New Guide Update, or Raid Discovery)<a class="anchor-link" href="#b-ingest-new-patch-new-guide-update-or-raid-discovery" title="Copy link to section">#</a></h3>
+<ol><li>Drop immutable snapshot into <code>wiki/raw/</code> (or run <code>python3 scripts/sync_apls.py</code> for sim updates).</li><li>Update affected <code>wiki/classes/</code>, <code>wiki/mechanics/</code>, or <code>wiki/bosses/</code> pages — marking superseded claims clearly with dates.</li><li>Refresh <code>wiki/index.md</code> and append an entry to <code>wiki/log.md</code>.</li></ol>
+<h3 id="c-weekly-top-20-meta-refresh-agents-skills-update-wiki-skill-md">C. Weekly Top-20 Meta Refresh (<code>.agents/skills/update-wiki/SKILL.md</code>)<a class="anchor-link" href="#c-weekly-top-20-meta-refresh-agents-skills-update-wiki-skill-md" title="Copy link to section">#</a></h3>
+<ol><li>Sync <code>wiki/apls/</code> via <code>python3 scripts/sync_apls.py --test</code>.</li><li>Harvest fresh Top-20 per-spec per-boss WCL tables across active zones into <code>wiki/raw/weekly-meta/&lt;YYYY-MM-DD&gt;-*.json</code>.</li><li>Update Boss-by-Boss Top-20 tables &amp; Tips/Tricks inside <code>wiki/classes/*.md</code> and <code>wiki/bosses/*.md</code>, publish <code>wiki/meta/&lt;YYYY-MM-DD&gt;-weekly-meta.md</code>, and append to <code>wiki/log.md</code>.</li></ol>
+<h3 id="d-lint-health-check">D. Lint (Health Check)<a class="anchor-link" href="#d-lint-health-check" title="Copy link to section">#</a></h3>
+<p>Run <code>python3 scripts/lint_wiki.py</code> after any wiki edit to verify:</p>
+<ul><li>Every compiled page under <code>wiki/{classes,bosses,mechanics,meta}/</code> is indexed in <code>wiki/index.md</code>.</li><li>Zero broken relative links (<code>.md</code>, <code>.json</code>, <code>.siml</code>) across the entire wiki.</li><li>Zero orphan compiled pages (every page is reachable from <code>index.md</code> and cross-linked).</li><li>Zero leaked local absolute paths or forbidden private-tool terms.</li><li>All APL files pass <code>scripts/sync_apls.py --test</code>.</li></ul></article>
+          <aside class="toc-rail"><div class="toc-title">On This Page</div><a class="toc-h2" href="#1-directory-layers">1. Directory Layers</a><a class="toc-h2" href="#2-mandatory-conventions">2. Mandatory Conventions</a><a class="toc-h2" href="#3-core-operational-loops">3. Core Operational Loops</a><a class="toc-h3" href="#a-query-before-every-raid-analysis">A. Query (Before Every Raid Analysis)</a><a class="toc-h3" href="#b-ingest-new-patch-new-guide-update-or-raid-discovery">B. Ingest (New Patch, New Guide Update, or Raid Discovery)</a><a class="toc-h3" href="#c-weekly-top-20-meta-refresh-agents-skills-update-wiki-skill-md">C. Weekly Top-20 Meta Refresh (.agents/skills/update-wiki/SKILL.md)</a><a class="toc-h3" href="#d-lint-health-check">D. Lint (Health Check)</a></aside>
+        </div>
+        
+  </main>
+  <div id="toast" class="toast">Copied!</div>
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg || 'Copied!';
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function copyText(txt, msg) {
+      navigator.clipboard.writeText(txt).then(() => showToast(msg || 'Copied to clipboard!'));
+    }
+    document.querySelectorAll('.anchor-link').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const url = window.location.origin + window.location.pathname + a.getAttribute('href');
+        history.replaceState(null, '', a.getAttribute('href'));
+        copyText(url, 'Section link copied!');
+      });
+    });
+  </script>
+  
+</body>
+</html>

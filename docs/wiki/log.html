@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Classic+ Forever LLM Wiki — Chronological Audit Log (`log.md`) — MuppetAnalysis Forever Wiki</title>
+  <meta name="description" content="Classic+ Forever LLM Wiki reference: Classic+ Forever LLM Wiki — Chronological Audit Log (`log.md`)"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="MuppetAnalysis · Speedrun &amp; Forensic Raid Hub"/>
+  <meta property="og:title" content="Classic+ Forever LLM Wiki — Chronological Audit Log (`log.md`) — MuppetAnalysis Forever Wiki"/>
+  <meta property="og:description" content="Classic+ Forever LLM Wiki reference: Classic+ Forever LLM Wiki — Chronological Audit Log (`log.md`)"/>
+  <meta property="og:url" content="https://wowrevv.github.io/MuppetAnalysis/wiki/log.html"/>
+  <meta name="theme-color" content="#f59e0b"/>
+  <link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+        <a class="brand" href="../index.html">
+          <span class="brand-badge">Top-10 Speed</span>
+          <span>MuppetAnalysis</span>
+        </a>
+        <nav class="breadcrumbs"><a href="../index.html">All Raids</a> <span>/</span> <a href="./index.html">Forever Wiki</a> <span>/</span> <strong>Log</strong></nav>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-sm" href="../wiki/index.html">Forever Wiki &amp; APLs</a>
+        <button class="btn btn-sm" onclick="copyText(window.location.href, 'Page link copied!')">Copy Page Link</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    
+        <div class="raider-switcher"><a class="sw-pill" style="--cls-color:#f59e0b" href="./index.html">Wiki Catalog</a><a class="sw-pill" style="--cls-color:#60a5fa" href="./mechanics/forever-global-mechanics.html">Global Mechanics</a><a class="sw-pill" style="--cls-color:#34d399" href="./mechanics/consumables-and-enchants.html">Consumables &amp; Enchants</a><a class="sw-pill" style="--cls-color:#f87171" href="./bosses/hyjal-summit.html">Hyjal Top-20 Meta</a><a class="sw-pill" style="--cls-color:#c084fc" href="./bosses/barrow-deeps.html">Barrow Deeps Meta</a><a class="sw-pill" style="--cls-color:#fbbf24" href="./meta/2026-12-30-weekly-meta.html">Weekly Meta Report</a><a class="sw-pill" style="--cls-color:#38bdf8" href="./apls/README.html">52 Sim APLs</a></div>
+        <div class="report-layout">
+          <article class="prose"><h1 id="classic-forever-llm-wiki-chronological-audit-log-log-md">Classic+ Forever LLM Wiki — Chronological Audit Log (<code>log.md</code>)</h1>
+<p>Append-only history of wiki ingests, weekly meta refreshes, sim APL syncs, and lint passes.</p>
+<h2 id="2026-12-30-init-classic-forever-llm-wiki-bootstrap-patch-1-60-1">[2026-12-30] init | Classic+ Forever LLM Wiki Bootstrap (Patch 1.60.1)<a class="anchor-link" href="#2026-12-30-init-classic-forever-llm-wiki-bootstrap-patch-1-60-1" title="Copy link to section">#</a></h2>
+<ul><li><strong>Sim APL Repo Sync (<code>scripts/sync_apls.py</code>):</strong> Mirrored <code>52</code> <code>.apl.json</code> / <code>.apl.siml</code> / SIML rotation files from <code>github.com/wowsims/forever</code> commit <code>3fd7059</code> into <code>wiki/apls/</code>.</li><li><strong>Wowhead Forever Ingest (<code>wiki/raw/wowhead/</code>):</strong> Extracted <code>200/200</code> Patch 1.60.1 endgame class guide pages (<code>3.43M</code> resolved chars across all 28 specs + Racials + Hunter Pets + Shaman Tank) into <code>31</code> immutable raw snapshots.</li><li><strong>Weekly Top-20 WCL Meta Ingest (<code>wiki/raw/weekly-meta/</code>):</strong> Harvested <code>12,257</code> Top-20 parses across all <code>28</code> specs × <code>22</code> raid bosses (<code>7,280</code> Zone 3002 Hyjal Summit + <code>4,977</code> Zone 3003 Barrow Deeps) with exact talent splits &amp; named trinkets, plus <code>78</code> <code>#1</code> full parse deep-dives covering all <code>28/28</code> specs.</li><li><strong>Compiled Knowledge Base (<code>33</code> Pages):</strong> Compiled all <code>28</code> spec brains (<code>wiki/classes/*.md</code>), <code>2</code> global mechanics/consumables references (<code>wiki/mechanics/*.md</code>), <code>2</code> boss meta encyclopedias (<code>wiki/bosses/*.md</code>), and inaugural weekly report (<code>wiki/meta/2026-12-30-weekly-meta.md</code>).</li></ul></article>
+          <aside class="toc-rail"><div class="toc-title">On This Page</div><a class="toc-h2" href="#2026-12-30-init-classic-forever-llm-wiki-bootstrap-patch-1-60-1">[2026-12-30] init | Classic+ Forever LLM Wiki Bootstrap (Patch 1.60.1)</a></aside>
+        </div>
+        
+  </main>
+  <div id="toast" class="toast">Copied!</div>
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg || 'Copied!';
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function copyText(txt, msg) {
+      navigator.clipboard.writeText(txt).then(() => showToast(msg || 'Copied to clipboard!'));
+    }
+    document.querySelectorAll('.anchor-link').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const url = window.location.origin + window.location.pathname + a.getAttribute('href');
+        history.replaceState(null, '', a.getAttribute('href'));
+        copyText(url, 'Section link copied!');
+      });
+    });
+  </script>
+  
+</body>
+</html>

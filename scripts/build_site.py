@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAIDS_DIR = ROOT / "raids"
+WIKI_DIR = ROOT / "wiki"
 ASSETS_DIR = ROOT / "assets"
 DOCS_DIR = ROOT / "docs"
 SITE_BASE = os.environ.get("MUPPET_BASE_URL", "https://wowrevv.github.io/MuppetAnalysis").rstrip("/")
@@ -293,6 +294,7 @@ def page_shell(title, description, rel_root, breadcrumbs_html, body_html, theme_
         <nav class="breadcrumbs">{breadcrumbs_html}</nav>
       </div>
       <div class="btn-row">
+        <a class="btn btn-sm" href="{rel_root}wiki/index.html">Forever Wiki &amp; APLs</a>
         <button class="btn btn-sm" onclick="copyText(window.location.href, 'Page link copied!')">Copy Page Link</button>
       </div>
     </div>
@@ -771,7 +773,14 @@ def build_index(raids):
         <span class="meta-chip coverage">Goal: Top-10 Zone Speed Leaderboard</span>
       </div>
       <h1>MuppetAnalysis — Raid Archive &amp; Speedrun Intelligence</h1>
-      <p class="hero-sub">Every raid indexed by date and attendees. Click your name on any raid card below for your shareable 0.01s cast-bar forensic review, `#1` server benchmark comparison, and next-reset checklist.</p>
+      <p class="hero-sub">Every raid indexed by date and attendees — backed by our 28-spec Classic+ Forever Wiki, 52 synced Wowsims APLs, and weekly Top-20 boss meta. Click your name on any raid card for your 0.01s forensic review and opener audit.</p>
+      <div class="btn-row" style="margin-top:1rem;">
+        <a class="btn btn-primary" href="./wiki/index.html">Classic+ Forever Wiki (28 Specs) →</a>
+        <a class="btn" href="./wiki/apls/README.html">52 Wowsims APLs</a>
+        <a class="btn" href="./wiki/bosses/hyjal-summit.html">Hyjal Top-20 Meta</a>
+        <a class="btn" href="./wiki/bosses/barrow-deeps.html">Barrow Deeps Meta</a>
+        <a class="btn" href="./wiki/meta/2026-12-30-weekly-meta.html">Weekly Top-20 Report</a>
+      </div>
     </section>
 
     {banner_html}
@@ -830,6 +839,110 @@ def build_index(raids):
     (DOCS_DIR / "index.html").write_text(idx_html, encoding="utf-8")
 
 
+def rewrite_wiki_links(md_text):
+    """Rewrite relative .md links and ./apls/<cls>/ dir links for static HTML output."""
+    def repl(m):
+        lbl, href = m.group(1), m.group(2)
+        if href.startswith(("http://", "https://", "mailto:", "#")):
+            return m.group(0)
+        parts = href.split("#", 1)
+        path = parts[0]
+        frag = f"#{parts[1]}" if len(parts) > 1 else ""
+        if path.endswith(".md"):
+            path = path[:-3] + ".html"
+        elif re.match(r"^(?:\./|\.\./)*apls/[^/]+/?$", path):
+            prefix = path.split("apls/")[0]
+            path = f"{prefix}apls/README.html"
+        return f"[{lbl}]({path}{frag})"
+    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl, md_text)
+
+
+def build_wiki_pages():
+    if not WIKI_DIR.exists():
+        return 0
+    out_wiki = DOCS_DIR / "wiki"
+    out_wiki.mkdir(parents=True, exist_ok=True)
+
+    # Copy raw APLs & weekly meta JSONs so direct links work on GitHub Pages
+    if (WIKI_DIR / "apls").exists():
+        for src in (WIKI_DIR / "apls").rglob("*"):
+            if src.is_file() and src.name != "README.md":
+                dst = out_wiki / src.relative_to(WIKI_DIR)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dst)
+    if (WIKI_DIR / "raw" / "weekly-meta").exists():
+        for src in (WIKI_DIR / "raw" / "weekly-meta").glob("*.json"):
+            dst = out_wiki / src.relative_to(WIKI_DIR)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+
+    md_files = [
+        p for p in sorted(WIKI_DIR.rglob("*.md"))
+        if "raw" not in p.relative_to(WIKI_DIR).parts
+    ]
+    latest_meta = sorted((WIKI_DIR / "meta").glob("*.md"), reverse=True)
+    meta_rel = f"meta/{latest_meta[0].stem}.html" if latest_meta else "index.html"
+
+    for md_path in md_files:
+        rel = md_path.relative_to(WIKI_DIR)
+        out_html = out_wiki / rel.with_suffix(".html")
+        out_html.parent.mkdir(parents=True, exist_ok=True)
+        depth = len(rel.parts)  # 1 for wiki/index.md -> rel_root="../", 2 for wiki/classes/x.md -> "../../"
+        rel_root = "../" * depth
+        rel_wiki = "./" if depth == 1 else "../" * (depth - 1)
+
+        raw_md = rewrite_wiki_links(md_path.read_text(encoding="utf-8"))
+        rendered, toc, has_mermaid = md_to_html(raw_md)
+        first_h1 = next((l.lstrip("# ").strip() for l in raw_md.splitlines() if l.startswith("# ")), rel.stem)
+
+        # Class color accent for spec brains
+        cls_key = rel.stem.split("-", 1)[0].title() if rel.parts[0] == "classes" else ""
+        col = CLASS_COLORS.get(cls_key, "#f59e0b")
+
+        nav_pills = [
+            (f"{rel_wiki}index.html", "Wiki Catalog", "#f59e0b"),
+            (f"{rel_wiki}mechanics/forever-global-mechanics.html", "Global Mechanics", "#60a5fa"),
+            (f"{rel_wiki}mechanics/consumables-and-enchants.html", "Consumables & Enchants", "#34d399"),
+            (f"{rel_wiki}bosses/hyjal-summit.html", "Hyjal Top-20 Meta", "#f87171"),
+            (f"{rel_wiki}bosses/barrow-deeps.html", "Barrow Deeps Meta", "#c084fc"),
+            (f"{rel_wiki}{meta_rel}", "Weekly Meta Report", "#fbbf24"),
+            (f"{rel_wiki}apls/README.html", "52 Sim APLs", "#38bdf8"),
+        ]
+        cur_rel = rel.with_suffix(".html").as_posix()
+        pills_html = "".join(
+            f'<a class="sw-pill{" active" if href.endswith(cur_rel) else ""}" style="--cls-color:{c}" href="{href}">{html.escape(lbl)}</a>'
+            for href, lbl, c in nav_pills
+        )
+        toc_links = "".join(
+            f'<a class="toc-h{lvl}" href="#{hid}">{html.escape(lbl)}</a>' for lvl, hid, lbl in toc
+        )
+        toc_html = f'<aside class="toc-rail"><div class="toc-title">On This Page</div>{toc_links}</aside>' if toc_links else ""
+
+        crumbs = f'<a href="{rel_root}index.html">All Raids</a> <span>/</span> <a href="{rel_wiki}index.html">Forever Wiki</a>'
+        if cur_rel != "index.html":
+            crumbs += f' <span>/</span> <strong>{html.escape(rel.stem.replace("-", " ").title())}</strong>'
+
+        body = f"""
+        <div class="raider-switcher">{pills_html}</div>
+        <div class="report-layout">
+          <article class="prose">{rendered}</article>
+          {toc_html}
+        </div>
+        """
+        pg = page_shell(
+            title=f"{first_h1} — MuppetAnalysis Forever Wiki",
+            description=f"Classic+ Forever LLM Wiki reference: {first_h1}",
+            rel_root=rel_root,
+            breadcrumbs_html=crumbs,
+            body_html=body,
+            theme_color=col,
+            canonical_path=f"wiki/{cur_rel}",
+            has_mermaid=has_mermaid,
+        )
+        out_html.write_text(pg, encoding="utf-8")
+    return len(md_files)
+
+
 def build_all():
     if DOCS_DIR.exists():
         shutil.rmtree(DOCS_DIR)
@@ -841,6 +954,7 @@ def build_all():
     raids = [json.loads(p.read_text(encoding="utf-8")) for p in manifests]
     for r in raids:
         build_raid_pages(r)
+    build_wiki_pages()
     build_index(raids)
     return raids
 
