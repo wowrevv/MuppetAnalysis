@@ -12,6 +12,7 @@ import os
 import re
 import shutil
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +21,11 @@ WIKI_DIR = ROOT / "wiki"
 ASSETS_DIR = ROOT / "assets"
 DOCS_DIR = ROOT / "docs"
 SITE_BASE = os.environ.get("MUPPET_BASE_URL", "https://wowrevv.github.io/MuppetAnalysis").rstrip("/")
+BUILD_NOW_UTC = datetime.now(timezone.utc)
+BUILD_NOW_LOCAL = BUILD_NOW_UTC.astimezone()
+BUILD_ISO = BUILD_NOW_UTC.strftime("%Y-%m-%dT%H:%M:%SZ")
+BUILD_HUMAN = BUILD_NOW_LOCAL.strftime("%b %d, %Y · %H:%M %Z").replace(" 0", " ")
+BUILD_UTC_STR = BUILD_NOW_UTC.strftime("%Y-%m-%d %H:%M UTC")
 
 CLASS_COLORS = {
     "Warrior": "#C79C6E",
@@ -602,7 +608,7 @@ def page_shell(title, description, rel_root, breadcrumbs_html, body_html, theme_
     {body_html}
   </main>
   <footer class="site-footer">
-    <div><strong>&lt;Muppets&gt; Raid Theater</strong> · Classic+ Forever 0.01s Combat-Log Forensics</div>
+    <div><strong>&lt;Muppets&gt; Raid Theater</strong> · Last updated <time class="last-updated" datetime="{BUILD_ISO}" title="Built {BUILD_UTC_STR}">{html.escape(BUILD_HUMAN)}</time></div>
     <div><em>“That wasn’t half bad.” — “Nope, it was ALL bad! Now pop your flasks.”</em></div>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
@@ -651,6 +657,10 @@ def page_shell(title, description, rel_root, breadcrumbs_html, body_html, theme_
     window.addEventListener('resize', updateScrollHints);
     document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', updateScrollHints));
     updateScrollHints();
+    document.querySelectorAll('time.last-updated[datetime]').forEach(el => {{
+      const d = new Date(el.getAttribute('datetime'));
+      if (!isNaN(d)) el.textContent = d.toLocaleString(undefined, {{ month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }});
+    }});
     window.addEventListener('hashchange', openHashTarget);
     openHashTarget();
     document.querySelectorAll('.anchor-link').forEach(a => {{
@@ -1175,6 +1185,7 @@ def build_index(raids):
         <span class="date-chip">&lt;Muppets&gt; Guild</span>
         <span class="meta-chip">Classic+ Forever</span>
         <span class="meta-chip coverage">Top-10 Speedrun Theater</span>
+        <span class="meta-chip">Updated <time class="last-updated" datetime="{BUILD_ISO}" title="Built {BUILD_UTC_STR}">{html.escape(BUILD_HUMAN)}</time></span>
       </div>
       <h1>MuppetAnalysis — Raid Theater &amp; Speedrun Hub</h1>
       <p class="guild-tagline">“It&apos;s time to play the music. It&apos;s time to pop the flasks.”</p>

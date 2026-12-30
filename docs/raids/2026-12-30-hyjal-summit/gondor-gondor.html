@@ -115,7 +115,7 @@ Full breakdown: https://wowrevv.github.io/MuppetAnalysis/raids/2026-12-30-hyjal-
         
   </main>
   <footer class="site-footer">
-    <div><strong>&lt;Muppets&gt; Raid Theater</strong> · Classic+ Forever 0.01s Combat-Log Forensics</div>
+    <div><strong>&lt;Muppets&gt; Raid Theater</strong> · Last updated <time class="last-updated" datetime="2026-12-30T23:36:48Z" title="Built 2026-12-30 23:36 UTC">Dec 31, 2026 · 10:36 AEDT</time></div>
     <div><em>“That wasn’t half bad.” — “Nope, it was ALL bad! Now pop your flasks.”</em></div>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
@@ -164,6 +164,10 @@ Full breakdown: https://wowrevv.github.io/MuppetAnalysis/raids/2026-12-30-hyjal-
     window.addEventListener('resize', updateScrollHints);
     document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', updateScrollHints));
     updateScrollHints();
+    document.querySelectorAll('time.last-updated[datetime]').forEach(el => {
+      const d = new Date(el.getAttribute('datetime'));
+      if (!isNaN(d)) el.textContent = d.toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    });
     window.addEventListener('hashchange', openHashTarget);
     openHashTarget();
     document.querySelectorAll('.anchor-link').forEach(a => {
