@@ -258,32 +258,65 @@ def tsm_shopping_string(items):
     return ";".join(terms)
 
 
+def option_unit_copper(opt):
+    """Return live AH cost for one unit of an option (direct AH price or sum of AH turn-in mats)."""
+    if opt.get("turn_in_mats"):
+        return sum(item_price_copper(m["itemId"]) * int(m.get("qty") or 1) for m in opt["turn_in_mats"])
+    if opt.get("bop"):
+        return 0
+    return item_price_copper(opt["itemId"])
+
+
+def option_ah_items(opt, slot_qty):
+    """Return list of AH-buyable {itemId, name, qty} entries needed for slot_qty uses of opt."""
+    if opt.get("turn_in_mats"):
+        return [
+            {
+                "itemId": int(m["itemId"]),
+                "name": item_name_resolved(m["itemId"], m.get("name", "")),
+                "qty": int(m.get("qty") or 1) * int(slot_qty),
+            }
+            for m in opt["turn_in_mats"]
+        ]
+    if opt.get("bop"):
+        return []
+    iid = int(opt["itemId"])
+    return [{"itemId": iid, "name": item_name_resolved(iid, opt.get("name", "")), "qty": int(slot_qty)}]
+
+
 def compute_spec_consumables(slug):
-    """Resolve cheapest live US PvP Alliance option per slot + total 2h cost + shopping list."""
+    """Resolve cheapest live US PvP Alliance option per slot + total 2h cost + shopping list (incl. AH turn-in mats)."""
     spec = SPEC_CONSUMABLES.get(slug)
     if not spec:
         return None
     resolved_rows = []
-    shop_agg = {}  # itemId -> {itemId, name, qty}
+    pick_one_boxes = []
+    core_agg = {}  # itemId -> {itemId, name, qty}
+    full_agg = {}  # core + situational/Blasted Lands AH mats
     core_total = 0
     opt_total = 0
+
+    def add_agg(agg, items):
+        for it in items:
+            iid = it["itemId"]
+            if iid in agg:
+                agg[iid]["qty"] += it["qty"]
+            else:
+                agg[iid] = dict(it)
+
     for sl in spec.get("slots", []):
         opts = sl.get("options", [])
         if not opts:
             continue
-        ah_opts = [o for o in opts if not o.get("bop") and item_price_copper(o["itemId"]) > 0]
-        priced_opts = []
-        for o in opts:
-            cp = 0 if o.get("bop") else item_price_copper(o["itemId"])
-            priced_opts.append({**o, "copper": cp})
+        priced_opts = [{**o, "copper": option_unit_copper(o)} for o in opts]
+        ah_priced = [o for o in priced_opts if o["copper"] > 0]
 
         cheapest_saved = 0
         cheapest_vs = None
-        if sl.get("pick_cheapest", True) and len(ah_opts) > 1:
-            priced_ah = [o for o in priced_opts if not o.get("bop") and o["copper"] > 0]
-            best = min(priced_ah, key=lambda o: o["copper"])
+        if sl.get("pick_cheapest", True) and len(ah_priced) > 1:
+            best = min(ah_priced, key=lambda o: o["copper"])
             alts = [o for o in priced_opts if o["itemId"] != best["itemId"]]
-            pricier = [o for o in priced_ah if o["itemId"] != best["itemId"]]
+            pricier = [o for o in ah_priced if o["itemId"] != best["itemId"]]
             if pricier:
                 ref = max(pricier, key=lambda o: o["copper"])
                 cheapest_saved = ref["copper"] - best["copper"]
@@ -295,39 +328,50 @@ def compute_spec_consumables(slug):
         qty = int(sl.get("qty") or 1)
         line_cost = best["copper"] * qty
         is_core = sl.get("tier", "core") == "core"
+        ah_entries = option_ah_items(best, qty)
         if is_core:
             core_total += line_cost
-            if not best.get("bop"):
-                iid = int(best["itemId"])
-                if iid in shop_agg:
-                    shop_agg[iid]["qty"] += qty
-                else:
-                    shop_agg[iid] = {"itemId": iid, "name": item_name_resolved(iid, best["name"]), "qty": qty}
+            add_agg(core_agg, ah_entries)
+            add_agg(full_agg, ah_entries)
         else:
             opt_total += line_cost
+            add_agg(full_agg, ah_entries)
 
-        resolved_rows.append({
+        row_obj = {
             "slot": sl["slot"],
             "qty": qty,
             "tier": sl.get("tier", "core"),
             "best": best,
             "alts": alts,
+            "all_opts": sorted(priced_opts, key=lambda o: (o["copper"] <= 0, o["copper"])),
             "line_cost": line_cost,
             "saved": cheapest_saved,
             "saved_vs": cheapest_vs,
             "pick_cheapest": sl.get("pick_cheapest", True),
-        })
+            "pick_one_box": bool(sl.get("pick_one_box")),
+            "box_hint": sl.get("box_hint", ""),
+            "ah_entries": ah_entries,
+        }
+        if row_obj["pick_one_box"]:
+            pick_one_boxes.append(row_obj)
+        else:
+            resolved_rows.append(row_obj)
 
-    shop_items = list(shop_agg.values())
+    shop_items = list(core_agg.values())
+    full_items = list(full_agg.values())
     auct_str = auctionator_shopping_list(f"Muppets {spec['label']} Raid", shop_items)
     tsm_str = tsm_shopping_string(shop_items)
+    full_auct_str = auctionator_shopping_list(f"Muppets {spec['label']} Full Parse", full_items)
     return {
         "spec": spec,
         "rows": resolved_rows,
+        "pick_one_boxes": pick_one_boxes,
         "shop_items": shop_items,
+        "full_items": full_items,
         "core_total": core_total,
         "opt_total": opt_total,
         "auct_str": auct_str,
+        "full_auct_str": full_auct_str,
         "tsm_str": tsm_str,
     }
 
@@ -339,7 +383,56 @@ def render_spec_consumables_widget(slug, rel_root=""):
     spec = data["spec"]
     updated = (MARKET_META.get("updatedAt") or "")[:16].replace("T", " ") + " UTC"
     auct_js = html.escape(json.dumps(data["auct_str"]), quote=True)
+    full_auct_js = html.escape(json.dumps(data["full_auct_str"]), quote=True)
     tsm_js = html.escape(json.dumps(data["tsm_str"]), quote=True)
+
+    # Render dedicated "Pick JUST ONE" boxed cards (e.g. +2% ALL Crit Elixir options!)
+    boxes_html = []
+    for box in data["pick_one_boxes"]:
+        best_id = box["best"]["itemId"]
+        b_rows = []
+        for o in box["all_opts"]:
+            is_best = o["itemId"] == best_id
+            o_link = wh_item_link_html(o["itemId"], o["name"], rel_root)
+            badge = (
+                f'<span class="cheapest-pill">Cheapest · In Shopping List</span>'
+                if is_best
+                else ""
+            )
+            tr_cls = ' class="pick-one-row-best"' if is_best else ""
+            b_rows.append(
+                f'<tr{tr_cls}>'
+                f'<td class="col-sticky col-key" data-label="Elixir">{o_link}{badge}</td>'
+                f'<td class="col-wide" data-label="Effect">{html.escape(o.get("note", ""))}</td>'
+                f'<td class="col-num" data-label="2h Qty" style="text-align:center">{box["qty"]}×</td>'
+                f'<td class="col-num" data-label="Unit AH" style="text-align:right">{fmt_gold_html(o["copper"])}</td>'
+                f'<td class="col-num" data-label="2h Total" style="text-align:right">{fmt_gold_html(o["copper"] * box["qty"])}</td>'
+                f'</tr>'
+            )
+        boxes_html.append(f"""
+        <div class="pick-one-box">
+          <div class="pick-one-head">
+            <span class="pick-one-badge">★ Pick JUST ONE — {html.escape(box['slot'])}</span>
+            <span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">Do not stack · Cheapest auto-added to Auctionator list</span>
+          </div>
+          <p class="pick-one-hint">{html.escape(box['box_hint'])}</p>
+          <div class="table-shell mobile-cards" style="margin:0;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="col-sticky" style="text-align:left">Elixir Option (Pick 1 Only)</th>
+                    <th class="col-wide" style="text-align:left">Stats &amp; When to Choose</th>
+                    <th class="col-num" style="text-align:center">2h Qty</th>
+                    <th class="col-num" style="text-align:right">Unit AH</th>
+                    <th class="col-num" style="text-align:right">2h Total</th>
+                  </tr>
+                </thead>
+                <tbody>{"".join(b_rows)}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>""")
 
     tr_rows = []
     for r in data["rows"]:
@@ -348,6 +441,8 @@ def render_spec_consumables_widget(slug, rel_root=""):
         badge = ""
         if r["saved"] > 0 and r["saved_vs"]:
             badge = f'<span class="cheapest-pill" title="Auto-selected cheapest equivalent buff">Cheapest · saves {fmt_gold_plain(r["saved"])}</span>'
+        elif best.get("turn_in_mats"):
+            badge = '<span class="turnin-pill">AH Turn-In Mats</span>'
         elif best.get("bop"):
             badge = '<span class="bop-pill">BoP / Farm</span>'
         if r["tier"] != "core":
@@ -356,29 +451,48 @@ def render_spec_consumables_widget(slug, rel_root=""):
         alt_parts = []
         if best.get("note"):
             alt_parts.append(html.escape(best["note"]))
+        if best.get("turn_in_mats"):
+            m_strs = [
+                f'{int(m["qty"]) * r["qty"]}× {wh_item_link_html(m["itemId"], item_name_resolved(m["itemId"], m["name"]), rel_root)} ({fmt_gold_plain(item_price_copper(m["itemId"]))})'
+                for m in best["turn_in_mats"]
+            ]
+            row_auct = auctionator_shopping_list(f"Muppets {best['name']} Mats", r["ah_entries"])
+            copy_m_btn = (
+                f' <button type="button" class="btn btn-xs" style="padding:0.12rem 0.4rem;font-size:0.68rem;" onclick=\'copyText({html.escape(json.dumps(row_auct), quote=True)}, "Copied AH turn-in mats for {html.escape(best["name"])}!")\'>Copy Mats</button>'
+                if row_auct
+                else ""
+            )
+            alt_parts.append(f'<strong>AH Turn-In ({r["qty"]}×):</strong> {" + ".join(m_strs)}{copy_m_btn}')
         for a in r["alts"]:
-            a_price = "BoP" if a.get("bop") else fmt_gold_plain(a["copper"])
-            alt_parts.append(f'Alt: {wh_item_link_html(a["itemId"], a["name"], rel_root)} ({html.escape(a_price)})')
+            a_price = "BoP" if (a.get("bop") and not a.get("turn_in_mats")) else fmt_gold_plain(a["copper"])
+            a_tag = " via AH mats" if a.get("turn_in_mats") else ""
+            alt_parts.append(f'Alt: {wh_item_link_html(a["itemId"], a["name"], rel_root)} ({html.escape(a_price)}{a_tag})')
         alt_html = f'<span class="alt-note">{" · ".join(alt_parts)}</span>' if alt_parts else ""
 
-        unit_html = '<span class="bop-pill">BoP</span>' if best.get("bop") else fmt_gold_html(best["copper"])
-        tot_html = "—" if best.get("bop") else fmt_gold_html(r["line_cost"])
+        unit_html = '<span class="bop-pill">BoP</span>' if (best.get("bop") and not best.get("turn_in_mats")) else fmt_gold_html(best["copper"])
+        tot_html = "—" if (best.get("bop") and not best.get("turn_in_mats")) else fmt_gold_html(r["line_cost"])
         tr_rows.append(
             f'<tr>'
             f'<td class="col-sticky col-key" data-label="Slot"><strong>{html.escape(r["slot"])}</strong></td>'
             f'<td class="col-wide" data-label="Recommended (Cheapest Equiv)">{b_link}{badge}{alt_html}</td>'
-            f'<td class="col-num" data-label="2h Qty" style="text-align:center">{r["qty"]}×</td>'
+            f'<td class="col-num" data-label="2h Qty" style="text-align:center">{r["qty"]:,}×</td>'
             f'<td class="col-num" data-label="Unit AH" style="text-align:right">{unit_html}</td>'
             f'<td class="col-num" data-label="2h Total" style="text-align:right">{tot_html}</td>'
             f'</tr>'
         )
+
+    full_btn = (
+        f'<button type="button" class="btn btn-sm" onclick=\'copyText({full_auct_js}, "Copied Full Parse + Blasted Lands Auctionator List for {html.escape(spec["label"])}!")\'>Copy Full Parse (+ Blasted Lands &amp; Situational, {len(data["full_items"])} items)</button>'
+        if len(data["full_items"]) > len(data["shop_items"])
+        else ""
+    )
 
     return f"""
     <section id="raid-consumables-shopping-list" class="shop-card">
       <div class="shop-head">
         <div>
           <h2 class="shop-title" style="margin:0;border:none;padding:0;">Raid Consumables &amp; Live US PvP Alliance Shopping List</h2>
-          <p class="shop-sub">Every top-tier consumable &amp; Engineering item for <strong>{html.escape(spec['label'])}</strong> · Cheapest equivalent buffs auto-selected · TSM Forever PvP US Alliance ({html.escape(updated)})</p>
+          <p class="shop-sub">Every top-tier consumable, AH turn-in mat &amp; Engineering item for <strong>{html.escape(spec['label'])}</strong> · Cheapest equivalent buffs auto-selected · TSM Forever PvP US Alliance ({html.escape(updated)})</p>
         </div>
         <div class="shop-total-box">
           <div class="shop-total-pill">2h Core Raid Cost: {fmt_gold_html(data['core_total'])}</div>
@@ -387,6 +501,7 @@ def render_spec_consumables_widget(slug, rel_root=""):
       <p style="margin:0 0 0.65rem;font-size:0.84rem;color:var(--text-body);">{html.escape(spec.get('notes', ''))}</p>
       <div class="shop-actions">
         <button type="button" class="btn btn-primary btn-sm" onclick='copyText({auct_js}, "Copied Auctionator Shopping List for {html.escape(spec["label"])}!")'>Copy Auctionator Shopping List ({len(data['shop_items'])} items)</button>
+        {full_btn}
         <button type="button" class="btn btn-sm" onclick='copyText({tsm_js}, "Copied TSM Shopping Search!")'>Copy TSM Search</button>
         <a class="btn btn-sm btn-ghost" href="{rel_root}wiki/mechanics/consumables-and-enchants.html">All 28 Specs &amp; Enchant Costs →</a>
       </div>
@@ -394,6 +509,7 @@ def render_spec_consumables_widget(slug, rel_root=""):
         <summary style="cursor:pointer;font-size:0.78rem;color:var(--text-muted);font-weight:600;">Preview Auctionator Import String (Auctionator → Shopping → Import)</summary>
         <div class="shop-preview">{html.escape(data['auct_str'])}</div>
       </details>
+      {"".join(boxes_html)}
       <div class="table-shell mobile-cards">
         <div class="table-wrap">
           <table class="data-table">

@@ -37,21 +37,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want extra mana/Int)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want extra Spirit regen)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you specifically want +25 Intellect (Owl) or +25 Spirit (Whale)."
       },
       {
         "slot": "All-Spell Power Elixir (2h)",
@@ -231,14 +238,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Int, BoP)",
+        "slot": "Blasted Lands (+25 Int, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8423,
             "name": "Cerebral Cortex Compound",
-            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Intellect (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8394,
+                "name": "Basilisk Brain",
+                "qty": 10
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -312,8 +331,15 @@
           {
             "itemId": 12451,
             "name": "Juju Power",
-            "note": "+30 Strength (30m \u2014 Winterspring farm)",
-            "bop": true
+            "note": "+30 Strength (30m \u00d7 2/hr \u2014 2\u00d7 Frostsaber E'ko per hour in Everlook)",
+            "turn_in_mats": [
+              {
+                "itemId": 12430,
+                "name": "Frostsaber E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostsaber E'ko \u2192 3\u00d7 Juju Power (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -332,6 +358,19 @@
             "itemId": 12820,
             "name": "Winterfall Firewater",
             "note": "+35 Melee AP (20m \u2014 identical buff)"
+          },
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 AP (10m \u00d7 2 per 20m \u2014 2\u00d7 Frostmaul E'ko per 20m)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -476,8 +515,25 @@
           {
             "itemId": 8412,
             "name": "Ground Scorpok Assay",
-            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Agility (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 3
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -557,16 +613,18 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi (dodge/armor) & +2% Crit (1h)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest + extra Agi crit/dodge)"
           },
           {
             "itemId": 250351,
             "name": "Elixir of the Grizzly",
-            "note": "+25 Stam & +2% Crit (1h)"
+            "note": "+25 Strength & +2% ALL Crit (1h \u2014 pick if you want +50 AP from Str)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "Both share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab Elixir of the Mongoose (cheapest + Agi crit/dodge) unless you prefer Elixir of the Grizzly (+25 Strength / +50 AP)."
       },
       {
         "slot": "Strength Elixir (2h)",
@@ -580,8 +638,15 @@
           {
             "itemId": 12451,
             "name": "Juju Power",
-            "note": "+30 Strength (30m \u2014 Winterspring farm)",
-            "bop": true
+            "note": "+30 Strength (30m \u00d7 2/hr \u2014 2\u00d7 Frostsaber E'ko per hour in Everlook)",
+            "turn_in_mats": [
+              {
+                "itemId": 12430,
+                "name": "Frostsaber E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostsaber E'ko \u2192 3\u00d7 Juju Power (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -600,6 +665,19 @@
             "itemId": 12820,
             "name": "Winterfall Firewater",
             "note": "+35 Melee AP (20m \u2014 identical buff)"
+          },
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 AP (10m \u00d7 2 per 20m \u2014 2\u00d7 Frostmaul E'ko per 20m)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -759,14 +837,31 @@
         "tier": "core"
       },
       {
-        "slot": "Blasted Lands (+25 Agi / Stam, BoP)",
+        "slot": "Blasted Lands (+25 Agi / Stam, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8412,
             "name": "Ground Scorpok Assay",
-            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Agility (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 3
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -812,21 +907,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 164/180 live logs!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest; 164/180 logs!)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want +25 Spirit regen)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want +25 Int / max mana)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you want +25 Spirit (Whale) or +25 Intellect (Owl)."
       },
       {
         "slot": "Healing Power Elixir (2h)",
@@ -980,14 +1082,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Spirit, BoP)",
+        "slot": "Blasted Lands (+25 Spirit, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8424,
             "name": "Gizzard Gum",
-            "note": "+25 Spirit (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Spirit (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 10
+              },
+              {
+                "itemId": 8391,
+                "name": "Snickerfang Jowl",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -1012,7 +1126,7 @@
   "hunter-marksmanship": {
     "label": "Marksmanship Hunter",
     "class": "Hunter",
-    "notes": "6/6 Top-200 MM Hunters run Lesser Mana Oil (+8 MP5) on melee stat-sticks and stack Flask of Natural Aggression (+2% Crit) or Natural Accuracy (+2% Hit) in Hyjal/Barrow. Major Frenzy Potion on short kills; Major Mana + Dark Rune on 3m+ fights.",
+    "notes": "Bring 1,000+ Swiftfeather Arrows (24.5 DPS BiS; Swiftstrike Shot for Dwarf Gun Spec; Thorium Headed Arrows for cheap trash) and Juju Might (+40 Ranged AP via Frostmaul E'ko \u2014 Firewater is melee-only!). 6/6 Top-200 MM Hunters run Lesser Mana Oil (+8 MP5) on melee stat-sticks and Flask of Natural Aggression (+2% Crit) or Natural Accuracy (+2% Hit) in Hyjal/Barrow.",
     "slots": [
       {
         "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
@@ -1044,6 +1158,50 @@
         ],
         "pick_cheapest": true,
         "tier": "core"
+      },
+      {
+        "slot": "Arrows / Ammo (2h Raid)",
+        "qty": 1000,
+        "tier": "core",
+        "pick_cheapest": false,
+        "options": [
+          {
+            "itemId": 274387,
+            "name": "Swiftfeather Arrow",
+            "note": "24.5 DPS BiS Phase 1 Arrow (Engineering \u2014 boss pulls)"
+          },
+          {
+            "itemId": 274388,
+            "name": "Swiftstrike Shot",
+            "note": "24.5 DPS BiS Bullet (Dwarf Gun Spec / Crossbow-to-Gun)"
+          },
+          {
+            "itemId": 18042,
+            "name": "Thorium Headed Arrow",
+            "note": "17.5 DPS dirt-cheap trash ammo (30c each)"
+          }
+        ]
+      },
+      {
+        "slot": "Ranged & Melee AP Juju (10m \u00d7 6 bosses)",
+        "qty": 6,
+        "tier": "core",
+        "pick_cheapest": false,
+        "options": [
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 Melee & Ranged AP (10m \u2014 Firewater is melee-only! Turn in 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
+          }
+        ]
       },
       {
         "slot": "Crit / Agi Elixir (2h)",
@@ -1202,14 +1360,31 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Agi, BoP)",
+        "slot": "Blasted Lands (+25 Agi, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8412,
             "name": "Ground Scorpok Assay",
-            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Agility (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 3
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -1220,7 +1395,7 @@
   "hunter-beast-mastery": {
     "label": "Beast Mastery Hunter",
     "class": "Hunter",
-    "notes": "Lesser Mana Oil on melee stat-stick + Flask of Natural Aggression (+2% Crit in Hyjal/Barrow). Major Frenzy Potion on burst kills; Major Mana + Dark Rune on sustained kills.",
+    "notes": "Bring 1,000+ Swiftfeather Arrows (24.5 DPS BiS; Swiftstrike Shot for Dwarf Gun Spec; Thorium Headed Arrows for cheap trash) and Juju Might (+40 Ranged AP via Frostmaul E'ko \u2014 Firewater is melee-only!). 6/6 Top-200 MM Hunters run Lesser Mana Oil (+8 MP5) on melee stat-sticks and Flask of Natural Aggression (+2% Crit) or Natural Accuracy (+2% Hit) in Hyjal/Barrow.",
     "slots": [
       {
         "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
@@ -1252,6 +1427,50 @@
         ],
         "pick_cheapest": true,
         "tier": "core"
+      },
+      {
+        "slot": "Arrows / Ammo (2h Raid)",
+        "qty": 1000,
+        "tier": "core",
+        "pick_cheapest": false,
+        "options": [
+          {
+            "itemId": 274387,
+            "name": "Swiftfeather Arrow",
+            "note": "24.5 DPS BiS Phase 1 Arrow (Engineering \u2014 boss pulls)"
+          },
+          {
+            "itemId": 274388,
+            "name": "Swiftstrike Shot",
+            "note": "24.5 DPS BiS Bullet (Dwarf Gun Spec / Crossbow-to-Gun)"
+          },
+          {
+            "itemId": 18042,
+            "name": "Thorium Headed Arrow",
+            "note": "17.5 DPS dirt-cheap trash ammo (30c each)"
+          }
+        ]
+      },
+      {
+        "slot": "Ranged & Melee AP Juju (10m \u00d7 6 bosses)",
+        "qty": 6,
+        "tier": "core",
+        "pick_cheapest": false,
+        "options": [
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 Melee & Ranged AP (10m \u2014 Firewater is melee-only! Turn in 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
+          }
+        ]
       },
       {
         "slot": "Crit / Agi Elixir (2h)",
@@ -1392,14 +1611,31 @@
         "tier": "core"
       },
       {
-        "slot": "Blasted Lands (+25 Agi, BoP)",
+        "slot": "Blasted Lands (+25 Agi, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8412,
             "name": "Ground Scorpok Assay",
-            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Agility (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 3
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -1410,7 +1646,7 @@
   "hunter-survival": {
     "label": "Survival Hunter",
     "class": "Hunter",
-    "notes": "Melee-weaving Survival uses Elemental Sharpening Stone (+2% Crit) on 2H/DW + Dragonbreath Chili + Oil of Immolation in melee range, plus Natural Aggression Flask in Hyjal/Barrow.",
+    "notes": "Bring 1,000+ Swiftfeather Arrows (24.5 DPS BiS; Swiftstrike Shot for Dwarf Gun Spec; Thorium Headed Arrows for cheap trash) and Juju Might (+40 Ranged AP via Frostmaul E'ko \u2014 Firewater is melee-only!). 6/6 Top-200 MM Hunters run Lesser Mana Oil (+8 MP5) on melee stat-sticks and Flask of Natural Aggression (+2% Crit) or Natural Accuracy (+2% Hit) in Hyjal/Barrow.",
     "slots": [
       {
         "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
@@ -1442,6 +1678,50 @@
         ],
         "pick_cheapest": false,
         "tier": "core"
+      },
+      {
+        "slot": "Arrows / Ammo (2h Raid)",
+        "qty": 1000,
+        "tier": "core",
+        "pick_cheapest": false,
+        "options": [
+          {
+            "itemId": 274387,
+            "name": "Swiftfeather Arrow",
+            "note": "24.5 DPS BiS Phase 1 Arrow (Engineering \u2014 boss pulls)"
+          },
+          {
+            "itemId": 274388,
+            "name": "Swiftstrike Shot",
+            "note": "24.5 DPS BiS Bullet (Dwarf Gun Spec / Crossbow-to-Gun)"
+          },
+          {
+            "itemId": 18042,
+            "name": "Thorium Headed Arrow",
+            "note": "17.5 DPS dirt-cheap trash ammo (30c each)"
+          }
+        ]
+      },
+      {
+        "slot": "Ranged & Melee AP Juju (10m \u00d7 6 bosses)",
+        "qty": 6,
+        "tier": "core",
+        "pick_cheapest": false,
+        "options": [
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 Melee & Ranged AP (10m \u2014 Firewater is melee-only! Turn in 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
+          }
+        ]
       },
       {
         "slot": "Crit Elixir (2h)",
@@ -1613,8 +1893,25 @@
           {
             "itemId": 8412,
             "name": "Ground Scorpok Assay",
-            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Agility (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 3
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -1679,21 +1976,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want extra mana/Int)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want extra Spirit regen)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you specifically want +25 Intellect (Owl) or +25 Spirit (Whale)."
       },
       {
         "slot": "All-Spell Power Elixir (2h)",
@@ -1873,14 +2177,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Int, BoP)",
+        "slot": "Blasted Lands (+25 Int, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8423,
             "name": "Cerebral Cortex Compound",
-            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Intellect (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8394,
+                "name": "Basilisk Brain",
+                "qty": 10
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -1926,21 +2242,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want extra mana/Int)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want extra Spirit regen)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you specifically want +25 Intellect (Owl) or +25 Spirit (Whale)."
       },
       {
         "slot": "All-Spell Power Elixir (2h)",
@@ -2120,14 +2443,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Int, BoP)",
+        "slot": "Blasted Lands (+25 Int, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8423,
             "name": "Cerebral Cortex Compound",
-            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Intellect (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8394,
+                "name": "Basilisk Brain",
+                "qty": 10
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -2173,21 +2508,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want extra mana/Int)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want extra Spirit regen)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you specifically want +25 Intellect (Owl) or +25 Spirit (Whale)."
       },
       {
         "slot": "All-Spell Power Elixir (2h)",
@@ -2367,14 +2709,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Int, BoP)",
+        "slot": "Blasted Lands (+25 Int, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8423,
             "name": "Cerebral Cortex Compound",
-            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Intellect (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8394,
+                "name": "Basilisk Brain",
+                "qty": 10
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -2420,21 +2774,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 164/180 live logs!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest; 164/180 logs!)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want +25 Spirit regen)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want +25 Int / max mana)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you want +25 Spirit (Whale) or +25 Intellect (Owl)."
       },
       {
         "slot": "Healing Power Elixir (2h)",
@@ -2588,14 +2949,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Spirit, BoP)",
+        "slot": "Blasted Lands (+25 Spirit, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8424,
             "name": "Gizzard Gum",
-            "note": "+25 Spirit (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Spirit (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 10
+              },
+              {
+                "itemId": 8391,
+                "name": "Snickerfang Jowl",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -2651,16 +3024,23 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi (dodge/armor) & +2% Crit (1h)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
           },
           {
             "itemId": 250351,
             "name": "Elixir of the Grizzly",
-            "note": "+25 Stam & +2% Crit (1h)"
+            "note": "+25 Strength & +2% ALL Crit (1h \u2014 pick for +50 melee AP)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick for extra mana pool)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 3 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you want +25 Strength (Grizzly) or +25 Intellect (Owl)."
       },
       {
         "slot": "All-Spell Power Elixir (2h)",
@@ -2848,14 +3228,31 @@
         "tier": "core"
       },
       {
-        "slot": "Blasted Lands (+25 Stam, BoP)",
+        "slot": "Blasted Lands (+25 Stam, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8411,
             "name": "Lung Juice Cocktail",
-            "note": "+25 Stamina (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Stamina (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 3
+              },
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 2
+              },
+              {
+                "itemId": 8394,
+                "name": "Basilisk Brain",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -2906,11 +3303,23 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% Crit (1h)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
+          },
+          {
+            "itemId": 250351,
+            "name": "Elixir of the Grizzly",
+            "note": "+25 Strength & +2% ALL Crit (1h \u2014 pick for +50 melee AP)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick for extra mana pool)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 3 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you want +25 Strength (Grizzly) or +25 Intellect (Owl)."
       },
       {
         "slot": "All-Spell Power Elixir (2h)",
@@ -2950,8 +3359,15 @@
           {
             "itemId": 12451,
             "name": "Juju Power",
-            "note": "+30 Strength (30m \u2014 Winterspring farm)",
-            "bop": true
+            "note": "+30 Strength (30m \u00d7 2/hr \u2014 2\u00d7 Frostsaber E'ko per hour in Everlook)",
+            "turn_in_mats": [
+              {
+                "itemId": 12430,
+                "name": "Frostsaber E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostsaber E'ko \u2192 3\u00d7 Juju Power (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -2970,6 +3386,19 @@
             "itemId": 12820,
             "name": "Winterfall Firewater",
             "note": "+35 Melee AP (20m \u2014 identical buff)"
+          },
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 AP (10m \u00d7 2 per 20m \u2014 2\u00d7 Frostmaul E'ko per 20m)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -3127,14 +3556,31 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Str, BoP)",
+        "slot": "Blasted Lands (+25 Str, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8410,
             "name": "R.O.I.D.S.",
-            "note": "+25 Strength (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Strength (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8391,
+                "name": "Snickerfang Jowl",
+                "qty": 3
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 2
+              },
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -3180,21 +3626,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 164/180 live logs!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest; 164/180 logs!)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want +25 Spirit regen)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want +25 Int / max mana)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you want +25 Spirit (Whale) or +25 Intellect (Owl)."
       },
       {
         "slot": "Healing Power Elixir (2h)",
@@ -3348,14 +3801,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Spirit, BoP)",
+        "slot": "Blasted Lands (+25 Spirit, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8424,
             "name": "Gizzard Gum",
-            "note": "+25 Spirit (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Spirit (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 10
+              },
+              {
+                "itemId": 8391,
+                "name": "Snickerfang Jowl",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -3401,21 +3866,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 164/180 live logs!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest; 164/180 logs!)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want +25 Spirit regen)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want +25 Int / max mana)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you want +25 Spirit (Whale) or +25 Intellect (Owl)."
       },
       {
         "slot": "Healing Power Elixir (2h)",
@@ -3569,14 +4041,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Spirit, BoP)",
+        "slot": "Blasted Lands (+25 Spirit, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8424,
             "name": "Gizzard Gum",
-            "note": "+25 Spirit (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Spirit (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 10
+              },
+              {
+                "itemId": 8391,
+                "name": "Snickerfang Jowl",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -3636,21 +4120,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want extra mana/Int)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want extra Spirit regen)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you specifically want +25 Intellect (Owl) or +25 Spirit (Whale)."
       },
       {
         "slot": "All-Spell Power Elixir (2h)",
@@ -3830,14 +4321,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Int, BoP)",
+        "slot": "Blasted Lands (+25 Int, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8423,
             "name": "Cerebral Cortex Compound",
-            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Intellect (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8394,
+                "name": "Basilisk Brain",
+                "qty": 10
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -3906,8 +4409,15 @@
           {
             "itemId": 12451,
             "name": "Juju Power",
-            "note": "+30 Strength (30m \u2014 Winterspring farm)",
-            "bop": true
+            "note": "+30 Strength (30m \u00d7 2/hr \u2014 2\u00d7 Frostsaber E'ko per hour in Everlook)",
+            "turn_in_mats": [
+              {
+                "itemId": 12430,
+                "name": "Frostsaber E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostsaber E'ko \u2192 3\u00d7 Juju Power (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -3926,6 +4436,19 @@
             "itemId": 12820,
             "name": "Winterfall Firewater",
             "note": "+35 Melee AP (20m \u2014 identical buff)"
+          },
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 AP (10m \u00d7 2 per 20m \u2014 2\u00d7 Frostmaul E'ko per 20m)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -4070,8 +4593,25 @@
           {
             "itemId": 8412,
             "name": "Ground Scorpok Assay",
-            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Agility (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 3
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -4140,8 +4680,15 @@
           {
             "itemId": 12451,
             "name": "Juju Power",
-            "note": "+30 Strength (30m \u2014 Winterspring farm)",
-            "bop": true
+            "note": "+30 Strength (30m \u00d7 2/hr \u2014 2\u00d7 Frostsaber E'ko per hour in Everlook)",
+            "turn_in_mats": [
+              {
+                "itemId": 12430,
+                "name": "Frostsaber E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostsaber E'ko \u2192 3\u00d7 Juju Power (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -4160,6 +4707,19 @@
             "itemId": 12820,
             "name": "Winterfall Firewater",
             "note": "+35 Melee AP (20m \u2014 identical buff)"
+          },
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 AP (10m \u00d7 2 per 20m \u2014 2\u00d7 Frostmaul E'ko per 20m)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -4304,8 +4864,25 @@
           {
             "itemId": 8412,
             "name": "Ground Scorpok Assay",
-            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Agility (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 3
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -4374,8 +4951,15 @@
           {
             "itemId": 12451,
             "name": "Juju Power",
-            "note": "+30 Strength (30m \u2014 Winterspring farm)",
-            "bop": true
+            "note": "+30 Strength (30m \u00d7 2/hr \u2014 2\u00d7 Frostsaber E'ko per hour in Everlook)",
+            "turn_in_mats": [
+              {
+                "itemId": 12430,
+                "name": "Frostsaber E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostsaber E'ko \u2192 3\u00d7 Juju Power (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -4394,6 +4978,19 @@
             "itemId": 12820,
             "name": "Winterfall Firewater",
             "note": "+35 Melee AP (20m \u2014 identical buff)"
+          },
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 AP (10m \u00d7 2 per 20m \u2014 2\u00d7 Frostmaul E'ko per 20m)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -4538,8 +5135,25 @@
           {
             "itemId": 8412,
             "name": "Ground Scorpok Assay",
-            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Agility (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 3
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -4585,21 +5199,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want extra mana/Int)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want extra Spirit regen)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you specifically want +25 Intellect (Owl) or +25 Spirit (Whale)."
       },
       {
         "slot": "All-Spell Power Elixir (2h)",
@@ -4779,14 +5400,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Int, BoP)",
+        "slot": "Blasted Lands (+25 Int, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8423,
             "name": "Cerebral Cortex Compound",
-            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Intellect (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8394,
+                "name": "Basilisk Brain",
+                "qty": 10
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -4855,11 +5488,23 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% Crit (1h)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
+          },
+          {
+            "itemId": 250351,
+            "name": "Elixir of the Grizzly",
+            "note": "+25 Strength & +2% ALL Crit (1h \u2014 pick for +50 melee AP)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick for extra mana pool)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 3 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you want +25 Strength (Grizzly) or +25 Intellect (Owl)."
       },
       {
         "slot": "Nature Spell Power Elixir (2h)",
@@ -4912,8 +5557,15 @@
           {
             "itemId": 12451,
             "name": "Juju Power",
-            "note": "+30 Strength (30m \u2014 Winterspring farm)",
-            "bop": true
+            "note": "+30 Strength (30m \u00d7 2/hr \u2014 2\u00d7 Frostsaber E'ko per hour in Everlook)",
+            "turn_in_mats": [
+              {
+                "itemId": 12430,
+                "name": "Frostsaber E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostsaber E'ko \u2192 3\u00d7 Juju Power (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -4932,6 +5584,19 @@
             "itemId": 12820,
             "name": "Winterfall Firewater",
             "note": "+35 Melee AP (20m \u2014 identical buff)"
+          },
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 AP (10m \u00d7 2 per 20m \u2014 2\u00d7 Frostmaul E'ko per 20m)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -5071,14 +5736,31 @@
         "tier": "core"
       },
       {
-        "slot": "Blasted Lands (+25 Str, BoP)",
+        "slot": "Blasted Lands (+25 Str, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8410,
             "name": "R.O.I.D.S.",
-            "note": "+25 Strength (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Strength (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8391,
+                "name": "Snickerfang Jowl",
+                "qty": 3
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 2
+              },
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -5124,21 +5806,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 164/180 live logs!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest; 164/180 logs!)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want +25 Spirit regen)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want +25 Int / max mana)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you want +25 Spirit (Whale) or +25 Intellect (Owl)."
       },
       {
         "slot": "Healing Power Elixir (2h)",
@@ -5292,14 +5981,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Spirit, BoP)",
+        "slot": "Blasted Lands (+25 Spirit, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8424,
             "name": "Gizzard Gum",
-            "note": "+25 Spirit (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Spirit (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 10
+              },
+              {
+                "itemId": 8391,
+                "name": "Snickerfang Jowl",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -5345,21 +6046,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want extra mana/Int)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want extra Spirit regen)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you specifically want +25 Intellect (Owl) or +25 Spirit (Whale)."
       },
       {
         "slot": "All-Spell Power Elixir (2h)",
@@ -5539,14 +6247,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Int, BoP)",
+        "slot": "Blasted Lands (+25 Int, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8423,
             "name": "Cerebral Cortex Compound",
-            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Intellect (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8394,
+                "name": "Basilisk Brain",
+                "qty": 10
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -5592,21 +6312,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want extra mana/Int)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want extra Spirit regen)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you specifically want +25 Intellect (Owl) or +25 Spirit (Whale)."
       },
       {
         "slot": "All-Spell Power Elixir (2h)",
@@ -5786,14 +6513,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Int, BoP)",
+        "slot": "Blasted Lands (+25 Int, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8423,
             "name": "Cerebral Cortex Compound",
-            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Intellect (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8394,
+                "name": "Basilisk Brain",
+                "qty": 10
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -5852,21 +6591,28 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest!)"
           },
           {
             "itemId": 250337,
             "name": "Elixir of the Owl",
-            "note": "+25 Int & +2% ALL Crit (1h)"
+            "note": "+25 Intellect & +2% ALL Crit (1h \u2014 pick if you want extra mana/Int)"
           },
           {
             "itemId": 250348,
             "name": "Elixir of the Whale",
-            "note": "+25 Spi & +2% ALL Crit (1h)"
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 pick if you want extra Spirit regen)"
+          },
+          {
+            "itemId": 250338,
+            "name": "Elixir of Sages",
+            "note": "+25 Spirit & +2% ALL Crit (1h \u2014 alternate Spirit crit elixir)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "All 4 share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab the cheapest (Elixir of the Mongoose) unless you specifically want +25 Intellect (Owl) or +25 Spirit (Whale)."
       },
       {
         "slot": "All-Spell Power Elixir (2h)",
@@ -6046,14 +6792,26 @@
         "tier": "optional"
       },
       {
-        "slot": "Blasted Lands (+25 Int, BoP)",
+        "slot": "Blasted Lands (+25 Int, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8423,
             "name": "Cerebral Cortex Compound",
-            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Intellect (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8394,
+                "name": "Basilisk Brain",
+                "qty": 10
+              },
+              {
+                "itemId": 8396,
+                "name": "Vulture Gizzard",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -6104,11 +6862,18 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% Crit (1h)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest + extra Agi crit/dodge)"
+          },
+          {
+            "itemId": 250351,
+            "name": "Elixir of the Grizzly",
+            "note": "+25 Strength & +2% ALL Crit (1h \u2014 pick if you want +50 AP from Str)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "Both share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab Elixir of the Mongoose (cheapest + Agi crit/dodge) unless you prefer Elixir of the Grizzly (+25 Strength / +50 AP)."
       },
       {
         "slot": "Strength Elixir (2h)",
@@ -6122,8 +6887,15 @@
           {
             "itemId": 12451,
             "name": "Juju Power",
-            "note": "+30 Strength (30m \u2014 Winterspring farm)",
-            "bop": true
+            "note": "+30 Strength (30m \u00d7 2/hr \u2014 2\u00d7 Frostsaber E'ko per hour in Everlook)",
+            "turn_in_mats": [
+              {
+                "itemId": 12430,
+                "name": "Frostsaber E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostsaber E'ko \u2192 3\u00d7 Juju Power (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -6142,6 +6914,19 @@
             "itemId": 12820,
             "name": "Winterfall Firewater",
             "note": "+35 Melee AP (20m \u2014 identical buff)"
+          },
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 AP (10m \u00d7 2 per 20m \u2014 2\u00d7 Frostmaul E'ko per 20m)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -6291,8 +7076,25 @@
           {
             "itemId": 8410,
             "name": "R.O.I.D.S.",
-            "note": "+25 Strength (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Strength (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8391,
+                "name": "Snickerfang Jowl",
+                "qty": 3
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 2
+              },
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -6356,11 +7158,18 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi & +2% Crit (1h)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest + extra Agi crit/dodge)"
+          },
+          {
+            "itemId": 250351,
+            "name": "Elixir of the Grizzly",
+            "note": "+25 Strength & +2% ALL Crit (1h \u2014 pick if you want +50 AP from Str)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "Both share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab Elixir of the Mongoose (cheapest + Agi crit/dodge) unless you prefer Elixir of the Grizzly (+25 Strength / +50 AP)."
       },
       {
         "slot": "Strength Elixir (2h)",
@@ -6374,8 +7183,15 @@
           {
             "itemId": 12451,
             "name": "Juju Power",
-            "note": "+30 Strength (30m \u2014 Winterspring farm)",
-            "bop": true
+            "note": "+30 Strength (30m \u00d7 2/hr \u2014 2\u00d7 Frostsaber E'ko per hour in Everlook)",
+            "turn_in_mats": [
+              {
+                "itemId": 12430,
+                "name": "Frostsaber E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostsaber E'ko \u2192 3\u00d7 Juju Power (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -6394,6 +7210,19 @@
             "itemId": 12820,
             "name": "Winterfall Firewater",
             "note": "+35 Melee AP (20m \u2014 identical buff)"
+          },
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 AP (10m \u00d7 2 per 20m \u2014 2\u00d7 Frostmaul E'ko per 20m)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -6543,8 +7372,25 @@
           {
             "itemId": 8410,
             "name": "R.O.I.D.S.",
-            "note": "+25 Strength (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Strength (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8391,
+                "name": "Snickerfang Jowl",
+                "qty": 3
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 2
+              },
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -6600,16 +7446,18 @@
           {
             "itemId": 13452,
             "name": "Elixir of the Mongoose",
-            "note": "+25 Agi (dodge/armor) & +2% Crit (1h)"
+            "note": "+25 Agility & +2% ALL Crit (1h \u2014 usually cheapest + extra Agi crit/dodge)"
           },
           {
             "itemId": 250351,
             "name": "Elixir of the Grizzly",
-            "note": "+25 Stam & +2% Crit (1h)"
+            "note": "+25 Strength & +2% ALL Crit (1h \u2014 pick if you want +50 AP from Str)"
           }
         ],
         "pick_cheapest": true,
-        "tier": "core"
+        "tier": "core",
+        "pick_one_box": true,
+        "box_hint": "Both share the exact same +2% ALL Crit elixir slot (they do NOT stack). Grab Elixir of the Mongoose (cheapest + Agi crit/dodge) unless you prefer Elixir of the Grizzly (+25 Strength / +50 AP)."
       },
       {
         "slot": "Strength Elixir (2h)",
@@ -6623,8 +7471,15 @@
           {
             "itemId": 12451,
             "name": "Juju Power",
-            "note": "+30 Strength (30m \u2014 Winterspring farm)",
-            "bop": true
+            "note": "+30 Strength (30m \u00d7 2/hr \u2014 2\u00d7 Frostsaber E'ko per hour in Everlook)",
+            "turn_in_mats": [
+              {
+                "itemId": 12430,
+                "name": "Frostsaber E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostsaber E'ko \u2192 3\u00d7 Juju Power (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -6643,6 +7498,19 @@
             "itemId": 12820,
             "name": "Winterfall Firewater",
             "note": "+35 Melee AP (20m \u2014 identical buff)"
+          },
+          {
+            "itemId": 12460,
+            "name": "Juju Might",
+            "note": "+40 AP (10m \u00d7 2 per 20m \u2014 2\u00d7 Frostmaul E'ko per 20m)",
+            "turn_in_mats": [
+              {
+                "itemId": 12436,
+                "name": "Frostmaul E'ko",
+                "qty": 2
+              }
+            ],
+            "turn_in_note": "Winterspring turn-in: 3\u00d7 Frostmaul E'ko \u2192 3\u00d7 Juju Might (1 E'ko each, buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
@@ -6807,14 +7675,31 @@
         "tier": "core"
       },
       {
-        "slot": "Blasted Lands (+25 Str / Stam, BoP)",
+        "slot": "Blasted Lands (+25 Str / Stam, AH Turn-in Mats)",
         "qty": 2,
         "options": [
           {
             "itemId": 8410,
             "name": "R.O.I.D.S.",
-            "note": "+25 Strength (1h, Blasted Lands turn-in, BoP)",
-            "bop": true
+            "note": "+25 Strength (1h, Blasted Lands turn-in)",
+            "turn_in_mats": [
+              {
+                "itemId": 8391,
+                "name": "Snickerfang Jowl",
+                "qty": 3
+              },
+              {
+                "itemId": 8392,
+                "name": "Blasted Boar Lung",
+                "qty": 2
+              },
+              {
+                "itemId": 8393,
+                "name": "Scorpok Pincer",
+                "qty": 1
+              }
+            ],
+            "turn_in_note": "Blasted Lands turn-in (mats buyable on AH!)"
           }
         ],
         "pick_cheapest": true,
