@@ -2411,29 +2411,14 @@ def build_wiki_pages():
 
         # Inject Spec-by-Spec Live Consumables & Auctionator Shopping List on every spec brain page!
         if rel.parts[0] == "classes" and rel.stem in SPEC_CONSUMABLES:
-            shop_widget = render_spec_consumables_widget(rel.stem, rel_root)
-            rendered = shop_widget + rendered
-            toc.insert(0, (2, "raid-consumables-shopping-list", "Consumables & Auctionator List"))
+            rendered = render_spec_consumables_widget(rel.stem, rel_root) + rendered
         elif cur_rel == "mechanics/consumables-and-enchants.html":
-            hub_widget = render_consumables_hub_widget(rel_root)
-            rendered = hub_widget + rendered
-            toc.insert(0, (2, "live-enchant-crafting-costs", "Live Enchant Crafting Costs"))
-            toc.insert(0, (2, "live-spec-shopping-hub", "All 28 Specs Shopping Lists"))
+            rendered = render_consumables_hub_widget(rel_root) + rendered
 
         cls_key = rel.stem.split("-", 1)[0].title() if rel.parts[0] == "classes" else ""
         col = CLASS_COLORS.get(cls_key, "#f59e0b")
 
         active_nav = next((h for h, _, _ in nav_pills if h.endswith(cur_rel)), "")
-        drawer_btn = (
-            '<div style="margin-top:0.75rem;padding-top:0.65rem;border-top:1px solid var(--border);">'
-            '<button type="button" class="btn btn-xs btn-ghost" style="width:100%;" onclick="toggleAllDrawers(this)">Expand All</button></div>'
-            if has_details
-            else ""
-        )
-        toc_links = "".join(
-            f'<a class="toc-h{lvl}" href="#{hid}">{html.escape(lbl)}</a>' for lvl, hid, lbl in toc
-        )
-        toc_html = f'<aside class="toc-rail"><div class="toc-title">On This Page</div>{toc_links}{drawer_btn}</aside>' if toc_links else ""
 
         crumbs = (
             f'<a href="{rel_root}index.html">All Raids</a> <span class="sep">/</span> '
@@ -2442,9 +2427,8 @@ def build_wiki_pages():
         )
         body = f"""
         {render_switcher_bar(nav_pills, active_nav)}
-        <div class="report-layout">
+        <div class="report-layout wide-mode">
           <article class="prose">{rendered}</article>
-          {toc_html}
         </div>
         """
         pg = page_shell(
