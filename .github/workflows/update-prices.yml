@@ -1,0 +1,46 @@
+name: Update Forever US PvP Alliance AH Prices
+
+on:
+  schedule:
+    # Every 4 hours at :15 past (just after TSM's hourly publish)
+    - cron: "15 */4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: update-ah-prices
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch latest TSM Forever US PvP Alliance prices
+        run: python3 scripts/sync_market.py --prices
+
+      - name: Rebuild site and push if prices changed
+        run: |
+          if git diff --quiet wiki/data/prices_us_pvp_alliance.json; then
+            echo "TSM prices unchanged — skipping rebuild and commit."
+            exit 0
+          fi
+
+          python3 scripts/build_site.py --test
+
+          TSM_TIME=$(python3 -c 'import json; print(json.load(open("wiki/data/prices_us_pvp_alliance.json")).get("updatedAt", ""))')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wiki/data/prices_us_pvp_alliance.json docs/
+          git commit -m "chore(prices): refresh Forever US PvP Alliance AH prices (${TSM_TIME})"
+          git pull --rebase origin main
+          git push origin main

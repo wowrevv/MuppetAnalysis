@@ -146,7 +146,6 @@ def sync_prices():
         "faction": "Alliance",
         "source": TSM_URL,
         "updatedAt": updated_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "fetchedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "count": len(items),
         "items": items,
     }
