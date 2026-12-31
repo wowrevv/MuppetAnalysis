@@ -216,7 +216,17 @@
       "report": "pikz-xo",
       "headline": "#1 Boss DPS (950.2, 85.5 avg) stone-cold unflasked (1/20 holdout) — 4-CP opener DMs, F24 blank-Kick Poised burn & #15 trash DPS (Savory break!).",
       "tips_count": 10,
-      "discord_dm": "**Pikz Xo — Hyjal Summit (13/13) Review**\n*Subtlety Rogue · 950.2 DPS (Avg 86%, Best 96%) · 0 deaths*\n\nYou finished **#1 overall Boss DPS (950.2 DPS, 85.5 avg parse, eight 90–96s, 0 deaths)** and beat mirror Mega Pìnt by +188.4 Boss DPS—all without a flask or Battle Shout on 9/13 bosses.\n\n**Top Fixes for Next Reset:**\n1. **End the 0/13 solo flask holdout (+20–28 Boss DPS):** Drink Flask of Natural Aggression (+2% All Crit in Hyjal—directly lifts Death Mark's damage cap) or Natural Precision (+2% Expertise) before pull 1.\n2. **Swap +8 stones to Dual Elemental Sharpening Stone + Agility Food (+30–40 Boss DPS):** Elemental Sharpening Stone (+2% sheet crit each = +4% total) works on 1H Maces like Persuader in Forever and stacks with Poisons + Windfury.\n3. **Fix all 12/12 Stealth openers and retire the F24 Ala'ro sequence (+15–25 Opener DPS):** Open `Premed (-2s) → Garrote → Hemorrhage (5 CP!) → Eureka! + 5-CP DM → Shank → Hemo → Rupture`, and never pop Eureka! while walking in (F7 1.27s, F27 1.99s).\n4. **Stop clocking out on trash (#15 DPS, saves 45–60s clear pace):** Sprint between packs, pop Eureka! and SAF-T Clever Dynamite on CD, coat weapons out of combat, and use Eviscerate on <6s mobs (4/24 trash DMs never popped).\n5. **Swap off Barkskin on F43 Council (45 parse → +300–400 DPS):** Swap to an unshielded councilor the instant Barkskin lands.\n6. **Join the interrupt rotation and stop whiffing Kick (0/8 landed):** Tab-Kick keeps primary-target Combo Points in Forever—own Tranquility (F43) and Shriek (F41).\n7. **Time Preparation for Shank resets and delete Slice and Dice (+15–20 Boss DPS):** Press Prep only when Shank, Premed, and Vanish/GS are all on CD, and remove SnD from Deep Sub boss bars."
+      "discord_dm": "**Pikz Xo — Hyjal Summit (13/13) Review**\n*Subtlety Rogue · 950.2 DPS (Avg 86%, Best 96%) · 0 deaths*\n\nYou finished **#1 overall Boss DPS (950.2 DPS, 85.5 avg parse, eight 90–96s, 0 deaths)** and beat mirror Mega Pìnt by +188.4 Boss DPS—all without a flask or Battle Shout on 9/13 bosses.\n\n**Top Fixes for Next Reset:**\n1. **End the 0/13 solo flask holdout (+20–28 Boss DPS):** Drink Flask of Natural Aggression (+2% All Crit in Hyjal—directly lifts Death Mark's damage cap) or Natural Precision (+2% Expertise) before pull 1.\n2. **Swap +8 stones to Dual Elemental Sharpening Stone + Agility Food (+30–40 Boss DPS):** Elemental Sharpening Stone (+2% sheet crit each = +4% total) works on 1H Maces like Persuader in Forever and stacks with Poisons + Windfury.\n3. **Fix all 12/12 Stealth openers and retire the F24 Ala'ro sequence (+15–25 Opener DPS):** Open `Premed (-2s) → Garrote → Hemorrhage (5 CP!) → Eureka! + 5-CP DM → Shank → Hemo → Rupture`, and never pop Eureka! while walking in (F7 1.27s, F27 1.99s).\n4. **Stop clocking out on trash (#15 DPS, saves 45–60s clear pace):** Sprint between packs, pop Eureka! and SAF-T Clever Dynamite on CD, coat weapons out of combat, and use Eviscerate on <6s mobs (4/24 trash DMs never popped).\n5. **Swap off Barkskin on F43 Council (45 parse → +300–400 DPS):** Swap to an unshielded councilor the instant Barkskin lands.\n6. **Join the interrupt rotation and stop whiffing Kick (0/8 landed):** Tab-Kick keeps primary-target Combo Points in Forever—own Tranquility (F43) and Shriek (F41).\n7. **Time Preparation for Shank resets and delete Slice and Dice (+15–20 Boss DPS):** Press Prep only when Shank, Premed, and Vanish/GS are all on CD, and remove SnD from Deep Sub boss bars.",
+      "missing_enchants": [
+        {
+          "slot": "Shoulder",
+          "item": "Darkmantle Spaulders",
+          "itemId": 226826,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Syntak Arrow",
@@ -253,7 +263,17 @@
       "report": "syntak-arrow",
       "headline": "95.5 avg, 0 deaths—then popped every CD with 2.94s left on Ala'ro, BHB'd a 5s Nythus weed & skipped 2 full CD cycles on Council (79).",
       "tips_count": 10,
-      "discord_dm": "**Syntak Arrow — Hyjal Summit (13/13) Review**\n*Marksmanship Hunter · 888.1 DPS (Avg 96%, Best 99%) · 0 deaths*\n\nYou led the entire 20-man raid with a **95.5 avg parse** (eleven 95–99s, two 99s, 0 deaths across 38 fights, 888.1 Boss DPS), fixed your Barrow Deeps prep leaks, and logged 0.00s true idle on 6/13 bosses.\n\n**Top Fixes for Next Reset:**\n1. **Fix F43 Council of Thorns (79 → 95+, +300–450 DPS on Council):** Stand on Sendariel's Treant stack for Emerald Weakness, swap off Barkskin, drop Explosive Trap (30s CD) on all 7 waves (35.2s cycle), bind `/cast [@focus] Tranquilizing Shot`, swap in Chained Essence of Eranikus (+37.6 DPS on #1, +15% Lone Wolf), and consider Flask of Distilled Wisdom if AoE mana runs dry.\n2. **Run the -24s `turret.apl.siml` Pull Checklist on Every Boss (+20–45 DPS on 6 Bosses):** At -24s toggle exact boss Track, -22s Hunter's Mark, -20s verify Aspect of the Hawk, -3.48s pre-cast Sniper Shot on ST pulls, and press Multi-Shot on GCD #1 on instant ≥2-target pulls (F43, F24).\n3. **Stop Deleting 3-Minute Burst Cycles & Hit F44 Dreamless Waking (+60–130 DPS on F24/F43/F44/F46):** Pop RF+Elune at `0:05` & `3:05` on all >3:20 fights (F43 `0:15`/`3:15` outside Volley; F24 `0:05`/`3:05` post-Crystallize), and align Major Frenzy + staggered BHB directly into F44 `1:25.84` Dreamless Waking (or stack all 4 on <3:00 kills)—never Volley during double damage.\n4. **Unbind Blackhand's Breadth From Your Burst Macro (+25–50 DPS + Raid Crit):** Move BHB to a boss-only key on a staggered 20s raid call and cast it every 5 minutes.\n5. **Never Channel Volley Inside Rapid Fire (+20–40 DPS on F1 & F44):** Finish Volley first, then pop Rapid Fire on clean ranged uptime."
+      "discord_dm": "**Syntak Arrow — Hyjal Summit (13/13) Review**\n*Marksmanship Hunter · 888.1 DPS (Avg 96%, Best 99%) · 0 deaths*\n\nYou led the entire 20-man raid with a **95.5 avg parse** (eleven 95–99s, two 99s, 0 deaths across 38 fights, 888.1 Boss DPS), fixed your Barrow Deeps prep leaks, and logged 0.00s true idle on 6/13 bosses.\n\n**Top Fixes for Next Reset:**\n1. **Fix F43 Council of Thorns (79 → 95+, +300–450 DPS on Council):** Stand on Sendariel's Treant stack for Emerald Weakness, swap off Barkskin, drop Explosive Trap (30s CD) on all 7 waves (35.2s cycle), bind `/cast [@focus] Tranquilizing Shot`, swap in Chained Essence of Eranikus (+37.6 DPS on #1, +15% Lone Wolf), and consider Flask of Distilled Wisdom if AoE mana runs dry.\n2. **Run the -24s `turret.apl.siml` Pull Checklist on Every Boss (+20–45 DPS on 6 Bosses):** At -24s toggle exact boss Track, -22s Hunter's Mark, -20s verify Aspect of the Hawk, -3.48s pre-cast Sniper Shot on ST pulls, and press Multi-Shot on GCD #1 on instant ≥2-target pulls (F43, F24).\n3. **Stop Deleting 3-Minute Burst Cycles & Hit F44 Dreamless Waking (+60–130 DPS on F24/F43/F44/F46):** Pop RF+Elune at `0:05` & `3:05` on all >3:20 fights (F43 `0:15`/`3:15` outside Volley; F24 `0:05`/`3:05` post-Crystallize), and align Major Frenzy + staggered BHB directly into F44 `1:25.84` Dreamless Waking (or stack all 4 on <3:00 kills)—never Volley during double damage.\n4. **Unbind Blackhand's Breadth From Your Burst Macro (+25–50 DPS + Raid Crit):** Move BHB to a boss-only key on a staggered 20s raid call and cast it every 5 minutes.\n5. **Never Channel Volley Inside Rapid Fire (+20–40 DPS on F1 & F44):** Finish Volley first, then pop Rapid Fire on clean ranged uptime.",
+      "missing_enchants": [
+        {
+          "slot": "Shoulder",
+          "item": "Bone Golem Shoulders",
+          "itemId": 18686,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Lockbron James",
@@ -290,7 +310,17 @@
       "report": "lockbron-james",
       "headline": "89.3 avg (#1 trash, 3x 99, 0 deaths) — yet killed own Weakness Analyzer 5x (1.53s F14!), rode Dreadsteed 2.82s on F30 & clipped 113 Wracks.",
       "tips_count": 10,
-      "discord_dm": "**Lockbron James — Hyjal Summit (13/13) Review**\n*Affliction Warlock · 885.7 DPS (Avg 89%, Best 99%) · 0 deaths*\n\nYou finished **#2 overall Boss DPS (885.7 DPS, 89.3 avg parse, three 99s, 98 Nythus, 0 deaths, 0 cancelled boss casts)** and **#1 Raid Trash DPS (792.0 DPS, 928.5k dmg)**—crushing mirror Dis Enchanting by +280.1 Boss DPS with sharp 3/3 Elemental Purging pre-pots and an F44 Draconic Emblem swap.\n\n**Top Fixes for Next Reset:**\n1. **Stop Clipping Wrack Channels (+50–95 Boss DPS):** Refresh DoTs <4.5s before channeling, wrap Wrack in `[nochanneling:Wrack]`, clip only after ≥2 ticks if Corruption or BoA has already dropped (never for Life Tap, Siphon Life, Nightfall, or items), and chain Life Tap after tick 6 so the expired 5s FSR ticks Spirit mana freely while preserving Wrack's half-tick DoT doubling.\n2. **Stop Assassinating Analyzing Weaknesses With SB or Rune Crits (+25–45 Boss DPS):** Copy your A-grade F41 opener (`00:06.26` SB → `00:07.27` AW = 20.00s): hold every Shadow Trance SB, Death Coil, and Demonic/Dark Rune until AW expires at 20.0s.\n3. **Fix F46 Wild King Target Selection & Pre-Summon Inferno on ST Bosses (+175 DPS Wrack on F46, +40–80 DPS F1/F46):** Toss only instant Corruption onto Wild Spirits for Nightfall, keep 3/3 Soul Siphon + 6-tick Wrack locked on Valdrus, pre-summon Inferno pre-pull on outdoor ST bosses (coexists with Burning Shadow), and save in-combat Inferno meteor for 5+ add waves.\n4. **Enforce -120s Elemental Purging Pre-Pots & Strict 2m Pot/Rune Cadence (+35–60 Boss DPS):** Pre-pot Elemental Purging at -120s (F7/F30/F43) so Spellblasting stacks at `00:05`, press Pot #2 at `02:05` (`04:05` Council), and pop Runes at `~00:26` (post-AW) & `~02:26` to slash your 97 boss Life Taps (145.5s)."
+      "discord_dm": "**Lockbron James — Hyjal Summit (13/13) Review**\n*Affliction Warlock · 885.7 DPS (Avg 89%, Best 99%) · 0 deaths*\n\nYou finished **#2 overall Boss DPS (885.7 DPS, 89.3 avg parse, three 99s, 98 Nythus, 0 deaths, 0 cancelled boss casts)** and **#1 Raid Trash DPS (792.0 DPS, 928.5k dmg)**—crushing mirror Dis Enchanting by +280.1 Boss DPS with sharp 3/3 Elemental Purging pre-pots and an F44 Draconic Emblem swap.\n\n**Top Fixes for Next Reset:**\n1. **Stop Clipping Wrack Channels (+50–95 Boss DPS):** Refresh DoTs <4.5s before channeling, wrap Wrack in `[nochanneling:Wrack]`, clip only after ≥2 ticks if Corruption or BoA has already dropped (never for Life Tap, Siphon Life, Nightfall, or items), and chain Life Tap after tick 6 so the expired 5s FSR ticks Spirit mana freely while preserving Wrack's half-tick DoT doubling.\n2. **Stop Assassinating Analyzing Weaknesses With SB or Rune Crits (+25–45 Boss DPS):** Copy your A-grade F41 opener (`00:06.26` SB → `00:07.27` AW = 20.00s): hold every Shadow Trance SB, Death Coil, and Demonic/Dark Rune until AW expires at 20.0s.\n3. **Fix F46 Wild King Target Selection & Pre-Summon Inferno on ST Bosses (+175 DPS Wrack on F46, +40–80 DPS F1/F46):** Toss only instant Corruption onto Wild Spirits for Nightfall, keep 3/3 Soul Siphon + 6-tick Wrack locked on Valdrus, pre-summon Inferno pre-pull on outdoor ST bosses (coexists with Burning Shadow), and save in-combat Inferno meteor for 5+ add waves.\n4. **Enforce -120s Elemental Purging Pre-Pots & Strict 2m Pot/Rune Cadence (+35–60 Boss DPS):** Pre-pot Elemental Purging at -120s (F7/F30/F43) so Spellblasting stacks at `00:05`, press Pot #2 at `02:05` (`04:05` Council), and pop Runes at `~00:26` (post-AW) & `~02:26` to slash your 97 boss Life Taps (145.5s).",
+      "missing_enchants": [
+        {
+          "slot": "Back",
+          "item": "Arcanoweave Cloak",
+          "itemId": 272411,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        }
+      ]
     },
     {
       "name": "Mass Totems",
@@ -327,7 +357,25 @@
       "report": "mass-totems",
       "headline": "85.6% avg (two 99s!) despite 0/13 pre-pull totems, post-nerf Shadow Oil on F36–F46, 49.6s Council OOM & an 83-overkill Nythus floor check.",
       "tips_count": 10,
-      "discord_dm": "**Mass Totems — Hyjal Summit (13/13) Review**\n*Enhancement Shaman · 881.6 DPS (Avg 86%, Best 99%) · 2 deaths*\n\nYou posted **95–99 parses on 7 of 13 bosses** (back-to-back 99s on Decay and Gloomlurker, 881.6 Boss DPS, 0.00% spell misses across 510 shocks/bolts, 110/110 instant Maelstrom conversions)—clearly Top-1% Enhancement hands.\n\n**Top Fixes for Next Reset:**\n1. **Pre-Drop All 4 Totems at -4s..-1s & Fix F43/F24 Openers (+40–90 Pull DPS + Raid Melee WF):** Stagger `-4s Windfury → -3s Mana Spring → -2s Strength of Earth → -1s Magma Totem` (or Call of the Elements + -1s Magma) so `00:00.00` opens straight into `Flame Shock → Stormstrike → Fire Nova` (Fire Nova first on cleave, never Barkskinned Sendariel).\n2. **Survive F44 Nythus (29 Parse → 85+, +350–450 DPS on F44):** Keep Rumsey Rum Black Label up 100%, hold Mana Pot past `00:55.83` Unstable Dream, swap SS+ES onto your own Bramble, and press LHW/Healthstone below 2,500 HP.\n3. **Bin Post-Nerf Shadow Oil Forever—Lock +65 SP + Elemental Sharpening Stone (+50–100+ DPS on F36–F46):** Keep Sim BiS Enchant 2H Weapon - Spellblasting (+65 SP, beats Crusader on Rotcleaver!) paired 100% of the raid with Elemental Sharpening Stone.\n4. **Fix F43 Council Mana Sustain—Greater Mageblood + Early Pot/Rune Cycle (+140–200 DPS on Council):** Keep Greater Mageblood active on every >2:30 fight and pop Pot+Rune #1 at `~00:50` so cycle #2 lands cleanly at `02:50`.\n5. **Spend 5-Stack Maelstrom Ready! on the Very Next GCD (+35–55 Boss DPS):** Fire instant Lightning Bolt immediately at 5 stacks—it NEVER consumes Clearcasting in Forever and lets Totem of the Maelstrom roll stack #1 right away."
+      "discord_dm": "**Mass Totems — Hyjal Summit (13/13) Review**\n*Enhancement Shaman · 881.6 DPS (Avg 86%, Best 99%) · 2 deaths*\n\nYou posted **95–99 parses on 7 of 13 bosses** (back-to-back 99s on Decay and Gloomlurker, 881.6 Boss DPS, 0.00% spell misses across 510 shocks/bolts, 110/110 instant Maelstrom conversions)—clearly Top-1% Enhancement hands.\n\n**Top Fixes for Next Reset:**\n1. **Pre-Drop All 4 Totems at -4s..-1s & Fix F43/F24 Openers (+40–90 Pull DPS + Raid Melee WF):** Stagger `-4s Windfury → -3s Mana Spring → -2s Strength of Earth → -1s Magma Totem` (or Call of the Elements + -1s Magma) so `00:00.00` opens straight into `Flame Shock → Stormstrike → Fire Nova` (Fire Nova first on cleave, never Barkskinned Sendariel).\n2. **Survive F44 Nythus (29 Parse → 85+, +350–450 DPS on F44):** Keep Rumsey Rum Black Label up 100%, hold Mana Pot past `00:55.83` Unstable Dream, swap SS+ES onto your own Bramble, and press LHW/Healthstone below 2,500 HP.\n3. **Bin Post-Nerf Shadow Oil Forever—Lock +65 SP + Elemental Sharpening Stone (+50–100+ DPS on F36–F46):** Keep Sim BiS Enchant 2H Weapon - Spellblasting (+65 SP, beats Crusader on Rotcleaver!) paired 100% of the raid with Elemental Sharpening Stone.\n4. **Fix F43 Council Mana Sustain—Greater Mageblood + Early Pot/Rune Cycle (+140–200 DPS on Council):** Keep Greater Mageblood active on every >2:30 fight and pop Pot+Rune #1 at `~00:50` so cycle #2 lands cleanly at `02:50`.\n5. **Spend 5-Stack Maelstrom Ready! on the Very Next GCD (+35–55 Boss DPS):** Fire instant Lightning Bolt immediately at 5 stacks—it NEVER consumes Clearcasting in Forever and lets Totem of the Maelstrom roll stack #1 right away.",
+      "missing_enchants": [
+        {
+          "slot": "Shoulder",
+          "item": "Shroud of the Nathrezim",
+          "itemId": 18720,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Chest",
+          "item": "Ogre Forged Hauberk",
+          "itemId": 18530,
+          "current": "Intellect +6 (upgrade to +4 All Stats)",
+          "rec": "Enchant Chest - Greater Stats (+4 All Stats)",
+          "recipeSpellId": 20025
+        }
+      ]
     },
     {
       "name": "Miz Xx",
@@ -364,7 +412,33 @@
       "report": "miz-xx",
       "headline": "86.0 avg (99 Gloomlurker, 0 deaths) — sharp Eclipse & trinket swaps dragged by 0/5 HotW (-63 Int), 11/13 clipped openers & F24's Thorns detour.",
       "tips_count": 10,
-      "discord_dm": "**Miz Xx — Hyjal Summit (13/13) Review**\n*Balance Druid · 773.9 DPS (Avg 86%, Best 99%) · 0 deaths*\n\nYou posted an **86.0 avg parse** highlighted by a **99 on Old Gloomlurker (889.3 DPS)**, six 92–95s, 97.7% Eclipsed boss Starfires, 100% boss Moonkin Form, 0 deaths across 38 fights, 2 clutch Rebirths, and verified Draconic Emblem / Undead trinket swaps.\n\n**Top Fixes for Next Reset:**\n1. **Respec to 5/5 Heart of the Wild Immediately (+60+ Int, +3–5% Raid-Wide DPS):** Respec to live-meta 36/0/15 (55.8% Hyjal Top-20: move 5/5 Nature's Focus → 5/5 HotW) or Sim APL / #1 Council 33/0/18 (2/5 Dreamstate 0/3 Subtlety 5/5 HotW, 5/5 Nature's Focus).\n2. **Double-Pre-Cast Wrath, Pop Eye at `00:00` & Stop Clipping 11/13 Opener DoTs (+25–45 Boss DPS):** Pre-cast Wrath #1 at -2.44s + Wrath #2 at -0.95s, pop Eye at `00:00.00` before Wrath #2 resolves, and weave Wrath before DoT refreshes (like your clean F20 15.08s opener) or run `1× Wrath → 2× Starfire` with `max_overlap=none`.\n3. **Hit 2nd Elune's Light on All >3m Bosses & Blast Starfires in F44 Dreamless Waking (+40–80 DPS on F24/F43/F44/F46):** Pop Elune's Light at `00:00.5–00:03` so cast #2 lands at `03:03`, and enter F44 `01:25.84` with 4 Eclipse charges + fresh DoTs to chain nonstop Starfires (R6 is P1 BiS; R7 is AQ20).\n4. **Double-Pot Major Spellblasting & Target Elemental Purging Properly (+30–55 Boss DPS):** Pre-pot 5m Elemental Purging at `-1:30` on BOTH Elemental bosses (F7, F30) so Cat 4 resets by `00:30`, and pop Spellblasting at `00:00.5–00:04` on all other bosses to unlock Pot #2 at `02:05`.\n5. **Fix F46 Wild King Add Tunneling (77 Parse) & Cleave F14 Stormwraith at Pull (+150–250 DPS on F46):** Keep Starfires & DoTs focused on Valdrus (keep Swarming Idol unless tunneling Valdrus), and multi-DoT F14 Stormwraith on GCD 3–4."
+      "discord_dm": "**Miz Xx — Hyjal Summit (13/13) Review**\n*Balance Druid · 773.9 DPS (Avg 86%, Best 99%) · 0 deaths*\n\nYou posted an **86.0 avg parse** highlighted by a **99 on Old Gloomlurker (889.3 DPS)**, six 92–95s, 97.7% Eclipsed boss Starfires, 100% boss Moonkin Form, 0 deaths across 38 fights, 2 clutch Rebirths, and verified Draconic Emblem / Undead trinket swaps.\n\n**Top Fixes for Next Reset:**\n1. **Respec to 5/5 Heart of the Wild Immediately (+60+ Int, +3–5% Raid-Wide DPS):** Respec to live-meta 36/0/15 (55.8% Hyjal Top-20: move 5/5 Nature's Focus → 5/5 HotW) or Sim APL / #1 Council 33/0/18 (2/5 Dreamstate 0/3 Subtlety 5/5 HotW, 5/5 Nature's Focus).\n2. **Double-Pre-Cast Wrath, Pop Eye at `00:00` & Stop Clipping 11/13 Opener DoTs (+25–45 Boss DPS):** Pre-cast Wrath #1 at -2.44s + Wrath #2 at -0.95s, pop Eye at `00:00.00` before Wrath #2 resolves, and weave Wrath before DoT refreshes (like your clean F20 15.08s opener) or run `1× Wrath → 2× Starfire` with `max_overlap=none`.\n3. **Hit 2nd Elune's Light on All >3m Bosses & Blast Starfires in F44 Dreamless Waking (+40–80 DPS on F24/F43/F44/F46):** Pop Elune's Light at `00:00.5–00:03` so cast #2 lands at `03:03`, and enter F44 `01:25.84` with 4 Eclipse charges + fresh DoTs to chain nonstop Starfires (R6 is P1 BiS; R7 is AQ20).\n4. **Double-Pot Major Spellblasting & Target Elemental Purging Properly (+30–55 Boss DPS):** Pre-pot 5m Elemental Purging at `-1:30` on BOTH Elemental bosses (F7, F30) so Cat 4 resets by `00:30`, and pop Spellblasting at `00:00.5–00:04` on all other bosses to unlock Pot #2 at `02:05`.\n5. **Fix F46 Wild King Add Tunneling (77 Parse) & Cleave F14 Stormwraith at Pull (+150–250 DPS on F46):** Keep Starfires & DoTs focused on Valdrus (keep Swarming Idol unless tunneling Valdrus), and multi-DoT F14 Stormwraith on GCD 3–4.",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Spellweaver's Turban",
+          "itemId": 22267,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Focus (+8 SP)",
+          "manualKey": "arcanum_focus"
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Mantle of Malignant Ascension",
+          "itemId": 279482,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Back",
+          "item": "Arcanoweave Cloak",
+          "itemId": 272411,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        }
+      ]
     },
     {
       "name": "Barn Pew",
@@ -401,7 +475,33 @@
       "report": "barn-pew",
       "headline": "85.6 avg & 0 deaths, yet 29× Rank-1 Blast Waves, 0-wand Wand Spec, bare Soulrip Staff & 31m without Eye left 350+ DPS on the floor.",
       "tips_count": 10,
-      "discord_dm": "**Barn Pew — Hyjal Summit (13/13) Review**\n*Fire Mage · 771.5 DPS (Avg 86%, Best 95%) · 0 deaths*\n\nYou posted an **85.6 average parse (771.5 Boss DPS, six 90–95s, 0 deaths, 2nd tightest caster boss cadence at 185.41s dead gaps)** with 100% core flask/elixir/food discipline and elite 3-stack Pyroblast execution.\n\n**Top Fixes for Next Reset:**\n1. **Replace Rank 1 Blast Wave with Rank 5 on your bars (+45–55 AoE DPS):** Put Rank 5 Blast Wave on your bars and verify all max Phase 1 trainer ranks (Fireball R11 Arcane Missiles R7 /; no AQ20 books exist yet).\n2. **Reclaim 8 donated Arcane talent points inside meta 17/31/3 Scorch (+120–200 Boss DPS):** Respec 17/31/3 keeping 3/3 Burning Soul, 2/2 Arcane Subtlety (15 Spell Piercing), 5/5 Arcane Concentration, and 3/3 Precision while taking Arcane Blast + Missile Barrage + Improved Channeling (optionally test 15/33/3 with 5/5 Accelerant + Fireball R11 for 4/4 Fire Power +12% on pure ST with Innervate).\n3. **Enchant Soulrip Staff (+65 SP), stack Imbue Greater Flame, and finish missing enchants (+55–75 Boss DPS):** Put +65 SP on Soulrip Staff, stack Wizard Oil + Imbue Greater Flame (or Precision /+1% Crit) every pull, enchant Back +5 All Res (Subtlety is P2 AQ40-locked), upgrade Legs to Focus (+8 SP) or Rapidity (+1% All Haste), consider Boots Speed +8% (never nerfed), optional Nature Mantle on Shoulders, and Wisdom/Superior Int on any OH.\n4. **Fix all 13/13 openers: -5.88s Pre-Pyro, early Fire Blast #1, and 1-stack Arcane Blast (+35–55 Opener DPS):** Start pre-Pyro at `-00:05.88` (Skyborne Wind Blessed +2% Haste = 1.471s GCD), follow `Scorch #1 → Fire Blast #1 (00:01.47) → 1× Arcane Blast (00:02.94) → Scorch to 5/5`, and fire burst right at `00:08.5–00:10.5`."
+      "discord_dm": "**Barn Pew — Hyjal Summit (13/13) Review**\n*Fire Mage · 771.5 DPS (Avg 86%, Best 95%) · 0 deaths*\n\nYou posted an **85.6 average parse (771.5 Boss DPS, six 90–95s, 0 deaths, 2nd tightest caster boss cadence at 185.41s dead gaps)** with 100% core flask/elixir/food discipline and elite 3-stack Pyroblast execution.\n\n**Top Fixes for Next Reset:**\n1. **Replace Rank 1 Blast Wave with Rank 5 on your bars (+45–55 AoE DPS):** Put Rank 5 Blast Wave on your bars and verify all max Phase 1 trainer ranks (Fireball R11 Arcane Missiles R7 /; no AQ20 books exist yet).\n2. **Reclaim 8 donated Arcane talent points inside meta 17/31/3 Scorch (+120–200 Boss DPS):** Respec 17/31/3 keeping 3/3 Burning Soul, 2/2 Arcane Subtlety (15 Spell Piercing), 5/5 Arcane Concentration, and 3/3 Precision while taking Arcane Blast + Missile Barrage + Improved Channeling (optionally test 15/33/3 with 5/5 Accelerant + Fireball R11 for 4/4 Fire Power +12% on pure ST with Innervate).\n3. **Enchant Soulrip Staff (+65 SP), stack Imbue Greater Flame, and finish missing enchants (+55–75 Boss DPS):** Put +65 SP on Soulrip Staff, stack Wizard Oil + Imbue Greater Flame (or Precision /+1% Crit) every pull, enchant Back +5 All Res (Subtlety is P2 AQ40-locked), upgrade Legs to Focus (+8 SP) or Rapidity (+1% All Haste), consider Boots Speed +8% (never nerfed), optional Nature Mantle on Shoulders, and Wisdom/Superior Int on any OH.\n4. **Fix all 13/13 openers: -5.88s Pre-Pyro, early Fire Blast #1, and 1-stack Arcane Blast (+35–55 Opener DPS):** Start pre-Pyro at `-00:05.88` (Skyborne Wind Blessed +2% Haste = 1.471s GCD), follow `Scorch #1 → Fire Blast #1 (00:01.47) → 1× Arcane Blast (00:02.94) → Scorch to 5/5`, and fire burst right at `00:08.5–00:10.5`.",
+      "missing_enchants": [
+        {
+          "slot": "Shoulder",
+          "item": "Sorcerer's Mantle",
+          "itemId": 226936,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Back",
+          "item": "Astral Veil",
+          "itemId": 278539,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        },
+        {
+          "slot": "Off-Hand",
+          "item": "Tome of the Lost",
+          "itemId": 22253,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Off-Hand - Wisdom (+6 Int, +5 Spi)",
+          "recipeSpellId": 1219579
+        }
+      ]
     },
     {
       "name": "Mega Pìnt",
@@ -438,7 +538,25 @@
       "report": "mega-pint",
       "headline": "95% ceiling & +72 trash DPS, undone by a 2-CP naked F1 Death Mark, 28 mid-fight Eviscerates, 4 boss Vanishes & 2 lethal greed deaths.",
       "tips_count": 10,
-      "discord_dm": "**Mega Pìnt — Hyjal Summit (13/13) Review**\n*Subtlety Rogue · 761.8 DPS (Avg 64%, Best 95%) · 2 deaths*\n\nYou proved real top-of-meter hands by finishing **#2 overall on F7 Ancient of Decay (1,072.4 DPS, 95% parse)**, **#3 overall on Wild King**, carrying **4/4 clutch Council Tranquility Kicks**, and beating mirror Pikz Xo by **+72.1 Trash DPS** via Combat Blade Flurry swaps—all while out-consumabling your twin on flasks, Agi food, Chili, and Sappers.\n\n**Top Fixes for Next Reset:**\n1. **Eliminate preventable threat and AoE greed deaths (+109.8 Raid Boss DPS):** Hold Eviscerate and press Vanish or Feint when Nythus casts Unstable Dream, step out of Lunar Rage after Tick #1, and stack Elixir of the Phalanx (+400 HP/+500 Armor) + Rumsey Rum (+150 HP).\n2. **Drive Death Mark from 2.88 to 5.5+ CPM and ban mid-fight Eviscerates (+90–120 Alive Boss DPS):** Cast 4–5 CP Death Mark on its 10.5s cycle, restrict Eviscerate strictly to <=6.0s target life (upgrade to Rank 9 book), and never cast Death Mark under 6.0s TTD.\n3. **Fix 0/13 pre-pull openers and pool Energy before Gnome Eureka! (+40–65 Boss DPS):** Open `-00:02.00 Stealth + Premeditation → -00:01.00 Major Frenzy Pot → 00:00.00 Garrote → Hemo → 5-CP DM → Shank → 1–2× Hemo (never 3×) → Rupture`, and fire Eureka! only at >=90 Energy or paired directly with Thistle Tea.\n4. **Press Vanish offensively and sync Preparation for Shank + Vanish resets (+40–60 Boss DPS):** Press Prep ONLY after Shank, Premed, GS, and Vanish #1 are ALL on cooldown, then immediately chain Shank #2 + Premed #2 + Vanish #2 → Garrote.\n5. **Lock Shank on 10s CD and hold Ghostly Strike for the <=4s Garrote gate (+35–50 Boss DPS):** Cast Shank strictly on its 10s CD at <=3 CP / <=80 Energy, and hold Ghostly Strike until Garrote <=4s remaining (pausing Hemo at Garrote <6s unless >=75 Energy to pool 70 Energy for GS + Garrote)."
+      "discord_dm": "**Mega Pìnt — Hyjal Summit (13/13) Review**\n*Subtlety Rogue · 761.8 DPS (Avg 64%, Best 95%) · 2 deaths*\n\nYou proved real top-of-meter hands by finishing **#2 overall on F7 Ancient of Decay (1,072.4 DPS, 95% parse)**, **#3 overall on Wild King**, carrying **4/4 clutch Council Tranquility Kicks**, and beating mirror Pikz Xo by **+72.1 Trash DPS** via Combat Blade Flurry swaps—all while out-consumabling your twin on flasks, Agi food, Chili, and Sappers.\n\n**Top Fixes for Next Reset:**\n1. **Eliminate preventable threat and AoE greed deaths (+109.8 Raid Boss DPS):** Hold Eviscerate and press Vanish or Feint when Nythus casts Unstable Dream, step out of Lunar Rage after Tick #1, and stack Elixir of the Phalanx (+400 HP/+500 Armor) + Rumsey Rum (+150 HP).\n2. **Drive Death Mark from 2.88 to 5.5+ CPM and ban mid-fight Eviscerates (+90–120 Alive Boss DPS):** Cast 4–5 CP Death Mark on its 10.5s cycle, restrict Eviscerate strictly to <=6.0s target life (upgrade to Rank 9 book), and never cast Death Mark under 6.0s TTD.\n3. **Fix 0/13 pre-pull openers and pool Energy before Gnome Eureka! (+40–65 Boss DPS):** Open `-00:02.00 Stealth + Premeditation → -00:01.00 Major Frenzy Pot → 00:00.00 Garrote → Hemo → 5-CP DM → Shank → 1–2× Hemo (never 3×) → Rupture`, and fire Eureka! only at >=90 Energy or paired directly with Thistle Tea.\n4. **Press Vanish offensively and sync Preparation for Shank + Vanish resets (+40–60 Boss DPS):** Press Prep ONLY after Shank, Premed, GS, and Vanish #1 are ALL on cooldown, then immediately chain Shank #2 + Premed #2 + Vanish #2 → Garrote.\n5. **Lock Shank on 10s CD and hold Ghostly Strike for the <=4s Garrote gate (+35–50 Boss DPS):** Cast Shank strictly on its 10s CD at <=3 CP / <=80 Energy, and hold Ghostly Strike until Garrote <=4s remaining (pausing Hemo at Garrote <6s unless >=75 Energy to pool 70 Energy for GS + Garrote).",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Mask of the Unforgiven",
+          "itemId": 13404,
+          "current": "Bare (unenchanted)",
+          "rec": "Lesser Arcanum of Voracity (+8 Agility)",
+          "manualKey": "arcanum_voracity_agi"
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Grimstitch Spaulders",
+          "itemId": 280876,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Shakin Bacøn",
@@ -475,7 +593,49 @@
       "report": "shakin-bacon",
       "headline": "735.1 DPS (0 boss deaths, 96 Priestess), but 3:3 SoR camping, F30 pull-mount, bare F46 hammer & 0/13 SP pots leave 300+ DPS behind.",
       "tips_count": 10,
-      "discord_dm": "**Shakin Bacøn — Hyjal Summit (13/13) Review**\n*Retribution Paladin · 735.1 DPS (Avg 75%, Best 96%) · 1 deaths*\n\nYou delivered **0/13 boss deaths, 95.5–99.8% Judgement of Wisdom uptime, a tank-saving 5,898-crit Lay on Hands on Council, and a 96 parse on Priestess** while missing four raid buffs.\n\n**Top Fixes for Next Reset:**\n1. **Fix Unsealed Wrath twisting (3:1, never 3:3) and obey `$judgement_outlasts_the_swap` (+80–130 Boss DPS):** Hold Seal of Command for 3 swings (68–81% uptime), twist to SoR ONLY when Judgement has >=swing_timer + 1.5s left (never repeat `F27 +00:16.91` or `F30 +00:18.48`), take ONE white swing (~3.0–3.6s), and twist straight back to SoC (7.3–8.4 Seals/min).\n2. **Overhaul your SP consumables and retire post-nerf Shadow Oil (+70–150+ Boss DPS):** Coat with Elemental Sharpening Stone (/+2% Crit—works on 2H Maces & stacks w/ WF) on ST or Wizard Oil (/+24 SP; Brilliant is ZG-locked) on AoE.\n3. **Enchant 4 blank slots today and never equip a bare weapon drop mid-raid (+55–90 Boss DPS):** Apply Arcanum of Rapidity (+1% All Haste) to Head & Legs, +6 SP (or +5 Str) to Neck, Holy Power (+20 Holy) / +15 Str / +1% Haste to Hands, +16 SP Wrist, +5 Agi Back, +7 Agi or +6 SP Feet (never Boot Speed—conflicts w/ Pursuit of Justice), and bring Crusader mats for raid drops.\n4. **Respec 5/5 Deflection + 1/2 Turn Evil → 5/5 Benediction and pack Dark/Demonic Runes (+3 Spellblasting Pots):** Move 5/5 Deflection → 5/5 Benediction and 1/2 Turn Evil → 1/3 Vindication or 1/2 Unyielding Faith, carry Dark/Demonic Runes (/Cat 1153 independent of combat potions!), and once at >=60 Hit Rating (Dwarf Artisan's Precision +1% Hit) consider 14/6/31 (`1/3 Precision + `2/2 Reverence)."
+      "discord_dm": "**Shakin Bacøn — Hyjal Summit (13/13) Review**\n*Retribution Paladin · 735.1 DPS (Avg 75%, Best 96%) · 1 deaths*\n\nYou delivered **0/13 boss deaths, 95.5–99.8% Judgement of Wisdom uptime, a tank-saving 5,898-crit Lay on Hands on Council, and a 96 parse on Priestess** while missing four raid buffs.\n\n**Top Fixes for Next Reset:**\n1. **Fix Unsealed Wrath twisting (3:1, never 3:3) and obey `$judgement_outlasts_the_swap` (+80–130 Boss DPS):** Hold Seal of Command for 3 swings (68–81% uptime), twist to SoR ONLY when Judgement has >=swing_timer + 1.5s left (never repeat `F27 +00:16.91` or `F30 +00:18.48`), take ONE white swing (~3.0–3.6s), and twist straight back to SoC (7.3–8.4 Seals/min).\n2. **Overhaul your SP consumables and retire post-nerf Shadow Oil (+70–150+ Boss DPS):** Coat with Elemental Sharpening Stone (/+2% Crit—works on 2H Maces & stacks w/ WF) on ST or Wizard Oil (/+24 SP; Brilliant is ZG-locked) on AoE.\n3. **Enchant 4 blank slots today and never equip a bare weapon drop mid-raid (+55–90 Boss DPS):** Apply Arcanum of Rapidity (+1% All Haste) to Head & Legs, +6 SP (or +5 Str) to Neck, Holy Power (+20 Holy) / +15 Str / +1% Haste to Hands, +16 SP Wrist, +5 Agi Back, +7 Agi or +6 SP Feet (never Boot Speed—conflicts w/ Pursuit of Justice), and bring Crusader mats for raid drops.\n4. **Respec 5/5 Deflection + 1/2 Turn Evil → 5/5 Benediction and pack Dark/Demonic Runes (+3 Spellblasting Pots):** Move 5/5 Deflection → 5/5 Benediction and 1/2 Turn Evil → 1/3 Vindication or 1/2 Unyielding Faith, carry Dark/Demonic Runes (/Cat 1153 independent of combat potions!), and once at >=60 Hit Rating (Dwarf Artisan's Precision +1% Hit) consider 14/6/31 (`1/3 Precision + `2/2 Reverence).",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Helm of the Empty Vessel",
+          "itemId": 278432,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Rapidity (+1% Haste)",
+          "manualKey": "arcanum_rapidity"
+        },
+        {
+          "slot": "Neck",
+          "item": "Seed of Unreason",
+          "itemId": 278271,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Necklace - Spell Power (+6 SP)",
+          "recipeSpellId": 1249057
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Pauldrons of Zin-Azshari",
+          "itemId": 278526,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Legs",
+          "item": "Legplates of Predatory Instinct",
+          "itemId": 278411,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Rapidity (+1% Haste)",
+          "manualKey": "arcanum_rapidity"
+        },
+        {
+          "slot": "Hands",
+          "item": "Huntmaster's Gauntlets",
+          "itemId": 278277,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Gloves - Minor Haste (+1% Haste)",
+          "recipeSpellId": 13948
+        }
+      ]
     },
     {
       "name": "Archdruid Bam",
@@ -512,7 +672,17 @@
       "report": "archdruid-bam",
       "headline": "0 deaths, a 99 parse & 3.84s MT brez — undone by 0/41/10 Bear talents in Cat gear on Wild King (22), 0-Rip Tracker & 1/10 Breadth.",
       "tips_count": 10,
-      "discord_dm": "**Archdruid Bam — Hyjal Summit (13/13) Review**\n*Feral / Guardian Druid · 721.5 DPS (Avg 81%, Best 99%) · 0 deaths*\n\nYou have genuine **94–99 Cat DPS hands (99 Battalion, 98 Priestess, 96 Sylvestris, 94 Decay, 80.6 avg parse, 0 deaths in 52m 32s)**, #1–#3 trash carry output (553.1 DPS), a **98.2% Bear GCD metronome on Council**, and a raid-saving 3.84s-reaction Rebirth on our MT during Nythus.\n\n**Top Fixes for Next Reset:**\n1. **Stop dual-speccing 0/41/10 Bear talents in Cat gear on F46 Wild King (+300–350 DPS / 22 → 90+ Parse):** Stay in 9/32/10 Cat-Weave OT on F46, shift Dire Bear + Barkskin + Frenzied Regen only for Dire Laceration taunts, and request Fear Ward before P3 Wild Form (`02:14.00`, 10s Dreadful Screech at `02:14.75`).\n2. **Move 1 point to 9/32/10 (2/2 Nature's Reach) until gear clears 6.0% Hit (+25–40 Boss DPS):** Shift 1 point from Rend and Tear (5→4, only -3% melee ability dmg) into Nature's Reach (1→2, +2% Melee & Spell Hit—60.8% / 158/260 of Hyjal Top-20 Ferals!) until looting Vest of the Lightless Sky / Godhunter Grips / Gloomrunner's Ring / Cloak of the Unerring.\n3. **Standardize Cat openers (-0.01s Dash, pre-Prowl Ravage, synced burst) and stop clipping Faerie Fire (+35–55 Boss DPS):** Pop `-00:00.01 Dash` + `Prowl → Ravage → Rake → Elune + Mighty Rage Pot` by `00:03` (optional -15s..-5s humanoid Clearcasting fish = +9.3–15.2 sim DPS), refresh FF ONLY at <=2s, and have Balance Miz Xx or Resto Jet Lagg tag `00:00` FF (FF & CoR don't stack and our raid runs 0% CoR—never delay to `F7 00:15.24`!)."
+      "discord_dm": "**Archdruid Bam — Hyjal Summit (13/13) Review**\n*Feral / Guardian Druid · 721.5 DPS (Avg 81%, Best 99%) · 0 deaths*\n\nYou have genuine **94–99 Cat DPS hands (99 Battalion, 98 Priestess, 96 Sylvestris, 94 Decay, 80.6 avg parse, 0 deaths in 52m 32s)**, #1–#3 trash carry output (553.1 DPS), a **98.2% Bear GCD metronome on Council**, and a raid-saving 3.84s-reaction Rebirth on our MT during Nythus.\n\n**Top Fixes for Next Reset:**\n1. **Stop dual-speccing 0/41/10 Bear talents in Cat gear on F46 Wild King (+300–350 DPS / 22 → 90+ Parse):** Stay in 9/32/10 Cat-Weave OT on F46, shift Dire Bear + Barkskin + Frenzied Regen only for Dire Laceration taunts, and request Fear Ward before P3 Wild Form (`02:14.00`, 10s Dreadful Screech at `02:14.75`).\n2. **Move 1 point to 9/32/10 (2/2 Nature's Reach) until gear clears 6.0% Hit (+25–40 Boss DPS):** Shift 1 point from Rend and Tear (5→4, only -3% melee ability dmg) into Nature's Reach (1→2, +2% Melee & Spell Hit—60.8% / 158/260 of Hyjal Top-20 Ferals!) until looting Vest of the Lightless Sky / Godhunter Grips / Gloomrunner's Ring / Cloak of the Unerring.\n3. **Standardize Cat openers (-0.01s Dash, pre-Prowl Ravage, synced burst) and stop clipping Faerie Fire (+35–55 Boss DPS):** Pop `-00:00.01 Dash` + `Prowl → Ravage → Rake → Elune + Mighty Rage Pot` by `00:03` (optional -15s..-5s humanoid Clearcasting fish = +9.3–15.2 sim DPS), refresh FF ONLY at <=2s, and have Balance Miz Xx or Resto Jet Lagg tag `00:00` FF (FF & CoR don't stack and our raid runs 0% CoR—never delay to `F7 00:15.24`!).",
+      "missing_enchants": [
+        {
+          "slot": "Shoulder",
+          "item": "Feralheart Epaulets",
+          "itemId": 226790,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Doubt Cleanfuse",
@@ -549,7 +719,73 @@
       "report": "doubt-cleanfuse",
       "headline": "92-parse ceiling sabotaged by 105 Rank-2 Fireballs, +2 Stam bracers, 0% Mage Armor on 3 bosses & mid-Gharalis staff oiling.",
       "tips_count": 10,
-      "discord_dm": "**Doubt Cleanfuse — Hyjal Summit (13/13) Review**\n*Arcane Mage · 713.3 DPS (Avg 71%, Best 92%) · 1 deaths*\n\nYou proved real orange-parse hands on clean single-target kills (**92 Gloomlurker, 90 Battalion, 90 Stillwind, 86 Decay**), held 100% alive Flask, Stat Food, and Greater Arcane uptime, completed **91.7% (111/121)** of Arcane Missiles channels cleanly, and logged **8 clutch curse dispels**.\n\n**Top Fixes for Next Reset:**\n1. **Respec 5/5 Accelerant / 2/5 Incineration → 2/5 / 5/5 and delete Rank 2 Fireball (+60–110 Boss DPS):** Move 3 points from Accelerant to Incineration (+10% crit on Fire Blast, Arcane Blast, and Scorch—98.9% Top-20 & `arcaneFireFill.apl.json`) and replace every R2 Fireball bind with max-rank Scorch R7 (native 1.48s cast).\n2. **Enchant all 6 bare gear slots and replace +2 Stamina on ilvl 65 Bracers (+48–56 SP & +1% Haste):** Apply Head Arcanum of Rapidity (+1% All Haste; upgrade Legs from Focus too), Neck +6 SP, Chest +10 Int, Wrist +16 SP, Hands +20 Arcane (or +1% Haste), Feet Speed +8% (never nerfed +4% ; or +6 SP Kit), Back +5 All Res, and optional Shoulder Nature/Chromatic Mantle (/).\n3. **Standardize -3.3s Arcane Wrath pre-casts and ban mid-pull weapon oiling & bare pulls (+30–55 Boss DPS):** Refresh Mage Armor, Cat Familiar (+12 stacking Int), Wizard Oil, and Arcane's Scroll of Imbue Precision (`eff=8718`, +14 Crit) out of combat, then pre-cast Arcane Wrath R4 at -3.3s into instant Fire Blast at `00:00.01`.\n4. **Pop AP + Eureka! + WA + PoM (AW) at `00:06–00:14` on 3m+ bosses and hit Dreamless Waking on time (+45–80 Boss DPS):** Stack all four CDs + `PoM → Arcane Wrath` at `00:06–00:14` on every >190s boss for a guaranteed 2nd cycle—or on F44 trigger at `01:25.85` with 3–4 AB stacks already built during Unstable Dream."
+      "discord_dm": "**Doubt Cleanfuse — Hyjal Summit (13/13) Review**\n*Arcane Mage · 713.3 DPS (Avg 71%, Best 92%) · 1 deaths*\n\nYou proved real orange-parse hands on clean single-target kills (**92 Gloomlurker, 90 Battalion, 90 Stillwind, 86 Decay**), held 100% alive Flask, Stat Food, and Greater Arcane uptime, completed **91.7% (111/121)** of Arcane Missiles channels cleanly, and logged **8 clutch curse dispels**.\n\n**Top Fixes for Next Reset:**\n1. **Respec 5/5 Accelerant / 2/5 Incineration → 2/5 / 5/5 and delete Rank 2 Fireball (+60–110 Boss DPS):** Move 3 points from Accelerant to Incineration (+10% crit on Fire Blast, Arcane Blast, and Scorch—98.9% Top-20 & `arcaneFireFill.apl.json`) and replace every R2 Fireball bind with max-rank Scorch R7 (native 1.48s cast).\n2. **Enchant all 6 bare gear slots and replace +2 Stamina on ilvl 65 Bracers (+48–56 SP & +1% Haste):** Apply Head Arcanum of Rapidity (+1% All Haste; upgrade Legs from Focus too), Neck +6 SP, Chest +10 Int, Wrist +16 SP, Hands +20 Arcane (or +1% Haste), Feet Speed +8% (never nerfed +4% ; or +6 SP Kit), Back +5 All Res, and optional Shoulder Nature/Chromatic Mantle (/).\n3. **Standardize -3.3s Arcane Wrath pre-casts and ban mid-pull weapon oiling & bare pulls (+30–55 Boss DPS):** Refresh Mage Armor, Cat Familiar (+12 stacking Int), Wizard Oil, and Arcane's Scroll of Imbue Precision (`eff=8718`, +14 Crit) out of combat, then pre-cast Arcane Wrath R4 at -3.3s into instant Fire Blast at `00:00.01`.\n4. **Pop AP + Eureka! + WA + PoM (AW) at `00:06–00:14` on 3m+ bosses and hit Dreamless Waking on time (+45–80 Boss DPS):** Stack all four CDs + `PoM → Arcane Wrath` at `00:06–00:14` on every >190s boss for a guaranteed 2nd cycle—or on F44 trigger at `01:25.85` with 3–4 AB stacks already built during Unstable Dream.",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Spellweaver's Turban",
+          "itemId": 22267,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Focus (+8 SP)",
+          "manualKey": "arcanum_focus"
+        },
+        {
+          "slot": "Neck",
+          "item": "Nacreous Shell Necklace",
+          "itemId": 22403,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Necklace - Spell Power (+6 SP)",
+          "recipeSpellId": 1249057
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Sorcerer's Mantle",
+          "itemId": 226936,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Chest",
+          "item": "Vest of Unshackled Beasts",
+          "itemId": 278541,
+          "current": "Bare (unenchanted)",
+          "rec": "Mystic Rugged Armor Kit (+6 SP, +40 Armor)",
+          "buyItemId": 252487
+        },
+        {
+          "slot": "Feet",
+          "item": "Sorcerer's Sandals",
+          "itemId": 226931,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Boots - Speed (+8% Run Speed)",
+          "recipeSpellId": 1328948
+        },
+        {
+          "slot": "Wrist",
+          "item": "Sorcerer's Bindings",
+          "itemId": 226929,
+          "current": "Stamina +2 (leveling enchant)",
+          "rec": "Enchant Bracer - Greater Spellpower (+16 SP)",
+          "recipeSpellId": 1220624
+        },
+        {
+          "slot": "Hands",
+          "item": "Sorcerer's Gauntlets",
+          "itemId": 226930,
+          "current": "Bare (unenchanted)",
+          "rec": "Mystic Rugged Armor Kit (+6 SP, +40 Armor)",
+          "buyItemId": 252487
+        },
+        {
+          "slot": "Back",
+          "item": "Arcanoweave Cloak",
+          "itemId": 272411,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        }
+      ]
     },
     {
       "name": "Claude Pal",
@@ -586,7 +822,17 @@
       "report": "claude-pal",
       "headline": "97-parse ST hands trapped in a 70.1 avg: 0/13 opener pots, 2 bubble-ready deaths, and 3 straight minutes smacking Sendariel's Barkskin.",
       "tips_count": 10,
-      "discord_dm": "**Claude Pal — Hyjal Summit (13/13) Review**\n*Retribution Paladin · 661.9 DPS (Avg 70%, Best 97%) · 2 deaths*\n\nYou have genuine **95–97 single-target hands**, posting **Raid #1 DPS on Decay (97)** and out-damaging +3 ilvl mirror Shakin Bacøn by **+67,556** across four clean kills (F1, F7, F27, F46) while landing **11 clutch Cleanses** and bringing Elixir of Holy Power that even #1 logs missed.\n\n**Top Fixes for Next Reset:**\n1. **Bind `/cancelaura Divine Shield` and press it on bosses instead of trash (+155k+ Boss Dmg / +7+ Avg Parse):** Double-tap `/cancelaura Divine Shield` (1–2s like #1 Hamburglar's 1.9s cancel, bypassing Forever's -50% dmg debuff) or pop off-GCD Sigmoid on lethal bursts (F24 Tick 2, F44 Tick 2) and F36 Piercing Wail (`01:20.03`).\n2. **Fix opener order (`Judge → SoC → HS → Cons`), pre-cast SotC, and pull on time (+30–80 Boss DPS):** Pre-cast SotC pre-pull, fire off-GCD Judgement at 10 yd → swap SoC before Swing #1 & HS → Cons, and open with 30-yd Exorcism on both Undead bosses (F36/F41).\n3. **Pop Major Spellblasting Potion at `00:02–00:05` and pre-pot Elemental Purging on F7 (+25–45 Boss DPS):** Drink Pot #1 alongside Judge #1 (`00:02–00:05`) to unlock Pot #2 at `02:05` on every >2:00 fight, and pre-pot 5m Elemental Purging (+105 SP vs. Elementals) at `-1:45` before F7 (or Beast Slaying +180 AP on Beasts).\n4. **Swap off Barkskinned Elder Sendariel on F43 Council (26 parse → +165–300 DPS):** Pivot onto unshielded councilors (Mave/Starsong/Baelin) whenever Barkskin lands and stand dead-center on all 7 Force of Nature Treant waves for Consecration.\n5. **Eliminate Consecration drift (61 missed casts) and 1.0s-GCD HoW gaps (+35–90 ST / +250–700 AoE DPS):** Press Consecration strictly every 8.0s and fire 1.0s-GCD HoW strictly every 6.0s below 20% HP."
+      "discord_dm": "**Claude Pal — Hyjal Summit (13/13) Review**\n*Retribution Paladin · 661.9 DPS (Avg 70%, Best 97%) · 2 deaths*\n\nYou have genuine **95–97 single-target hands**, posting **Raid #1 DPS on Decay (97)** and out-damaging +3 ilvl mirror Shakin Bacøn by **+67,556** across four clean kills (F1, F7, F27, F46) while landing **11 clutch Cleanses** and bringing Elixir of Holy Power that even #1 logs missed.\n\n**Top Fixes for Next Reset:**\n1. **Bind `/cancelaura Divine Shield` and press it on bosses instead of trash (+155k+ Boss Dmg / +7+ Avg Parse):** Double-tap `/cancelaura Divine Shield` (1–2s like #1 Hamburglar's 1.9s cancel, bypassing Forever's -50% dmg debuff) or pop off-GCD Sigmoid on lethal bursts (F24 Tick 2, F44 Tick 2) and F36 Piercing Wail (`01:20.03`).\n2. **Fix opener order (`Judge → SoC → HS → Cons`), pre-cast SotC, and pull on time (+30–80 Boss DPS):** Pre-cast SotC pre-pull, fire off-GCD Judgement at 10 yd → swap SoC before Swing #1 & HS → Cons, and open with 30-yd Exorcism on both Undead bosses (F36/F41).\n3. **Pop Major Spellblasting Potion at `00:02–00:05` and pre-pot Elemental Purging on F7 (+25–45 Boss DPS):** Drink Pot #1 alongside Judge #1 (`00:02–00:05`) to unlock Pot #2 at `02:05` on every >2:00 fight, and pre-pot 5m Elemental Purging (+105 SP vs. Elementals) at `-1:45` before F7 (or Beast Slaying +180 AP on Beasts).\n4. **Swap off Barkskinned Elder Sendariel on F43 Council (26 parse → +165–300 DPS):** Pivot onto unshielded councilors (Mave/Starsong/Baelin) whenever Barkskin lands and stand dead-center on all 7 Force of Nature Treant waves for Consecration.\n5. **Eliminate Consecration drift (61 missed casts) and 1.0s-GCD HoW gaps (+35–90 ST / +250–700 AoE DPS):** Press Consecration strictly every 8.0s and fire 1.0s-GCD HoW strictly every 6.0s below 20% HP.",
+      "missing_enchants": [
+        {
+          "slot": "Shoulder",
+          "item": "Soulforge Spaulders",
+          "itemId": 226969,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Gondor Gondor",
@@ -623,7 +869,49 @@
       "report": "gondor-gondor",
       "headline": "Carried 46% of raid kicks & dropped a 95 on Tracker, then did 0/13 pre-pull prep, Sunder-taxed Council 25x, and died by 55 HP with pot unused.",
       "tips_count": 10,
-      "discord_dm": "**Gondor Gondor — Hyjal Summit (13/13) Review**\n*Arms Warrior · 647.6 DPS (Avg 57%, Best 95%) · 1 deaths*\n\nYou carried **46.2% of the entire raid's interrupts (12/26)**, maintained **100% Flask of Natural Aggression (13/13)**, ran a point-for-point #1-meta 32/18/1 tree, dropped a **95 parse on Stillwind**, and matched #1 Arms's Execute pace on Wild King (**129.1 DPS**).\n\n**Top Fixes for Next Reset:**\n1. **Run the Sim APL pre-pull (-4.0s → -0.9s) and cap opener Sunder at 1–2 casts (+60–110 Boss DPS):** Pre-pull -4.0s Battle Stance → -3.0s Bloodrage + Battle Shout → -1.5s Reckless Swings → -0.9s Charge → 1–2 Sunders max → Rend R7 (or Spear first on Nythus/Giants) → MS by +03.5s → Slam by +05.0s, holding ST Heroic Strike until Rage ≥ 80.\n2. **Maintain 100% raid-wide Battle Shout (fix 0% raid-wide on 6 bosses + 0% on Council) (+116 personal / +800–1,000 raid AP):** Shout at -3.0s pre-pull every boss, refresh <10s left, and stay inside 20–30 yd on spread fights.\n3. **Stop tunneling Barkskin, burning 25 Sunders, and Pummel-camping Zerk on F43 Council (9 parse → +500–700 DPS):** Stay 65%+ Battle Stance on unshielded targets + Treants, cap Sunders at 2 total (93 boss Sunders raid-wide), bind a 1-button focus macro (`/cast [nostance:3] Berserker Stance; Pummel`) for 0s dead waiting, and dump rage into Cleave.\n4. **Press Sweeping Strikes every 30s + Whirlwind/Cleave on every multi-target boss (+120–280 Cleave DPS):** Pool 55+ Rage, pop off-GCD SS on CD (7–8 casts on Council), replace HS with Cleave (Rage ≥ 30), and dance briefly to Berserker for WW on 2–4 targets."
+      "discord_dm": "**Gondor Gondor — Hyjal Summit (13/13) Review**\n*Arms Warrior · 647.6 DPS (Avg 57%, Best 95%) · 1 deaths*\n\nYou carried **46.2% of the entire raid's interrupts (12/26)**, maintained **100% Flask of Natural Aggression (13/13)**, ran a point-for-point #1-meta 32/18/1 tree, dropped a **95 parse on Stillwind**, and matched #1 Arms's Execute pace on Wild King (**129.1 DPS**).\n\n**Top Fixes for Next Reset:**\n1. **Run the Sim APL pre-pull (-4.0s → -0.9s) and cap opener Sunder at 1–2 casts (+60–110 Boss DPS):** Pre-pull -4.0s Battle Stance → -3.0s Bloodrage + Battle Shout → -1.5s Reckless Swings → -0.9s Charge → 1–2 Sunders max → Rend R7 (or Spear first on Nythus/Giants) → MS by +03.5s → Slam by +05.0s, holding ST Heroic Strike until Rage ≥ 80.\n2. **Maintain 100% raid-wide Battle Shout (fix 0% raid-wide on 6 bosses + 0% on Council) (+116 personal / +800–1,000 raid AP):** Shout at -3.0s pre-pull every boss, refresh <10s left, and stay inside 20–30 yd on spread fights.\n3. **Stop tunneling Barkskin, burning 25 Sunders, and Pummel-camping Zerk on F43 Council (9 parse → +500–700 DPS):** Stay 65%+ Battle Stance on unshielded targets + Treants, cap Sunders at 2 total (93 boss Sunders raid-wide), bind a 1-button focus macro (`/cast [nostance:3] Berserker Stance; Pummel`) for 0s dead waiting, and dump rage into Cleave.\n4. **Press Sweeping Strikes every 30s + Whirlwind/Cleave on every multi-target boss (+120–280 Cleave DPS):** Pool 55+ Rage, pop off-GCD SS on CD (7–8 casts on Council), replace HS with Cleave (Rage ≥ 30), and dance briefly to Berserker for WW on 2–4 targets.",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Eye of Rend",
+          "itemId": 12587,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Rapidity (+1% Haste)",
+          "manualKey": "arcanum_rapidity"
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Truestrike Shoulders",
+          "itemId": 12927,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Legs",
+          "item": "Devilsaur Leggings",
+          "itemId": 15062,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Rapidity (+1% Haste)",
+          "manualKey": "arcanum_rapidity"
+        },
+        {
+          "slot": "Feet",
+          "item": "Greaves of Glory",
+          "itemId": 280900,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Boots - Speed (+8% Run Speed)",
+          "recipeSpellId": 1328948
+        },
+        {
+          "slot": "Wrist",
+          "item": "Vambraces of the Sadist",
+          "itemId": 13400,
+          "current": "Stamina +9 (upgrade to +9 Str)",
+          "rec": "Enchant Bracer - Superior Strength (+9 Str)",
+          "recipeSpellId": 20010
+        }
+      ]
     },
     {
       "name": "Shadowform Oz",
@@ -660,7 +948,49 @@
       "report": "shadowform-oz",
       "headline": "644 DPS (92 Gloomlurker, 25 Council): 2 Inner Focus in 93m, 0/13 opener Eye, 35 clipped Flays, F24 6.9s late pull & 189.8s Baelin nap.",
       "tips_count": 10,
-      "discord_dm": "**Shadowform Oz — Hyjal Summit (13/13) Review**\n*Shadow Priest · 644.1 DPS (Avg 65%, Best 92%) · 1 deaths*\n\nYou cleanly owned our Shadow room, sweeping mirror Sammish Goodtouch **12–0 across shared Shadow bosses (+182.2 DPS / +39.1%)**, posting a **92 Gloomlurker** (even 3.64s late) and **87 Decay** (3.00 Mind Flay ticks/cast), pumping **236.1 VE HPS** on Nythus, and nailing Forever's Elixir of the Mongoose + 4/5 Imp MB setup.\n\n**Top Fixes for Next Reset:**\n1. **End the F43 Council multi-DoT and 0/5 cooldown blackout (25 parse → +350–500 DPS):** Roll SW:P on all 4 shared-HP bosses every 24s, funnel MB/MF/SW:D into unshielded Mave/Baelin, pop all CDs on pull + `02:02–03:00`, stay >20 yd from Starsong, and press SW:D every 18s.\n2. **Put `/cast [nochanneling:Mind Flay] Mind Flay` on your bar today (+30–40 Boss DPS / +40+ on F36):** Macro `[nochanneling:Mind Flay]` onto Mind Flay so every channel finishes all 3 ramped ticks (2.90–3.00 t/c like F7).\n3. **Cut 434.2s true boss dead-GCD time (21.9%), late pulls, and 10 cancelled Mind Blasts (+65–85 Boss DPS):** Pre-cast MB at -1.5s on every pull and weave instant SW:P/SW:D/DP/PW:S during movement instead of aborting Mind Blasts.\n4. **Rebuild your opener & decouple Spellblasting Potion from Weakness Analyzer (+20–30 Boss DPS):** Pre-pot Elemental Purging at -120s (F7/F30), pre-cast -1.5s MB → `00:00` Spellblasting Pot (+ Eye if worn) → SW:P → DP → SW:D → MB #2 → `WA + Inner Focus → 3-tick MF`, and sync F44 Pot #2 with Dreamless Waking.\n5. **Tighten Mind Blast (6.0s), SW:D (18.0s), Devouring Plague (24.0s), and multi-DoT timers (+30–40 Boss DPS):** Lock `MB → 2× full MF` (7.5s cycle), press SW:D on CD when safe from 30% recoil, multi-DoT boss #2 on GCD 2 (F14), and never clip active SW:P early."
+      "discord_dm": "**Shadowform Oz — Hyjal Summit (13/13) Review**\n*Shadow Priest · 644.1 DPS (Avg 65%, Best 92%) · 1 deaths*\n\nYou cleanly owned our Shadow room, sweeping mirror Sammish Goodtouch **12–0 across shared Shadow bosses (+182.2 DPS / +39.1%)**, posting a **92 Gloomlurker** (even 3.64s late) and **87 Decay** (3.00 Mind Flay ticks/cast), pumping **236.1 VE HPS** on Nythus, and nailing Forever's Elixir of the Mongoose + 4/5 Imp MB setup.\n\n**Top Fixes for Next Reset:**\n1. **End the F43 Council multi-DoT and 0/5 cooldown blackout (25 parse → +350–500 DPS):** Roll SW:P on all 4 shared-HP bosses every 24s, funnel MB/MF/SW:D into unshielded Mave/Baelin, pop all CDs on pull + `02:02–03:00`, stay >20 yd from Starsong, and press SW:D every 18s.\n2. **Put `/cast [nochanneling:Mind Flay] Mind Flay` on your bar today (+30–40 Boss DPS / +40+ on F36):** Macro `[nochanneling:Mind Flay]` onto Mind Flay so every channel finishes all 3 ramped ticks (2.90–3.00 t/c like F7).\n3. **Cut 434.2s true boss dead-GCD time (21.9%), late pulls, and 10 cancelled Mind Blasts (+65–85 Boss DPS):** Pre-cast MB at -1.5s on every pull and weave instant SW:P/SW:D/DP/PW:S during movement instead of aborting Mind Blasts.\n4. **Rebuild your opener & decouple Spellblasting Potion from Weakness Analyzer (+20–30 Boss DPS):** Pre-pot Elemental Purging at -120s (F7/F30), pre-cast -1.5s MB → `00:00` Spellblasting Pot (+ Eye if worn) → SW:P → DP → SW:D → MB #2 → `WA + Inner Focus → 3-tick MF`, and sync F44 Pot #2 with Dreamless Waking.\n5. **Tighten Mind Blast (6.0s), SW:D (18.0s), Devouring Plague (24.0s), and multi-DoT timers (+30–40 Boss DPS):** Lock `MB → 2× full MF` (7.5s cycle), press SW:D on CD when safe from 30% recoil, multi-DoT boss #2 on GCD 2 (F14), and never clip active SW:P early.",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Felcloth Hood",
+          "itemId": 14111,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Focus (+8 SP)",
+          "manualKey": "arcanum_focus"
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Felcloth Shoulders",
+          "itemId": 14112,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Wrist",
+          "item": "Dreadmist Bracers",
+          "itemId": 16703,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Bracer - Greater Spellpower (+16 SP)",
+          "recipeSpellId": 1220624
+        },
+        {
+          "slot": "Back",
+          "item": "Arcanoweave Cloak",
+          "itemId": 272411,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        },
+        {
+          "slot": "Off-Hand",
+          "item": "Tome of Shadow Force",
+          "itemId": 19309,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Off-Hand - Wisdom (+6 Int, +5 Spi)",
+          "recipeSpellId": 1219579
+        }
+      ]
     },
     {
       "name": "Dis Enchanting",
@@ -697,7 +1027,89 @@
       "report": "dis-enchanting",
       "headline": "Zero perm enchants (true to the name), +00:00.11 pull Life Tap & Unstable Dream triple-tap—yet 0 deaths, 4x 80+ parses & 0.084s F43 tanking.",
       "tips_count": 10,
-      "discord_dm": "**Dis Enchanting — Hyjal Summit (13/13) Review**\n*Affliction Warlock · 605.6 DPS (Avg 56%, Best 85%) · 0 deaths*\n\nYou walked out of Hyjal with **0 deaths across 38 fights, 95.9% true channel-aware boss busy efficiency, four 80–85 parses** (85 Bandalar, 82 Wild King within 70.3 DPS of ilvl 62 mirror Lockbron James), better Wrack channel length than your mirror (3.74 vs. 3.24 ticks/cast), and a raid-saving 0.084s-reaction F43 Council Demo Warlock-tank carry.\n\n**Top Fixes for Next Reset:**\n1. **Enchant all 10 bare slots & apply Major Spellstone before F1 (+100–130 Boss DPS):** Apply Phase 1 BiS enchants (+65 SP 2H, +16 SP Bracers, +8 SP Head/Legs, +6 SP Neck, +6 SP Chest/Hands/Feet or +8% Speed Boots, +5 All Res Cloak, /Shoulders), stack Major Spellstone with Phase-1 BiS Wizard Oil before pull 1 (swap Major Firestone on F43/Hellfire cleave), and replace Berylline Pads and Robes of Servitude ASAP.\n2. **Adopt the `aff_wrack` opener—pre-cast Shadow Bolt, open CoE GCD #1, and delete full-mana opener taps (+20–35 Opener DPS):** Pre-cast Shadow Bolt R9 at -3.0s, press CoE at 0.0s on the primary boss (`CoE → Amp+BoA → Corr → SL → AW+MSP → Wrack`), and never press Life Tap in the first 15s.\n3. **Protect the 20s Weakness Analyzer loophole & cut premature Death Coils (+15–25 Boss DPS):** Trigger Weakness Analyzer right after Siphon Life (+5.88s), hold Shadow Trance procs (10s window) until AW expires (periodic DoTs/Wrack crits never consume it), and stop firing mid-window Death Coils.\n4. **Double-pot Major Spellblasting & pre-pot Elemental Purging at -120s (+25–40 Boss DPS):** Pre-pot 5m Elemental Purging at -120s on F7/F9/F30/F43 so Cat 4 resets before pull, pop MSP #1 at +5.88s and #2 at `~02:06` on all 3m+ bosses (or sync with `~01:25` Dreamless Waking on F44)."
+      "discord_dm": "**Dis Enchanting — Hyjal Summit (13/13) Review**\n*Affliction Warlock · 605.6 DPS (Avg 56%, Best 85%) · 0 deaths*\n\nYou walked out of Hyjal with **0 deaths across 38 fights, 95.9% true channel-aware boss busy efficiency, four 80–85 parses** (85 Bandalar, 82 Wild King within 70.3 DPS of ilvl 62 mirror Lockbron James), better Wrack channel length than your mirror (3.74 vs. 3.24 ticks/cast), and a raid-saving 0.084s-reaction F43 Council Demo Warlock-tank carry.\n\n**Top Fixes for Next Reset:**\n1. **Enchant all 10 bare slots & apply Major Spellstone before F1 (+100–130 Boss DPS):** Apply Phase 1 BiS enchants (+65 SP 2H, +16 SP Bracers, +8 SP Head/Legs, +6 SP Neck, +6 SP Chest/Hands/Feet or +8% Speed Boots, +5 All Res Cloak, /Shoulders), stack Major Spellstone with Phase-1 BiS Wizard Oil before pull 1 (swap Major Firestone on F43/Hellfire cleave), and replace Berylline Pads and Robes of Servitude ASAP.\n2. **Adopt the `aff_wrack` opener—pre-cast Shadow Bolt, open CoE GCD #1, and delete full-mana opener taps (+20–35 Opener DPS):** Pre-cast Shadow Bolt R9 at -3.0s, press CoE at 0.0s on the primary boss (`CoE → Amp+BoA → Corr → SL → AW+MSP → Wrack`), and never press Life Tap in the first 15s.\n3. **Protect the 20s Weakness Analyzer loophole & cut premature Death Coils (+15–25 Boss DPS):** Trigger Weakness Analyzer right after Siphon Life (+5.88s), hold Shadow Trance procs (10s window) until AW expires (periodic DoTs/Wrack crits never consume it), and stop firing mid-window Death Coils.\n4. **Double-pot Major Spellblasting & pre-pot Elemental Purging at -120s (+25–40 Boss DPS):** Pre-pot 5m Elemental Purging at -120s on F7/F9/F30/F43 so Cat 4 resets before pull, pop MSP #1 at +5.88s and #2 at `~02:06` on all 3m+ bosses (or sync with `~01:25` Dreamless Waking on F44).",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Tempestwing Circlet",
+          "itemId": 278280,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Focus (+8 SP)",
+          "manualKey": "arcanum_focus"
+        },
+        {
+          "slot": "Neck",
+          "item": "Nacreous Shell Necklace",
+          "itemId": 22403,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Necklace - Spell Power (+6 SP)",
+          "recipeSpellId": 1249057
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Berylline Pads",
+          "itemId": 4197,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Chest",
+          "item": "Robes of Servitude",
+          "itemId": 20530,
+          "current": "Bare (unenchanted)",
+          "rec": "Mystic Rugged Armor Kit (+6 SP, +40 Armor)",
+          "buyItemId": 252487
+        },
+        {
+          "slot": "Legs",
+          "item": "Dreadmist Leggings",
+          "itemId": 16699,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Focus (+8 SP)",
+          "manualKey": "arcanum_focus"
+        },
+        {
+          "slot": "Feet",
+          "item": "Kayser's Boots of Precision",
+          "itemId": 22231,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Boots - Speed (+8% Run Speed)",
+          "recipeSpellId": 1328948
+        },
+        {
+          "slot": "Wrist",
+          "item": "Magister's Bindings",
+          "itemId": 16683,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Bracer - Greater Spellpower (+16 SP)",
+          "recipeSpellId": 1220624
+        },
+        {
+          "slot": "Hands",
+          "item": "Dreadmist Wraps",
+          "itemId": 16705,
+          "current": "Bare (unenchanted)",
+          "rec": "Mystic Rugged Armor Kit (+6 SP, +40 Armor)",
+          "buyItemId": 252487
+        },
+        {
+          "slot": "Back",
+          "item": "Archivist Cape",
+          "itemId": 13386,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        },
+        {
+          "slot": "Weapon",
+          "item": "Soul Harvester",
+          "itemId": 20536,
+          "current": "Wizard Oil only (no perm enchant!)",
+          "rec": "Enchant 2H Weapon - Spellblasting (+65 SP)",
+          "recipeSpellId": 1219580
+        }
+      ]
     },
     {
       "name": "Sammish Goodtouch",
@@ -734,7 +1146,81 @@
       "report": "sammish-goodtouch",
       "headline": "23.9 parse (0 deaths): 93 MF clips right before 1.44x Tick 3, 7 VE openers, Herbalism gloves & 31 Nythus melee swings—+180 DPS on the table.",
       "tips_count": 10,
-      "discord_dm": "**Sammish Goodtouch — Hyjal Summit (13/13) Review**\n*Shadow Priest · 406.2 DPS (Avg 24%, Best 57%) · 0 deaths*\n\nYou survived all **38 fights with 0 deaths**, kept 100% uptime on core Flask/Shadow/Arcane consumables, pressed Inner Focus 12× more than mirror Shadowform Oz (24 vs. 2), and stepped up with a genuine 20/31/0 Holy dual-spec on Council of Thorns.\n\n**Top Fixes for Next Reset:**\n1. **Stop clipping Mind Flay in the 2.50–2.99s death zone (+27–71 Boss DPS):** Wait the extra 0.15s for the 1.44× Tick 3 (`1.00× → 1.20× → 1.44×`, 200% crits + Dark Inspiration refresh) before queueing Mind Blast (`defaults.siml`: `channel mind_flay until or($MF3)`).\n2. **Fix your pull opener—pre-cast Mind Blast and drop GCD #1 Vampiric Embrace (+15–25 Opener DPS):** Pre-cast Mind Blast at -1.5s, open `0.0s MSP + SW:P → DP → SW:D → full 3-tick MF → MB → Weakness Analyzer + IF → full 3-tick MF` (tab-SW:P Stormwraith at 1.5s on F14), and weave VE only during heavy raid AoE (#1 Bandalar cast 0 VE).\n3. **Enchant 7–8 bare slots, retire Herbalism +5 gloves, get a +65 SP 2H staff & hit ≥6 Spell Piercing (+50–75 Boss DPS):** Enchant Head/Legs Arcanum of Focus (+8 SP), Neck (+6 SP), Chest/Hands Mystic Rugged Armor Kit (+6 SP), Wrist (+16 SP), Boots Speed (+8%—not nerfed Minor Speed!), Back Lesser Shadow Res (+10 SR cuts SW:D backlash) or upgrade to 2H Key to the Kingdom / Soulrip Staff + Spellblasting (+65 SP), and hit ≥6 Spell Piercing (2.49 EP; 1–5 gives 0%!) + 12% gear Hit while avoiding Spell Haste (-0.09 EP)."
+      "discord_dm": "**Sammish Goodtouch — Hyjal Summit (13/13) Review**\n*Shadow Priest · 406.2 DPS (Avg 24%, Best 57%) · 0 deaths*\n\nYou survived all **38 fights with 0 deaths**, kept 100% uptime on core Flask/Shadow/Arcane consumables, pressed Inner Focus 12× more than mirror Shadowform Oz (24 vs. 2), and stepped up with a genuine 20/31/0 Holy dual-spec on Council of Thorns.\n\n**Top Fixes for Next Reset:**\n1. **Stop clipping Mind Flay in the 2.50–2.99s death zone (+27–71 Boss DPS):** Wait the extra 0.15s for the 1.44× Tick 3 (`1.00× → 1.20× → 1.44×`, 200% crits + Dark Inspiration refresh) before queueing Mind Blast (`defaults.siml`: `channel mind_flay until or($MF3)`).\n2. **Fix your pull opener—pre-cast Mind Blast and drop GCD #1 Vampiric Embrace (+15–25 Opener DPS):** Pre-cast Mind Blast at -1.5s, open `0.0s MSP + SW:P → DP → SW:D → full 3-tick MF → MB → Weakness Analyzer + IF → full 3-tick MF` (tab-SW:P Stormwraith at 1.5s on F14), and weave VE only during heavy raid AoE (#1 Bandalar cast 0 VE).\n3. **Enchant 7–8 bare slots, retire Herbalism +5 gloves, get a +65 SP 2H staff & hit ≥6 Spell Piercing (+50–75 Boss DPS):** Enchant Head/Legs Arcanum of Focus (+8 SP), Neck (+6 SP), Chest/Hands Mystic Rugged Armor Kit (+6 SP), Wrist (+16 SP), Boots Speed (+8%—not nerfed Minor Speed!), Back Lesser Shadow Res (+10 SR cuts SW:D backlash) or upgrade to 2H Key to the Kingdom / Soulrip Staff + Spellblasting (+65 SP), and hit ≥6 Spell Piercing (2.49 EP; 1–5 gives 0%!) + 12% gear Hit while avoiding Spell Haste (-0.09 EP).",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Magister Cowl",
+          "itemId": 270099,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Focus (+8 SP)",
+          "manualKey": "arcanum_focus"
+        },
+        {
+          "slot": "Neck",
+          "item": "Anastari Heirloom",
+          "itemId": 18728,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Necklace - Spell Power (+6 SP)",
+          "recipeSpellId": 1249057
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Shroud of the Nathrezim",
+          "itemId": 18720,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Chest",
+          "item": "Garb of Endless Gleam",
+          "itemId": 278662,
+          "current": "Bare (unenchanted)",
+          "rec": "Mystic Rugged Armor Kit (+6 SP, +40 Armor)",
+          "buyItemId": 252487
+        },
+        {
+          "slot": "Legs",
+          "item": "Magister's Leggings",
+          "itemId": 16687,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Focus (+8 SP)",
+          "manualKey": "arcanum_focus"
+        },
+        {
+          "slot": "Feet",
+          "item": "Maleki's Footwraps",
+          "itemId": 18735,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Boots - Speed (+8% Run Speed)",
+          "recipeSpellId": 1328948
+        },
+        {
+          "slot": "Wrist",
+          "item": "Virtuous Wraps",
+          "itemId": 226953,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Bracer - Greater Spellpower (+16 SP)",
+          "recipeSpellId": 1220624
+        },
+        {
+          "slot": "Hands",
+          "item": "Grimm's Packing Gloves",
+          "itemId": 276395,
+          "current": "Herbalism +5 (non-combat)",
+          "rec": "Mystic Rugged Armor Kit (+6 SP, +40 Armor)",
+          "buyItemId": 252487
+        },
+        {
+          "slot": "Back",
+          "item": "Hide of the Wild",
+          "itemId": 18510,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        }
+      ]
     },
     {
       "name": "Dingyy Il",
@@ -771,7 +1257,17 @@
       "report": "dingyy-il",
       "headline": "Four 99s & lethal Shield Slams, undercut by 3 avoidable deaths (one by 8 HP), 18 boss crits, 11.26s Kathris SS, and RS locked to Bloodrage.",
       "tips_count": 10,
-      "discord_dm": "**Dingyy Il — Hyjal Summit (13/13) Review**\n*Protection Warrior · 449.7 DPS (Avg 91%, Best 99%) · 3 deaths*\n\nYou posted **four 99 parses (91.1 avg, 449.7 Boss DPS)**, beat #1 World Wild King Prot Warrior Gillas Vibes on Shield Slam DPS (140.8 vs. 132.6), finished #2 in raid interrupts (5/5 Starfall Shield Bashes + 1 Renew dispel), and cleanly re-potted 4 elixirs mid-combat after double deaths.\n\n**Top Fixes for Next Reset:**\n1. **Bind 3m Last Stand & 4m -60% Shield Wall directly to Nythus's 3.00s Breath of Decay (eliminates 2/3 deaths):** Press off-GCD Last Stand (+2.6–3.2k HP) on danger Breath #1, -60% Shield Wall (cuts Breath to 2,572) on Breath #2, pop Damage Sigmoid, sidestep Crushing Brambles after tick #1, stop locking Cat 4 with Stoneshield (`01:42.57`) before Nature breaths, and keep Rumsey Rum (+150 HP) up through F46.\n2. **Never drop Shield Block or hardcast a 1.0s grenade below 60% HP (eliminates F43 Council death):** Refresh Greater Stoneshield at `01:55` (Armor never starves Rage in Forever), roll off-GCD Shield Block every 5s, and swap boss stun grenades for off-GCD Goblin Sapper or safe-HP Dense/SAF-T Dynamite.\n3. **Un-macro 15s Reckless Swings from 60s Bloodrage (+45–60 Boss DPS):** Put standalone Bloodrage at -6.0s and give Reckless Swings its own key (2.5–3.5 CPM) to fuel 15+ CPM Heroic Strikes and erase rage droughts (F7 `00:54.14–01:02.65`, F20 `00:09.48–00:18.59`).\n4. **Double Shield Block uptime (32.9% → 60%+) to erase your 4.89% boss melee crit rate (+30–40 DPS + huge EHP):** Pair off-GCD Shield Block with Charge at 0.0s and roll it at 6.5–7.5+ CPM—including F27 Tracker Stillwind, where Forever's ranged-block mechanic lets Shield Block block physical shots for free Shield Spec Rage and Revenge procs!"
+      "discord_dm": "**Dingyy Il — Hyjal Summit (13/13) Review**\n*Protection Warrior · 449.7 DPS (Avg 91%, Best 99%) · 3 deaths*\n\nYou posted **four 99 parses (91.1 avg, 449.7 Boss DPS)**, beat #1 World Wild King Prot Warrior Gillas Vibes on Shield Slam DPS (140.8 vs. 132.6), finished #2 in raid interrupts (5/5 Starfall Shield Bashes + 1 Renew dispel), and cleanly re-potted 4 elixirs mid-combat after double deaths.\n\n**Top Fixes for Next Reset:**\n1. **Bind 3m Last Stand & 4m -60% Shield Wall directly to Nythus's 3.00s Breath of Decay (eliminates 2/3 deaths):** Press off-GCD Last Stand (+2.6–3.2k HP) on danger Breath #1, -60% Shield Wall (cuts Breath to 2,572) on Breath #2, pop Damage Sigmoid, sidestep Crushing Brambles after tick #1, stop locking Cat 4 with Stoneshield (`01:42.57`) before Nature breaths, and keep Rumsey Rum (+150 HP) up through F46.\n2. **Never drop Shield Block or hardcast a 1.0s grenade below 60% HP (eliminates F43 Council death):** Refresh Greater Stoneshield at `01:55` (Armor never starves Rage in Forever), roll off-GCD Shield Block every 5s, and swap boss stun grenades for off-GCD Goblin Sapper or safe-HP Dense/SAF-T Dynamite.\n3. **Un-macro 15s Reckless Swings from 60s Bloodrage (+45–60 Boss DPS):** Put standalone Bloodrage at -6.0s and give Reckless Swings its own key (2.5–3.5 CPM) to fuel 15+ CPM Heroic Strikes and erase rage droughts (F7 `00:54.14–01:02.65`, F20 `00:09.48–00:18.59`).\n4. **Double Shield Block uptime (32.9% → 60%+) to erase your 4.89% boss melee crit rate (+30–40 DPS + huge EHP):** Pair off-GCD Shield Block with Charge at 0.0s and roll it at 6.5–7.5+ CPM—including F27 Tracker Stillwind, where Forever's ranged-block mechanic lets Shield Block block physical shots for free Shield Spec Rage and Revenge procs!",
+      "missing_enchants": [
+        {
+          "slot": "Shoulder",
+          "item": "Thundercrest Pauldrons",
+          "itemId": 278297,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Eg Bert",
@@ -808,7 +1304,41 @@
       "report": "eg-bert",
       "headline": "0 deaths & a 95 Decay parse—offset by an 8.16s Wild King pull nap, 4 bare enchants, 21 dup Seals & 8m 12s CD-ready idle.",
       "tips_count": 10,
-      "discord_dm": "**Eg Bert — Hyjal Summit (13/13) Review**\n*Protection Paladin · 343.8 DPS (Avg 77%, Best 95%) · 0 deaths*\n\nYou delivered **0 deaths across all 38 fights**, ripped a **95 parse on Ancient of Decay** (93.6% Iron Creed, 4.4s idle), held Council of Thorns together at **575.2 DTPS** after the main tank fell, and finished **#3 in raid dispels** (15 Cleanses, 9 Malignancies on Wild King).\n\n**Top Fixes for Next Reset:**\n1. **Lock `-1.5s Seal → -1.0s Holy Shield` pre-pull & kill opener naps (+40–70 Boss DPS):** Pre-cast `-1.5s Seal → -1.0s Holy Shield` on every pull timer and execute `0.0s Jdg (off-GCD) → (Swap Seal) → SJ (off-GCD) → HS → Cons` (`default.apl.siml`).\n2. **Eliminate 491.9s boss / 345.6s trash CD-ready idle & push Consecration (80%+) and Holy Shield (85%+) (+70–120 Boss DPS + EHP):** Roll Holy Strike (6s, keeping Iron Creed + Shieldsworn at 85–92%+), off-GCD Judgement (8s), Consecration (8s), and Holy Shield (10s) on cooldown—even while kiting Fixate.\n3. **Replace the slow 2.20-speed green Battlefell Sabre with a fast 1.60–1.80 SP weapon (+60–100 ST DPS):** Prioritize Hand of Edward the Odd, Sageblade (1.80), or a fast Hyjal SP 1H as your #1 gear upgrade.\n4. **Stop recasting active Seals (21 wasted GCDs) & camp Seal of Righteousness when safe (+25–45 Boss DPS):** Refresh Seals only near 30s expiry and default to Seal of Righteousness outside taunt/absorb windows—especially on Undead/Beasts because Seal of Fury receives 0% creature-type bonus SP!\n5. **Press off-GCD Swift Judgement every 60s & fix your Undead kit on F41/F36 (+45–60 Undead DPS):** Fire Swift Judgement at `00:01` and every 60s, press Exorcism on its 15s CD on Undead, Holy Wrath every Soul wave, and finish F36 cleanly after Piercing Wail."
+      "discord_dm": "**Eg Bert — Hyjal Summit (13/13) Review**\n*Protection Paladin · 343.8 DPS (Avg 77%, Best 95%) · 0 deaths*\n\nYou delivered **0 deaths across all 38 fights**, ripped a **95 parse on Ancient of Decay** (93.6% Iron Creed, 4.4s idle), held Council of Thorns together at **575.2 DTPS** after the main tank fell, and finished **#3 in raid dispels** (15 Cleanses, 9 Malignancies on Wild King).\n\n**Top Fixes for Next Reset:**\n1. **Lock `-1.5s Seal → -1.0s Holy Shield` pre-pull & kill opener naps (+40–70 Boss DPS):** Pre-cast `-1.5s Seal → -1.0s Holy Shield` on every pull timer and execute `0.0s Jdg (off-GCD) → (Swap Seal) → SJ (off-GCD) → HS → Cons` (`default.apl.siml`).\n2. **Eliminate 491.9s boss / 345.6s trash CD-ready idle & push Consecration (80%+) and Holy Shield (85%+) (+70–120 Boss DPS + EHP):** Roll Holy Strike (6s, keeping Iron Creed + Shieldsworn at 85–92%+), off-GCD Judgement (8s), Consecration (8s), and Holy Shield (10s) on cooldown—even while kiting Fixate.\n3. **Replace the slow 2.20-speed green Battlefell Sabre with a fast 1.60–1.80 SP weapon (+60–100 ST DPS):** Prioritize Hand of Edward the Odd, Sageblade (1.80), or a fast Hyjal SP 1H as your #1 gear upgrade.\n4. **Stop recasting active Seals (21 wasted GCDs) & camp Seal of Righteousness when safe (+25–45 Boss DPS):** Refresh Seals only near 30s expiry and default to Seal of Righteousness outside taunt/absorb windows—especially on Undead/Beasts because Seal of Fury receives 0% creature-type bonus SP!\n5. **Press off-GCD Swift Judgement every 60s & fix your Undead kit on F41/F36 (+45–60 Undead DPS):** Fire Swift Judgement at `00:01` and every 60s, press Exorcism on its 15s CD on Undead, Holy Wrath every Soul wave, and finish F36 cleanly after Piercing Wail.",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Foreman's Head Protector",
+          "itemId": 22223,
+          "current": "Bare (unenchanted)",
+          "rec": "Lesser Arcanum of Constitution (+100 HP)",
+          "manualKey": "arcanum_constitution"
+        },
+        {
+          "slot": "Neck",
+          "item": "Horn of Ve'han",
+          "itemId": 275736,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Necklace - Deflection (+5 Def)",
+          "recipeSpellId": 1249060
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Stockade Pauldrons",
+          "itemId": 14552,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Back",
+          "item": "Arcanoweave Cloak",
+          "itemId": 272411,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        }
+      ]
     },
     {
       "name": "Jet Lagg",
@@ -845,7 +1375,33 @@
       "report": "jet-lagg",
       "headline": "93.8 avg carry (three 99s), but 5.41s elixirs, 5 GotW-less bosses, 43.7% Swiftmend, and an F-grade F20 opener leave +400 HPS on the table.",
       "tips_count": 10,
-      "discord_dm": "**Jet Lagg — Hyjal Summit (13/13) Review**\n*Restoration Druid · 844.8 HPS (Avg 94%, Best 99%) · 2 deaths*\n\nYou carried the raid as our **#1 healer on 11/13 bosses (844.8 Boss HPS, 35.5% raid share, 93.8 avg parse, three 99s on F7/F14/F41, #2 raid dispeller with 35 dispels, 0 boss deaths)** and rightly kept dead-button Tranquility at 0 casts.\n\n**Top Fixes for Next Reset:**\n1. **Invert your spell mix from Rejuv R10 spam to Regrowth R9 dominance (+250–400 HPS):** Make Regrowth R9 (66%–72% crit on direct + all 9 ticks via Improved Regrowth) your default throughput cast on every damaged target, saving Rejuv R10 for movement, Swiftmend setup, and sustained AoE rot.\n2. **Press non-consuming Swiftmend on its 15s CD (+85–120 HPS & tank saves):** Classic+ Forever Swiftmend never consumes HoTs and scales off Nature's Splendor + Genesis (+10%)—hit it on CD (2.5–3.5 CPM, down to 9.0s CD with T1 5P + Idol of Swiftness) whenever any HoT'd target is down ≥2,000 HP.\n3. **Standardize your -3.5s / -2.0s pre-pull and kill opener dead air (F20 F, F43 D-, F36 D):** Replicate your proven F41 (`00:03.24` SM) / F44 (`00:06.16` WG+SM → 4× Reg9) pre-HoT rhythm (`-3.5s Rej10 → -2.0s Reg9`) on all 13 bosses, plant feet before pull, and deprioritize pet frames.\n4. **Stack all five missing Forever consumables and enforce a post-death rebuff checklist (+100–140 HPS):** Stack all five alongside Distilled Wisdom, Phalanx, and Wicked Smoothie, bind Barkskin + Dire Bear for trash aggro, and run a mandatory post-death rebuff checklist (GotW → ping AB → re-drink elixirs) before pull."
+      "discord_dm": "**Jet Lagg — Hyjal Summit (13/13) Review**\n*Restoration Druid · 844.8 HPS (Avg 94%, Best 99%) · 2 deaths*\n\nYou carried the raid as our **#1 healer on 11/13 bosses (844.8 Boss HPS, 35.5% raid share, 93.8 avg parse, three 99s on F7/F14/F41, #2 raid dispeller with 35 dispels, 0 boss deaths)** and rightly kept dead-button Tranquility at 0 casts.\n\n**Top Fixes for Next Reset:**\n1. **Invert your spell mix from Rejuv R10 spam to Regrowth R9 dominance (+250–400 HPS):** Make Regrowth R9 (66%–72% crit on direct + all 9 ticks via Improved Regrowth) your default throughput cast on every damaged target, saving Rejuv R10 for movement, Swiftmend setup, and sustained AoE rot.\n2. **Press non-consuming Swiftmend on its 15s CD (+85–120 HPS & tank saves):** Classic+ Forever Swiftmend never consumes HoTs and scales off Nature's Splendor + Genesis (+10%)—hit it on CD (2.5–3.5 CPM, down to 9.0s CD with T1 5P + Idol of Swiftness) whenever any HoT'd target is down ≥2,000 HP.\n3. **Standardize your -3.5s / -2.0s pre-pull and kill opener dead air (F20 F, F43 D-, F36 D):** Replicate your proven F41 (`00:03.24` SM) / F44 (`00:06.16` WG+SM → 4× Reg9) pre-HoT rhythm (`-3.5s Rej10 → -2.0s Reg9`) on all 13 bosses, plant feet before pull, and deprioritize pet frames.\n4. **Stack all five missing Forever consumables and enforce a post-death rebuff checklist (+100–140 HPS):** Stack all five alongside Distilled Wisdom, Phalanx, and Wicked Smoothie, bind Barkskin + Dire Bear for trash aggro, and run a mandatory post-death rebuff checklist (GotW → ping AB → re-drink elixirs) before pull.",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Grovekeeper Cover",
+          "itemId": 280977,
+          "current": "Bare (unenchanted)",
+          "rec": "Lesser Arcanum of Voracity (+8 Spirit)",
+          "manualKey": "arcanum_voracity_spi"
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Wildheart Spaulders",
+          "itemId": 16718,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Back",
+          "item": "Soulwoven Drape",
+          "itemId": 276072,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        }
+      ]
     },
     {
       "name": "Arabella Ivanovic",
@@ -882,7 +1438,25 @@
       "report": "arabella-ivanovic",
       "headline": "0 deaths, 53 dispels (#1), dual 99s — yet 0/13 pre-pulls, 102x 55%-SP Heal R4s, 0 Flash Heal R7s & Inner Focus on Fortitude.",
       "tips_count": 10,
-      "discord_dm": "**Arabella Ivanovic — Hyjal Summit (13/13) Review**\n*Holy Priest · 629.3 HPS (Avg 72%, Best 99%) · 0 deaths*\n\nYou posted **0 deaths across 52:32 of live combat**, carried the raid as **#1 dispeller (53 dispels—soloing F1 8/8, F9 18/25, F20 9/12)**, and dropped two filthy **99 parses** (F7 Decay 831.3 HPS; F36 Gharalis 1,095.9 HPS / 42.5% raid share).\n\n**Top Fixes for Next Reset:**\n1. **Respec 17/34/0 → 20/31/0 Soul Warding (+120–200 HPS & death prevention):** Run Dark Dawns's General 20/31/0 (Imp. PW:S 3/3 Soul Warding 1/1, Mental Agility 3/3 Twilight Focus 3/3 Divine Fury 5/5 Holy Spec 2/5, Litany 1/2 —dropping Inner Focus since Litany is only 5%/10% in 1.60.1 and Mental Agility 3/3 dwarfs one free spell/3m) or Megsy's Throughput 20/31/0 (dropping Divine Fury for Holy Spec 5/5 + Holy Reach 1/2 + Holy Nova 1/1).\n2. **Delete 55%-SP Heal R4 from your bars and swap to Greater Heal R2 (+45–80 HPS):** Replace every Heal R4 with Greater Heal R2 (MaxLevel 51, 100% SP share) for +73% higher HPS (798 vs. 462) and +15.7% higher HPM (5.16 vs. 4.46) in the exact same 2.5s cast.\n3. **Promote Renew R9 and Flash Heal R7 to primary keys (+90–160 HPS):** Bind Renew R9 (1,302 raw HPS/cast + 18% crits) and Flash Heal R7 as defaults, stop blanketing full-HP frames, and keep Renew R7 strictly for >4m OOM endurance.\n4. **Fix 0/13 pre-pulls and hit Prayer of Mending on its 10s CD (+100–130 HPS):** Pre-cast PoM on MT at `-3.0s` (putting PoM #2 online at `+00:07.0s`) and Renew R9 at `-1.0s` every pull, and fire your 14.93 HPM #1 spell every 10s.\n5. **Stop hard-casting 2.48s Greater Heal into fast bursts and fix direct tank triage (5 preventable deaths):** On fast rot/spikes (Brambles, Lunar Mark, Wild King P3), drop 2.5s GH for instant PW:S/PoM + 1.5s FH R7 + Divine Grace, and weave direct FH R7/GH R2 onto active tanks to keep Inspiration rolling."
+      "discord_dm": "**Arabella Ivanovic — Hyjal Summit (13/13) Review**\n*Holy Priest · 629.3 HPS (Avg 72%, Best 99%) · 0 deaths*\n\nYou posted **0 deaths across 52:32 of live combat**, carried the raid as **#1 dispeller (53 dispels—soloing F1 8/8, F9 18/25, F20 9/12)**, and dropped two filthy **99 parses** (F7 Decay 831.3 HPS; F36 Gharalis 1,095.9 HPS / 42.5% raid share).\n\n**Top Fixes for Next Reset:**\n1. **Respec 17/34/0 → 20/31/0 Soul Warding (+120–200 HPS & death prevention):** Run Dark Dawns's General 20/31/0 (Imp. PW:S 3/3 Soul Warding 1/1, Mental Agility 3/3 Twilight Focus 3/3 Divine Fury 5/5 Holy Spec 2/5, Litany 1/2 —dropping Inner Focus since Litany is only 5%/10% in 1.60.1 and Mental Agility 3/3 dwarfs one free spell/3m) or Megsy's Throughput 20/31/0 (dropping Divine Fury for Holy Spec 5/5 + Holy Reach 1/2 + Holy Nova 1/1).\n2. **Delete 55%-SP Heal R4 from your bars and swap to Greater Heal R2 (+45–80 HPS):** Replace every Heal R4 with Greater Heal R2 (MaxLevel 51, 100% SP share) for +73% higher HPS (798 vs. 462) and +15.7% higher HPM (5.16 vs. 4.46) in the exact same 2.5s cast.\n3. **Promote Renew R9 and Flash Heal R7 to primary keys (+90–160 HPS):** Bind Renew R9 (1,302 raw HPS/cast + 18% crits) and Flash Heal R7 as defaults, stop blanketing full-HP frames, and keep Renew R7 strictly for >4m OOM endurance.\n4. **Fix 0/13 pre-pulls and hit Prayer of Mending on its 10s CD (+100–130 HPS):** Pre-cast PoM on MT at `-3.0s` (putting PoM #2 online at `+00:07.0s`) and Renew R9 at `-1.0s` every pull, and fire your 14.93 HPM #1 spell every 10s.\n5. **Stop hard-casting 2.48s Greater Heal into fast bursts and fix direct tank triage (5 preventable deaths):** On fast rot/spikes (Brambles, Lunar Mark, Wild King P3), drop 2.5s GH for instant PW:S/PoM + 1.5s FH R7 + Divine Grace, and weave direct FH R7/GH R2 onto active tanks to keep Inspiration rolling.",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Bad Hat",
+          "itemId": 260212,
+          "current": "Bare (unenchanted)",
+          "rec": "Lesser Arcanum of Voracity (+8 Spirit)",
+          "manualKey": "arcanum_voracity_spi"
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Mantle of the Scarlet Crusade",
+          "itemId": 22405,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Orianna Heals",
@@ -919,7 +1493,81 @@
       "report": "orianna-heals",
       "headline": "87.4 avg Holy (99 F20, 7-1 vs mirror), 14.4 avg Shadow in Mithril Spurs — 0/13 pre-pulls, 453 R7 Renews, 26.8s Angel AFK, & 5 total dispels.",
       "tips_count": 10,
-      "discord_dm": "**Orianna Heals — Hyjal Summit (13/13) Review**\n*Shadow → Holy Priest · 535.1 HPS (Avg 68%, Best 99%) · 3 deaths*\n\nAcross your 8 Holy bosses (20/31/0), you played at an upper-echelon raid ceiling—**697.2 HPS, 87.4 avg parse, five 93–99s (99 Priestess, 96 Wild King), and a 7–1 mirror win over Arabella (+94.5 HPS)**.\n\n**Top Fixes for Next Reset:**\n1. **Fix 0/13 pre-pulls, stop pull-shielding Warrior Dingyy Il, and open with PoM / -1.5s Mind Blast (+80–120 HPS / +50 DPS):** Holy: pre-cast `-3s` PoM on MT and `-1s` Renew R9, pre-shielding Prot Paladin Eg Bert only.\n2. **Bind Max-Rank Mind Flay R6 and NEVER clip Tick 3 (+150–250 Shadow DPS):** Delete Mind Flay R5 from all bars and wait for Tick 3 every cast—Improved Mind Flay ramps `1.00× → 1.20× → 1.44×`, so clipping Tick 3 deletes 39.6% of channel damage and breaks party +15% Spirit Dark Inspiration.\n3. **Actually cast inside Spirit of Redemption (+15k–25k free healing per death):** The instant Spirit of Redemption triggers, chain PoH R4 / GH R4 / FH R7 nonstop for all 15 seconds.\n4. **Move from 100% Renew R7 (453 casts) to Renew R9—especially in Unstable Dream (+100–180 Holy HPS):** Bind Renew R9 as default across 1.5–3.5m bosses, reserve R7 strictly for OOM tails (`F43 03:24+`), and pump PoH R4 + Renew R9 + FH R7 during Unstable Dream.\n5. **Lock Prayer of Mending to 5+ CPM with clean bounces and target PoH onto pet groups (+80–150 Holy HPS):** Cast PoM every ~11s onto active-damage targets without clipping active chains (nudge stuck ranged PoMs with one 26-mana Lesser Heal R1), and aim 40-yd PoH R4 at injured Hunter/Warlock pet parties (5.6–6.3 hits/cast on #1s)."
+      "discord_dm": "**Orianna Heals — Hyjal Summit (13/13) Review**\n*Shadow → Holy Priest · 535.1 HPS (Avg 68%, Best 99%) · 3 deaths*\n\nAcross your 8 Holy bosses (20/31/0), you played at an upper-echelon raid ceiling—**697.2 HPS, 87.4 avg parse, five 93–99s (99 Priestess, 96 Wild King), and a 7–1 mirror win over Arabella (+94.5 HPS)**.\n\n**Top Fixes for Next Reset:**\n1. **Fix 0/13 pre-pulls, stop pull-shielding Warrior Dingyy Il, and open with PoM / -1.5s Mind Blast (+80–120 HPS / +50 DPS):** Holy: pre-cast `-3s` PoM on MT and `-1s` Renew R9, pre-shielding Prot Paladin Eg Bert only.\n2. **Bind Max-Rank Mind Flay R6 and NEVER clip Tick 3 (+150–250 Shadow DPS):** Delete Mind Flay R5 from all bars and wait for Tick 3 every cast—Improved Mind Flay ramps `1.00× → 1.20× → 1.44×`, so clipping Tick 3 deletes 39.6% of channel damage and breaks party +15% Spirit Dark Inspiration.\n3. **Actually cast inside Spirit of Redemption (+15k–25k free healing per death):** The instant Spirit of Redemption triggers, chain PoH R4 / GH R4 / FH R7 nonstop for all 15 seconds.\n4. **Move from 100% Renew R7 (453 casts) to Renew R9—especially in Unstable Dream (+100–180 Holy HPS):** Bind Renew R9 as default across 1.5–3.5m bosses, reserve R7 strictly for OOM tails (`F43 03:24+`), and pump PoH R4 + Renew R9 + FH R7 during Unstable Dream.\n5. **Lock Prayer of Mending to 5+ CPM with clean bounces and target PoH onto pet groups (+80–150 Holy HPS):** Cast PoM every ~11s onto active-damage targets without clipping active chains (nudge stuck ranged PoMs with one 26-mana Lesser Heal R1), and aim 40-yd PoH R4 at injured Hunter/Warlock pet parties (5.6–6.3 hits/cast on #1s).",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Crown of the Hollow Queen",
+          "itemId": 278615,
+          "current": "Bare (unenchanted)",
+          "rec": "Lesser Arcanum of Voracity (+8 Spirit)",
+          "manualKey": "arcanum_voracity_spi"
+        },
+        {
+          "slot": "Neck",
+          "item": "Tempest Talisman",
+          "itemId": 18317,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Necklace - Healing Power (+11 Heal)",
+          "recipeSpellId": 1249058
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Deadwalker Mantle",
+          "itemId": 14538,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Chest",
+          "item": "Garb of Endless Gleam",
+          "itemId": 278662,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Chest - Greater Stats (+4 All Stats)",
+          "recipeSpellId": 20025
+        },
+        {
+          "slot": "Feet",
+          "item": "Maleki's Footwraps",
+          "itemId": 18735,
+          "current": "Mithril Spurs (mount speed)",
+          "rec": "Enchant Boots - Speed (+8% Run Speed)",
+          "recipeSpellId": 1328948
+        },
+        {
+          "slot": "Wrist",
+          "item": "Rootsilk Cuffs",
+          "itemId": 279511,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Bracer - Healing Power (+24 Heal)",
+          "recipeSpellId": 23802
+        },
+        {
+          "slot": "Hands",
+          "item": "Shadowy Laced Handwraps",
+          "itemId": 18730,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Gloves - Minor Haste (+1% Haste)",
+          "recipeSpellId": 13948
+        },
+        {
+          "slot": "Back",
+          "item": "Hide of the Wild",
+          "itemId": 18510,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        },
+        {
+          "slot": "Weapon",
+          "item": "Mastersmith's Hammer",
+          "itemId": 18048,
+          "current": "Lesser Mana Oil only (no perm enchant!)",
+          "rec": "Enchant Weapon - Insight (Healer Mana/SP Proc)",
+          "recipeSpellId": 1248757
+        }
+      ]
     }
   ]
 }

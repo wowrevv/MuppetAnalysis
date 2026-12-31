@@ -1,0 +1,6825 @@
+{
+  "druid-balance": {
+    "label": "Balance Druid",
+    "class": "Druid",
+    "notes": "Elixir of the Mongoose gives the exact same +2% Spell Crit as Elixir of the Owl at ~1/3 the AH price. Stack Greater Arcane + Elixir of Nature Power (+40 Nature SP) for Wrath/Hurricane!",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13512,
+            "name": "Flask of Supreme Power",
+            "note": "+150 SP (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20750,
+            "name": "Wizard Oil",
+            "note": "+24 SP (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "School Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250343,
+            "name": "Elixir of Nature Power",
+            "note": "+40 Nature SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13933,
+            "name": "Lobster Stew",
+            "note": "+Spell Power Well Fed"
+          },
+          {
+            "itemId": 13935,
+            "name": "Baked Salmon",
+            "note": "+Spell Power Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Combat Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250937,
+            "name": "Major Spellblasting Potion",
+            "note": "Burst Spell Power combat potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / AoE Oil",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Elemental Boss Pre-Pot (Well / Amethrax)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250954,
+            "name": "Potion of Elemental Purging",
+            "note": "Bonus damage vs Elementals (5m \u2014 Well of Sorrow, Amethrax)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Int, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8423,
+            "name": "Cerebral Cortex Compound",
+            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "druid-feral": {
+    "label": "Feral Druid",
+    "class": "Druid",
+    "notes": "Dense Weightstone (Mace) / Dense Sharpening Stone (Polearm) adds +8 flat dmg directly to your 1.0s Cat paw \u2014 beats Elemental Sharpening Stone! Goblin Sapper Charge is usable in Cat Form off-GCD.",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (Hyjal/Barrow BiS)"
+          },
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (if under hit cap)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Stone / Oil (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 12643,
+            "name": "Dense Weightstone",
+            "note": "+8 Weapon Dmg (Maces / Feral paw, 1h)"
+          },
+          {
+            "itemId": 12404,
+            "name": "Dense Sharpening Stone",
+            "note": "+8 Weapon Dmg (Blades / Polearms, 1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Strength Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9206,
+            "name": "Elixir of Greater Strength",
+            "note": "+25 Strength (1h \u2014 AH-buyable equiv of BoP Juju Power)"
+          },
+          {
+            "itemId": 12451,
+            "name": "Juju Power",
+            "note": "+30 Strength (30m \u2014 Winterspring farm)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Attack Power Elixir (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 246948,
+            "name": "Distilled Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff to Winterfall Firewater)"
+          },
+          {
+            "itemId": 12820,
+            "name": "Winterfall Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival / Armor Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250069,
+            "name": "Flank au Poivre",
+            "note": "+Agility Well Fed"
+          },
+          {
+            "itemId": 250072,
+            "name": "Swiftstrike Steak",
+            "note": "+Agility Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Stacks w/ Well Fed!)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Combat Potion",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 13442,
+            "name": "Mighty Rage Potion",
+            "note": "+45\u201375 Rage & +60 Str for 20s (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / Melee AoE Oil",
+        "qty": 5,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Beast / Demon Slaying Potions (5m)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250955,
+            "name": "Potion of Beast Slaying",
+            "note": "+180 AP vs Beasts (5m \u2014 Sylvestris, Khalith, Tangleclaw, Chillhowl)"
+          },
+          {
+            "itemId": 9224,
+            "name": "Potion of Demon Slaying",
+            "note": "+265 AP vs Demons (5m \u2014 Torment, Umbrinoth)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands Buff (BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8412,
+            "name": "Ground Scorpok Assay",
+            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Mana Potion / Dark Rune (Long-Kill Powershift)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "druid-guardian": {
+    "label": "Guardian Druid",
+    "class": "Druid",
+    "notes": "Dense Weightstone/Sharpening Stone adds +8 flat paw dmg. Use Flask of Natural Accuracy (+2% Hit) or Natural Aggression (+2% Crit) in Hyjal/Barrow; Titans for progression/Onyxia.",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (Hyjal/Barrow threat BiS)"
+          },
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (if hit-capped)"
+          },
+          {
+            "itemId": 13510,
+            "name": "Flask of the Titans",
+            "note": "+1,200 HP (progression / Onyxia)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Stone (+8 Flat Paw Dmg, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 12643,
+            "name": "Dense Weightstone",
+            "note": "+8 Weapon Dmg (Maces / Feral paw, 1h)"
+          },
+          {
+            "itemId": 12404,
+            "name": "Dense Sharpening Stone",
+            "note": "+8 Weapon Dmg (Blades / Polearms, 1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit / Dodge Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi (dodge/armor) & +2% Crit (1h)"
+          },
+          {
+            "itemId": 250351,
+            "name": "Elixir of the Grizzly",
+            "note": "+25 Stam & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Strength Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9206,
+            "name": "Elixir of Greater Strength",
+            "note": "+25 Strength (1h \u2014 AH-buyable equiv of BoP Juju Power)"
+          },
+          {
+            "itemId": 12451,
+            "name": "Juju Power",
+            "note": "+30 Strength (30m \u2014 Winterspring farm)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Attack Power Elixir (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 246948,
+            "name": "Distilled Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff to Winterfall Firewater)"
+          },
+          {
+            "itemId": 12820,
+            "name": "Winterfall Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Armor / HP Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Debuff / Shadow Resist Elixir (2h)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 9088,
+            "name": "Gift of Arthas",
+            "note": "+10 Shadow Resist & +8 Phys Dmg Taken proc on attackers (30m)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "HP5 Passive Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 3826,
+            "name": "Troll's Blood Elixir",
+            "note": "HP5 passive sustain (1h, dirt cheap)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (Threat / Stam, 2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250069,
+            "name": "Flank au Poivre",
+            "note": "+Agility Well Fed"
+          },
+          {
+            "itemId": 250072,
+            "name": "Swiftstrike Steak",
+            "note": "+Agility Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Dragonbreath Chili)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Armor Pre-Pot (Physical Bosses)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13455,
+            "name": "Greater Stoneshield Potion",
+            "note": "+2,000 Armor for 2m (pre-pot on heavy physical bosses)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Threat Burst Potion",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13442,
+            "name": "Mighty Rage Potion",
+            "note": "+45\u201375 Rage & +60 Str for 20s (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Threat Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: AoE Threat Oil",
+        "qty": 5,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Blasted Lands (+25 Agi / Stam, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8412,
+            "name": "Ground Scorpok Assay",
+            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "druid-restoration": {
+    "label": "Restoration Druid",
+    "class": "Druid",
+    "notes": "Top Resto Druids stack Elixir of the Mongoose (+2% Spell Crit for Regrowth/Bloom!) + Greater Cleric's + Greater Mageblood + Distilled Wisdom + Lesser Mana Oil. Pair Dark Rune + Major Mana Pot early on 4\u20138m kills.",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13511,
+            "name": "Flask of Distilled Wisdom",
+            "note": "+2,000 Mana (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20747,
+            "name": "Lesser Mana Oil",
+            "note": "+8 MP5 (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 164/180 live logs!)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Healing Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250333,
+            "name": "Greater Cleric's Elixir",
+            "note": "+40 Healing Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Regen Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250341,
+            "name": "Greater Mageblood Elixir",
+            "note": "+20 MP5 (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Healer Well Fed Drink-Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 249870,
+            "name": "Sage's Tea",
+            "note": "Healer MP5/Healing Drink-Food"
+          },
+          {
+            "itemId": 249876,
+            "name": "Wicked Smoothie",
+            "note": "Spirit/Healer Drink-Food"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Healing Potion (Spike Windows)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250949,
+            "name": "Major Mender's Potion",
+            "note": "Burst Healing Power potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb (Trash/AoE)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Spirit, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8424,
+            "name": "Gizzard Gum",
+            "note": "+25 Spirit (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Spirit Alcohol (DM North, BoP)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 18284,
+            "name": "Kreeg's Stout Beatdown",
+            "note": "+25 Spirit / -5 Int (15m \u2014 DM North vendor)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "hunter-marksmanship": {
+    "label": "Marksmanship Hunter",
+    "class": "Hunter",
+    "notes": "6/6 Top-200 MM Hunters run Lesser Mana Oil (+8 MP5) on melee stat-sticks and stack Flask of Natural Aggression (+2% Crit) or Natural Accuracy (+2% Hit) in Hyjal/Barrow. Major Frenzy Potion on short kills; Major Mana + Dark Rune on 3m+ fights.",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (Hyjal/Barrow BiS)"
+          },
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (if under hit cap)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Stat-Stick Weapon Oil (+8 MP5, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20747,
+            "name": "Lesser Mana Oil",
+            "note": "+8 MP5 (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit / Agi Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (+Agility, 2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250069,
+            "name": "Flank au Poivre",
+            "note": "+Agility Well Fed"
+          },
+          {
+            "itemId": 250072,
+            "name": "Swiftstrike Steak",
+            "note": "+Agility Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Haste Burst Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250943,
+            "name": "Major Frenzy Potion",
+            "note": "Attack Speed / Haste burst potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (3m+ Kills)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Beast / Demon Slaying Potions (5m)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250955,
+            "name": "Potion of Beast Slaying",
+            "note": "+180 AP vs Beasts (5m \u2014 Sylvestris, Khalith, Tangleclaw, Chillhowl)"
+          },
+          {
+            "itemId": 9224,
+            "name": "Potion of Demon Slaying",
+            "note": "+265 AP vs Demons (5m \u2014 Torment, Umbrinoth)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Agi, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8412,
+            "name": "Ground Scorpok Assay",
+            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "hunter-beast-mastery": {
+    "label": "Beast Mastery Hunter",
+    "class": "Hunter",
+    "notes": "Lesser Mana Oil on melee stat-stick + Flask of Natural Aggression (+2% Crit in Hyjal/Barrow). Major Frenzy Potion on burst kills; Major Mana + Dark Rune on sustained kills.",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (Hyjal/Barrow BiS)"
+          },
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (if under hit cap)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Stat-Stick Weapon Oil (+8 MP5, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20747,
+            "name": "Lesser Mana Oil",
+            "note": "+8 MP5 (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit / Agi Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (+Agility, 2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250069,
+            "name": "Flank au Poivre",
+            "note": "+Agility Well Fed"
+          },
+          {
+            "itemId": 250072,
+            "name": "Swiftstrike Steak",
+            "note": "+Agility Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Haste Burst Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250943,
+            "name": "Major Frenzy Potion",
+            "note": "Attack Speed / Haste burst potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (3m+ Kills)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Blasted Lands (+25 Agi, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8412,
+            "name": "Ground Scorpok Assay",
+            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "hunter-survival": {
+    "label": "Survival Hunter",
+    "class": "Hunter",
+    "notes": "Melee-weaving Survival uses Elemental Sharpening Stone (+2% Crit) on 2H/DW + Dragonbreath Chili + Oil of Immolation in melee range, plus Natural Aggression Flask in Hyjal/Barrow.",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (Hyjal/Barrow BiS)"
+          },
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (if under hit cap)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Stone / Oil (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 18262,
+            "name": "Elemental Sharpening Stone",
+            "note": "+2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Attack Power Elixir (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 246948,
+            "name": "Distilled Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff to Winterfall Firewater)"
+          },
+          {
+            "itemId": 12820,
+            "name": "Winterfall Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival / Armor Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250069,
+            "name": "Flank au Poivre",
+            "note": "+Agility Well Fed"
+          },
+          {
+            "itemId": 250072,
+            "name": "Swiftstrike Steak",
+            "note": "+Agility Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Stacks w/ Well Fed!)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Combat Potion",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 250943,
+            "name": "Major Frenzy Potion",
+            "note": "Attack Speed / Haste burst potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / Melee AoE Oil",
+        "qty": 5,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Beast / Demon Slaying Potions (5m)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250955,
+            "name": "Potion of Beast Slaying",
+            "note": "+180 AP vs Beasts (5m \u2014 Sylvestris, Khalith, Tangleclaw, Chillhowl)"
+          },
+          {
+            "itemId": 9224,
+            "name": "Potion of Demon Slaying",
+            "note": "+265 AP vs Demons (5m \u2014 Torment, Umbrinoth)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands Buff (BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8412,
+            "name": "Ground Scorpok Assay",
+            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Mana Potion / Rune (Long Kills)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "mage-arcane": {
+    "label": "Arcane Mage",
+    "class": "Mage",
+    "notes": "32/16/3 Arcane-Fire stacks Greater Arcane Elixir (+35 SP) + Elixir of Fire Power (+40 Fire SP for Scorch/Flamestrike \u2014 6s each!) + Elixir of the Mongoose (+2% ALL Crit, 1/3 price of Owl!).",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13512,
+            "name": "Flask of Supreme Power",
+            "note": "+150 SP (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20750,
+            "name": "Wizard Oil",
+            "note": "+24 SP (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "School Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 6373,
+            "name": "Elixir of Fire Power",
+            "note": "+40 Fire SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13933,
+            "name": "Lobster Stew",
+            "note": "+Spell Power Well Fed"
+          },
+          {
+            "itemId": 13935,
+            "name": "Baked Salmon",
+            "note": "+Spell Power Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Combat Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250937,
+            "name": "Major Spellblasting Potion",
+            "note": "Burst Spell Power combat potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / AoE Oil",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Elemental Boss Pre-Pot (Well / Amethrax)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250954,
+            "name": "Potion of Elemental Purging",
+            "note": "Bonus damage vs Elementals (5m \u2014 Well of Sorrow, Amethrax)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Int, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8423,
+            "name": "Cerebral Cortex Compound",
+            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "mage-fire": {
+    "label": "Fire Mage",
+    "class": "Mage",
+    "notes": "Stacks Flask of Supreme Power + Wizard Oil + Greater Arcane Elixir + Elixir of Fire Power (+40 Fire SP \u2014 only ~7s!) + Elixir of the Mongoose (+2% Spell Crit!).",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13512,
+            "name": "Flask of Supreme Power",
+            "note": "+150 SP (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20750,
+            "name": "Wizard Oil",
+            "note": "+24 SP (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "School Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 6373,
+            "name": "Elixir of Fire Power",
+            "note": "+40 Fire SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13933,
+            "name": "Lobster Stew",
+            "note": "+Spell Power Well Fed"
+          },
+          {
+            "itemId": 13935,
+            "name": "Baked Salmon",
+            "note": "+Spell Power Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Combat Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250937,
+            "name": "Major Spellblasting Potion",
+            "note": "Burst Spell Power combat potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / AoE Oil",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Elemental Boss Pre-Pot (Well / Amethrax)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250954,
+            "name": "Potion of Elemental Purging",
+            "note": "Bonus damage vs Elementals (5m \u2014 Well of Sorrow, Amethrax)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Int, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8423,
+            "name": "Cerebral Cortex Compound",
+            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "mage-frost": {
+    "label": "Frost Mage",
+    "class": "Mage",
+    "notes": "Stacks Flask of Supreme Power + Wizard Oil + Greater Arcane Elixir + Elixir of Frost Power (+40 Frost SP) + Elixir of the Mongoose (+2% Spell Crit!).",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13512,
+            "name": "Flask of Supreme Power",
+            "note": "+150 SP (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20750,
+            "name": "Wizard Oil",
+            "note": "+24 SP (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "School Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 17708,
+            "name": "Elixir of Frost Power",
+            "note": "+40 Frost SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13933,
+            "name": "Lobster Stew",
+            "note": "+Spell Power Well Fed"
+          },
+          {
+            "itemId": 13935,
+            "name": "Baked Salmon",
+            "note": "+Spell Power Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Combat Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250937,
+            "name": "Major Spellblasting Potion",
+            "note": "Burst Spell Power combat potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / AoE Oil",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Elemental Boss Pre-Pot (Well / Amethrax)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250954,
+            "name": "Potion of Elemental Purging",
+            "note": "Bonus damage vs Elementals (5m \u2014 Well of Sorrow, Amethrax)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Int, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8423,
+            "name": "Cerebral Cortex Compound",
+            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "paladin-holy": {
+    "label": "Holy Paladin",
+    "class": "Paladin",
+    "notes": "Elixir of the Mongoose (+2% Spell Crit) fuels Illumination mana refunds at 1/3 the price of Owl! Stack Greater Cleric's + Greater Mageblood + Lesser Mana Oil.",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13511,
+            "name": "Flask of Distilled Wisdom",
+            "note": "+2,000 Mana (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20747,
+            "name": "Lesser Mana Oil",
+            "note": "+8 MP5 (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 164/180 live logs!)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Healing Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250333,
+            "name": "Greater Cleric's Elixir",
+            "note": "+40 Healing Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Regen Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250341,
+            "name": "Greater Mageblood Elixir",
+            "note": "+20 MP5 (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Healer Well Fed Drink-Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 249870,
+            "name": "Sage's Tea",
+            "note": "Healer MP5/Healing Drink-Food"
+          },
+          {
+            "itemId": 249876,
+            "name": "Wicked Smoothie",
+            "note": "Spirit/Healer Drink-Food"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Healing Potion (Spike Windows)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250949,
+            "name": "Major Mender's Potion",
+            "note": "Burst Healing Power potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb (Trash/AoE)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Spirit, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8424,
+            "name": "Gizzard Gum",
+            "note": "+25 Spirit (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "paladin-protection": {
+    "label": "Protection Paladin",
+    "class": "Paladin",
+    "notes": "Flask of Supreme Power (+150 SP) is massive threat BiS (Titans for heavy prog). Stack Greater Arcane + Elixir of Holy Power (+40 Holy SP!) + Elixir of the Phalanx + Gift of Arthas + Goblin Sapper/Oil of Immolation for insane AoE threat.",
+    "slots": [
+      {
+        "slot": "Flask (Threat BiS, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13512,
+            "name": "Flask of Supreme Power",
+            "note": "+150 SP (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 20750,
+            "name": "Wizard Oil",
+            "note": "+24 SP (30m \u00d7 5 charges \u2014 highest threat/SP)"
+          },
+          {
+            "itemId": 3824,
+            "name": "Shadow Oil",
+            "note": "Fast-weapon SoR proc alt"
+          },
+          {
+            "itemId": 3829,
+            "name": "Frost Oil",
+            "note": "Fast-weapon Frostbolt proc alt"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi (dodge/armor) & +2% Crit (1h)"
+          },
+          {
+            "itemId": 250351,
+            "name": "Elixir of the Grizzly",
+            "note": "+25 Stam & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Holy Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 21546,
+            "name": "Elixir of Holy Power",
+            "note": "+40 Holy SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Armor / HP Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Debuff / Shadow Resist Elixir (2h)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 9088,
+            "name": "Gift of Arthas",
+            "note": "+10 Shadow Resist & +8 Phys Dmg Taken proc on attackers (30m)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (SP or Stam, 2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13933,
+            "name": "Lobster Stew",
+            "note": "+Spell Power Well Fed"
+          },
+          {
+            "itemId": 13935,
+            "name": "Baked Salmon",
+            "note": "+Spell Power Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Dragonbreath Chili)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Armor Pre-Pot (Physical Bosses)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13455,
+            "name": "Greater Stoneshield Potion",
+            "note": "+2,000 Armor for 2m (pre-pot on heavy physical bosses)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana / Threat Burst Potion",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Threat Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: AoE Threat Oil",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Blasted Lands (+25 Stam, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8411,
+            "name": "Lung Juice Cocktail",
+            "note": "+25 Stamina (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "paladin-retribution": {
+    "label": "Retribution Paladin",
+    "class": "Paladin",
+    "notes": "Ret is a true hybrid: 6/6 Top-200 Rets run Flask of Supreme Power (+150 SP) + Greater Arcane + Elixir of Holy Power (+40 Holy SP!) + Elixir of the Mongoose + Greater Strength + Firewater + Major Spellblasting Potion + Dragonbreath Chili!",
+    "slots": [
+      {
+        "slot": "Flask (Hybrid SP BiS, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13512,
+            "name": "Flask of Supreme Power",
+            "note": "+150 SP (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Stone / Oil (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 18262,
+            "name": "Elemental Sharpening Stone",
+            "note": "+2% Crit (1h \u2014 beats post-nerf Shadow Oil on physical setups)"
+          },
+          {
+            "itemId": 3824,
+            "name": "Shadow Oil",
+            "note": "Shadow Bolt proc (30m \u2014 budget/spell-weave alt)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Holy Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 21546,
+            "name": "Elixir of Holy Power",
+            "note": "+40 Holy SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Strength Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9206,
+            "name": "Elixir of Greater Strength",
+            "note": "+25 Strength (1h \u2014 AH-buyable equiv of BoP Juju Power)"
+          },
+          {
+            "itemId": 12451,
+            "name": "Juju Power",
+            "note": "+30 Strength (30m \u2014 Winterspring farm)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Attack Power Elixir (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 246948,
+            "name": "Distilled Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff to Winterfall Firewater)"
+          },
+          {
+            "itemId": 12820,
+            "name": "Winterfall Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival / Armor Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (SP or Str, 2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13933,
+            "name": "Lobster Stew",
+            "note": "+Spell Power Well Fed"
+          },
+          {
+            "itemId": 13935,
+            "name": "Baked Salmon",
+            "note": "+Spell Power Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Dragonbreath Chili)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Combat Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250937,
+            "name": "Major Spellblasting Potion",
+            "note": "Burst Spell Power combat potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / Melee AoE Oil",
+        "qty": 5,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Beast / Demon Slaying Potions (5m)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250955,
+            "name": "Potion of Beast Slaying",
+            "note": "+180 AP vs Beasts (5m \u2014 Sylvestris, Khalith, Tangleclaw, Chillhowl)"
+          },
+          {
+            "itemId": 9224,
+            "name": "Potion of Demon Slaying",
+            "note": "+265 AP vs Demons (5m \u2014 Torment, Umbrinoth)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Str, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8410,
+            "name": "R.O.I.D.S.",
+            "note": "+25 Strength (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "priest-discipline": {
+    "label": "Discipline Priest",
+    "class": "Priest",
+    "notes": "Stack Flask of Distilled Wisdom + Lesser Mana Oil + Elixir of the Mongoose (+2% Spell Crit!) + Greater Cleric's + Greater Mageblood + Dark Rune & Major Mana Potion.",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13511,
+            "name": "Flask of Distilled Wisdom",
+            "note": "+2,000 Mana (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20747,
+            "name": "Lesser Mana Oil",
+            "note": "+8 MP5 (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 164/180 live logs!)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Healing Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250333,
+            "name": "Greater Cleric's Elixir",
+            "note": "+40 Healing Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Regen Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250341,
+            "name": "Greater Mageblood Elixir",
+            "note": "+20 MP5 (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Healer Well Fed Drink-Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 249870,
+            "name": "Sage's Tea",
+            "note": "Healer MP5/Healing Drink-Food"
+          },
+          {
+            "itemId": 249876,
+            "name": "Wicked Smoothie",
+            "note": "Spirit/Healer Drink-Food"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Healing Potion (Spike Windows)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250949,
+            "name": "Major Mender's Potion",
+            "note": "Burst Healing Power potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb (Trash/AoE)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Spirit, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8424,
+            "name": "Gizzard Gum",
+            "note": "+25 Spirit (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "priest-holy": {
+    "label": "Holy Priest",
+    "class": "Priest",
+    "notes": "Renew, PoM, and PoH ALL crit in Forever! Elixir of the Mongoose (+2% Spell Crit for ~53s!) + Greater Cleric's (+40 Heal) + Greater Mageblood (+20 MP5) + Distilled Wisdom + Lesser Mana Oil.",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13511,
+            "name": "Flask of Distilled Wisdom",
+            "note": "+2,000 Mana (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20747,
+            "name": "Lesser Mana Oil",
+            "note": "+8 MP5 (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 164/180 live logs!)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Healing Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250333,
+            "name": "Greater Cleric's Elixir",
+            "note": "+40 Healing Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Regen Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250341,
+            "name": "Greater Mageblood Elixir",
+            "note": "+20 MP5 (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Healer Well Fed Drink-Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 249870,
+            "name": "Sage's Tea",
+            "note": "Healer MP5/Healing Drink-Food"
+          },
+          {
+            "itemId": 249876,
+            "name": "Wicked Smoothie",
+            "note": "Spirit/Healer Drink-Food"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Healing Potion (Spike Windows)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250949,
+            "name": "Major Mender's Potion",
+            "note": "Burst Healing Power potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb (Trash/AoE)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Spirit, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8424,
+            "name": "Gizzard Gum",
+            "note": "+25 Spirit (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Spirit Alcohol (DM North, BoP)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 18284,
+            "name": "Kreeg's Stout Beatdown",
+            "note": "+25 Spirit / -5 Int (15m \u2014 DM North vendor)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "priest-shadow": {
+    "label": "Shadow Priest",
+    "class": "Priest",
+    "notes": "Stacks Flask of Supreme Power + Wizard Oil + Greater Arcane Elixir (+35 SP) + Elixir of Shadow Power (+40 Shadow SP) + Elixir of the Mongoose (+2% Spell Crit!). Top long-kill Shadow Priests also pop Potion of Elemental Purging on Well/Amethrax.",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13512,
+            "name": "Flask of Supreme Power",
+            "note": "+150 SP (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20750,
+            "name": "Wizard Oil",
+            "note": "+24 SP (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "School Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9264,
+            "name": "Elixir of Shadow Power",
+            "note": "+40 Shadow SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13933,
+            "name": "Lobster Stew",
+            "note": "+Spell Power Well Fed"
+          },
+          {
+            "itemId": 13935,
+            "name": "Baked Salmon",
+            "note": "+Spell Power Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Combat Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250937,
+            "name": "Major Spellblasting Potion",
+            "note": "Burst Spell Power combat potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / AoE Oil",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Elemental Boss Pre-Pot (Well / Amethrax)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250954,
+            "name": "Potion of Elemental Purging",
+            "note": "Bonus damage vs Elementals (5m \u2014 Well of Sorrow, Amethrax)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Int, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8423,
+            "name": "Cerebral Cortex Compound",
+            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "rogue-assassination": {
+    "label": "Assassination Rogue",
+    "class": "Rogue",
+    "notes": "Dual Elemental Sharpening Stone (+2% Crit each!) or Poison + Stone depending on setup; Flask of Natural Aggression (+2% Crit in Hyjal/Barrow) + Major Frenzy Potion + Goblin Sapper + Dragonbreath Chili.",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (Hyjal/Barrow BiS)"
+          },
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (if under hit cap)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Stone / Oil (2h)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 18262,
+            "name": "Elemental Sharpening Stone",
+            "note": "+2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Strength Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9206,
+            "name": "Elixir of Greater Strength",
+            "note": "+25 Strength (1h \u2014 AH-buyable equiv of BoP Juju Power)"
+          },
+          {
+            "itemId": 12451,
+            "name": "Juju Power",
+            "note": "+30 Strength (30m \u2014 Winterspring farm)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Attack Power Elixir (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 246948,
+            "name": "Distilled Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff to Winterfall Firewater)"
+          },
+          {
+            "itemId": 12820,
+            "name": "Winterfall Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival / Armor Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250069,
+            "name": "Flank au Poivre",
+            "note": "+Agility Well Fed"
+          },
+          {
+            "itemId": 250072,
+            "name": "Swiftstrike Steak",
+            "note": "+Agility Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Stacks w/ Well Fed!)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Combat Potion",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 250943,
+            "name": "Major Frenzy Potion",
+            "note": "Attack Speed / Haste burst potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / Melee AoE Oil",
+        "qty": 5,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Beast / Demon Slaying Potions (5m)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250955,
+            "name": "Potion of Beast Slaying",
+            "note": "+180 AP vs Beasts (5m \u2014 Sylvestris, Khalith, Tangleclaw, Chillhowl)"
+          },
+          {
+            "itemId": 9224,
+            "name": "Potion of Demon Slaying",
+            "note": "+265 AP vs Demons (5m \u2014 Torment, Umbrinoth)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands Buff (BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8412,
+            "name": "Ground Scorpok Assay",
+            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "rogue-combat": {
+    "label": "Combat Rogue",
+    "class": "Rogue",
+    "notes": "Dual Elemental Sharpening Stone (+2% Crit) + Flask of Natural Aggression (+2% Crit in Hyjal/Barrow) + Major Frenzy Potion + Goblin Sapper + Dragonbreath Chili.",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (Hyjal/Barrow BiS)"
+          },
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (if under hit cap)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Stone / Oil (2h)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 18262,
+            "name": "Elemental Sharpening Stone",
+            "note": "+2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Strength Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9206,
+            "name": "Elixir of Greater Strength",
+            "note": "+25 Strength (1h \u2014 AH-buyable equiv of BoP Juju Power)"
+          },
+          {
+            "itemId": 12451,
+            "name": "Juju Power",
+            "note": "+30 Strength (30m \u2014 Winterspring farm)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Attack Power Elixir (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 246948,
+            "name": "Distilled Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff to Winterfall Firewater)"
+          },
+          {
+            "itemId": 12820,
+            "name": "Winterfall Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival / Armor Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250069,
+            "name": "Flank au Poivre",
+            "note": "+Agility Well Fed"
+          },
+          {
+            "itemId": 250072,
+            "name": "Swiftstrike Steak",
+            "note": "+Agility Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Stacks w/ Well Fed!)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Combat Potion",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 250943,
+            "name": "Major Frenzy Potion",
+            "note": "Attack Speed / Haste burst potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / Melee AoE Oil",
+        "qty": 5,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Beast / Demon Slaying Potions (5m)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250955,
+            "name": "Potion of Beast Slaying",
+            "note": "+180 AP vs Beasts (5m \u2014 Sylvestris, Khalith, Tangleclaw, Chillhowl)"
+          },
+          {
+            "itemId": 9224,
+            "name": "Potion of Demon Slaying",
+            "note": "+265 AP vs Demons (5m \u2014 Torment, Umbrinoth)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands Buff (BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8412,
+            "name": "Ground Scorpok Assay",
+            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "rogue-subtlety": {
+    "label": "Subtlety Rogue",
+    "class": "Rogue",
+    "notes": "10/10 Top-200 Sub Rogues run Dual Elemental Sharpening Stone (+2% Crit, scales Death Mark!) + Flask of Natural Aggression (+2% Crit in Hyjal/Barrow) + Major Frenzy Potion (5/6 O4 logs!) + Goblin Sapper + Dragonbreath Chili.",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (Hyjal/Barrow BiS)"
+          },
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (if under hit cap)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Stone / Oil (2h)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 18262,
+            "name": "Elemental Sharpening Stone",
+            "note": "+2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Strength Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9206,
+            "name": "Elixir of Greater Strength",
+            "note": "+25 Strength (1h \u2014 AH-buyable equiv of BoP Juju Power)"
+          },
+          {
+            "itemId": 12451,
+            "name": "Juju Power",
+            "note": "+30 Strength (30m \u2014 Winterspring farm)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Attack Power Elixir (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 246948,
+            "name": "Distilled Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff to Winterfall Firewater)"
+          },
+          {
+            "itemId": 12820,
+            "name": "Winterfall Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival / Armor Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250069,
+            "name": "Flank au Poivre",
+            "note": "+Agility Well Fed"
+          },
+          {
+            "itemId": 250072,
+            "name": "Swiftstrike Steak",
+            "note": "+Agility Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Stacks w/ Well Fed!)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Combat Potion",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 250943,
+            "name": "Major Frenzy Potion",
+            "note": "Attack Speed / Haste burst potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / Melee AoE Oil",
+        "qty": 5,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Beast / Demon Slaying Potions (5m)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250955,
+            "name": "Potion of Beast Slaying",
+            "note": "+180 AP vs Beasts (5m \u2014 Sylvestris, Khalith, Tangleclaw, Chillhowl)"
+          },
+          {
+            "itemId": 9224,
+            "name": "Potion of Demon Slaying",
+            "note": "+265 AP vs Demons (5m \u2014 Torment, Umbrinoth)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands Buff (BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8412,
+            "name": "Ground Scorpok Assay",
+            "note": "+25 Agility (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "shaman-elemental": {
+    "label": "Elemental Shaman",
+    "class": "Shaman",
+    "notes": "Stacks Flask of Supreme Power + Wizard Oil + Greater Arcane Elixir + Elixir of Nature Power (+40 Nature SP) + Elixir of Fire Power (+40 Fire SP for Fire Nova/Magma \u2014 only ~7s!) + Elixir of the Mongoose (+2% Crit!).",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13512,
+            "name": "Flask of Supreme Power",
+            "note": "+150 SP (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20750,
+            "name": "Wizard Oil",
+            "note": "+24 SP (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "School Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250343,
+            "name": "Elixir of Nature Power",
+            "note": "+40 Nature SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13933,
+            "name": "Lobster Stew",
+            "note": "+Spell Power Well Fed"
+          },
+          {
+            "itemId": 13935,
+            "name": "Baked Salmon",
+            "note": "+Spell Power Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Combat Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250937,
+            "name": "Major Spellblasting Potion",
+            "note": "Burst Spell Power combat potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / AoE Oil",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Elemental Boss Pre-Pot (Well / Amethrax)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250954,
+            "name": "Potion of Elemental Purging",
+            "note": "Bonus damage vs Elementals (5m \u2014 Well of Sorrow, Amethrax)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Int, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8423,
+            "name": "Cerebral Cortex Compound",
+            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Fire Totem SP Elixir (+40 Fire SP, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 6373,
+            "name": "Elixir of Fire Power",
+            "note": "+40 Fire SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      }
+    ]
+  },
+  "shaman-enhancement": {
+    "label": "Enhancement Shaman",
+    "class": "Shaman",
+    "notes": "True melee-spell hybrid! Top-200 Enh Shamans stack Greater Arcane + Elixir of Nature Power (+40 Nature) + Elixir of Fire Power (+40 Fire for Magma/Fire Nova \u2014 ~7s!) + Mongoose + Greater Strength + Firewater + Elemental Sharpening Stone + Dragonbreath Chili + Dark Runes!",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus or SP, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (Hyjal/Barrow BiS)"
+          },
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (if under hit cap)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Stone / Oil (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 18262,
+            "name": "Elemental Sharpening Stone",
+            "note": "+2% Crit (1h \u2014 beats post-nerf Shadow Oil on physical setups)"
+          },
+          {
+            "itemId": 3824,
+            "name": "Shadow Oil",
+            "note": "Shadow Bolt proc (30m \u2014 budget/spell-weave alt)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Nature Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250343,
+            "name": "Elixir of Nature Power",
+            "note": "+40 Nature SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Fire Totem SP Elixir (+40 Fire SP, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 6373,
+            "name": "Elixir of Fire Power",
+            "note": "+40 Fire SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Strength Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9206,
+            "name": "Elixir of Greater Strength",
+            "note": "+25 Strength (1h \u2014 AH-buyable equiv of BoP Juju Power)"
+          },
+          {
+            "itemId": 12451,
+            "name": "Juju Power",
+            "note": "+30 Strength (30m \u2014 Winterspring farm)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Attack Power Elixir (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 246948,
+            "name": "Distilled Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff to Winterfall Firewater)"
+          },
+          {
+            "itemId": 12820,
+            "name": "Winterfall Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival / Armor Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (Hybrid or Str, 2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250075,
+            "name": "Prehistoric Pulled Raptor",
+            "note": "Hybrid AP/SP Well Fed"
+          },
+          {
+            "itemId": 250067,
+            "name": "Bat Hachee",
+            "note": "Hybrid AP/SP Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Dragonbreath Chili)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Combat Potion",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250937,
+            "name": "Major Spellblasting Potion",
+            "note": "Burst Spell Power combat potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (4/6 Top-200 Enh Logs!)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / Melee AoE Oil",
+        "qty": 5,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Blasted Lands (+25 Str, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8410,
+            "name": "R.O.I.D.S.",
+            "note": "+25 Strength (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "shaman-restoration": {
+    "label": "Restoration Shaman",
+    "class": "Shaman",
+    "notes": "Stack Flask of Distilled Wisdom + Lesser Mana Oil + Elixir of the Mongoose (+2% Spell Crit for Ancestral Fortitude!) + Greater Cleric's + Greater Mageblood + Major Mana + Dark Rune.",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13511,
+            "name": "Flask of Distilled Wisdom",
+            "note": "+2,000 Mana (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20747,
+            "name": "Lesser Mana Oil",
+            "note": "+8 MP5 (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 164/180 live logs!)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Healing Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250333,
+            "name": "Greater Cleric's Elixir",
+            "note": "+40 Healing Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Regen Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250341,
+            "name": "Greater Mageblood Elixir",
+            "note": "+20 MP5 (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Healer Well Fed Drink-Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 249870,
+            "name": "Sage's Tea",
+            "note": "Healer MP5/Healing Drink-Food"
+          },
+          {
+            "itemId": 249876,
+            "name": "Wicked Smoothie",
+            "note": "Spirit/Healer Drink-Food"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Healing Potion (Spike Windows)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250949,
+            "name": "Major Mender's Potion",
+            "note": "Burst Healing Power potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb (Trash/AoE)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Spirit, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8424,
+            "name": "Gizzard Gum",
+            "note": "+25 Spirit (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "warlock-affliction": {
+    "label": "Affliction Warlock",
+    "class": "Warlock",
+    "notes": "6/6 Top-200 Affliction Warlocks run Flask of Supreme Power + Wizard Oil (+24 SP) + Greater Arcane + Elixir of Shadow Power (+40 Shadow SP) + Elixir of the Mongoose (+2% ALL Crit). Note: Warlock Major Spellstone dual-stack has 0/180 WCL gear sightings.",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13512,
+            "name": "Flask of Supreme Power",
+            "note": "+150 SP (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20750,
+            "name": "Wizard Oil",
+            "note": "+24 SP (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "School Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9264,
+            "name": "Elixir of Shadow Power",
+            "note": "+40 Shadow SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13933,
+            "name": "Lobster Stew",
+            "note": "+Spell Power Well Fed"
+          },
+          {
+            "itemId": 13935,
+            "name": "Baked Salmon",
+            "note": "+Spell Power Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Combat Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250937,
+            "name": "Major Spellblasting Potion",
+            "note": "Burst Spell Power combat potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / AoE Oil",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Elemental Boss Pre-Pot (Well / Amethrax)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250954,
+            "name": "Potion of Elemental Purging",
+            "note": "Bonus damage vs Elementals (5m \u2014 Well of Sorrow, Amethrax)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Int, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8423,
+            "name": "Cerebral Cortex Compound",
+            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "warlock-demonology": {
+    "label": "Demonology Warlock",
+    "class": "Warlock",
+    "notes": "Stacks Flask of Supreme Power + Wizard Oil + Greater Arcane + Elixir of Fire Power (Fire Brand) or Elixir of Shadow Power (Shadow Brand) + Elixir of the Mongoose.",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13512,
+            "name": "Flask of Supreme Power",
+            "note": "+150 SP (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20750,
+            "name": "Wizard Oil",
+            "note": "+24 SP (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "School Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 6373,
+            "name": "Elixir of Fire Power",
+            "note": "+40 Fire SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13933,
+            "name": "Lobster Stew",
+            "note": "+Spell Power Well Fed"
+          },
+          {
+            "itemId": 13935,
+            "name": "Baked Salmon",
+            "note": "+Spell Power Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Combat Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250937,
+            "name": "Major Spellblasting Potion",
+            "note": "Burst Spell Power combat potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / AoE Oil",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Elemental Boss Pre-Pot (Well / Amethrax)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250954,
+            "name": "Potion of Elemental Purging",
+            "note": "Bonus damage vs Elementals (5m \u2014 Well of Sorrow, Amethrax)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Int, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8423,
+            "name": "Cerebral Cortex Compound",
+            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Shadow Brand SP Elixir (Shadow Builds, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9264,
+            "name": "Elixir of Shadow Power",
+            "note": "+40 Shadow SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "warlock-destruction": {
+    "label": "Destruction Warlock",
+    "class": "Warlock",
+    "notes": "Stacks Flask of Supreme Power + Wizard Oil + Greater Arcane + Elixir of Fire Power (+40 Fire SP \u2014 ~7s!) + Elixir of the Mongoose (+2% ALL Crit!).",
+    "slots": [
+      {
+        "slot": "Flask (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 13512,
+            "name": "Flask of Supreme Power",
+            "note": "+150 SP (2h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Oil (2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 20750,
+            "name": "Wizard Oil",
+            "note": "+24 SP (30m \u00d7 5 charges)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (+2% ALL Crit, 2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% ALL Crit (1h \u2014 cheapest!)"
+          },
+          {
+            "itemId": 250337,
+            "name": "Elixir of the Owl",
+            "note": "+25 Int & +2% ALL Crit (1h)"
+          },
+          {
+            "itemId": 250348,
+            "name": "Elixir of the Whale",
+            "note": "+25 Spi & +2% ALL Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "All-Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13454,
+            "name": "Greater Arcane Elixir",
+            "note": "+35 All Spell Power (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "School Spell Power Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 6373,
+            "name": "Elixir of Fire Power",
+            "note": "+40 Fire SP (1h \u2014 stacks with Greater Arcane!)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250335,
+            "name": "Elixir of Greater Fortitude",
+            "note": "+400 Max HP (1h)"
+          },
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13933,
+            "name": "Lobster Stew",
+            "note": "+Spell Power Well Fed"
+          },
+          {
+            "itemId": 13935,
+            "name": "Baked Salmon",
+            "note": "+Spell Power Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Burst Combat Potion",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 250937,
+            "name": "Major Spellblasting Potion",
+            "note": "Burst Spell Power combat potion (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Potion (Long Kills)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13444,
+            "name": "Major Mana Potion",
+            "note": "1,350\u20132,250 Mana (2m CD \u2014 core on long kills)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Mana Rune (Off-Potion CD)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 20520,
+            "name": "Dark Rune",
+            "note": "900\u20131,500 Mana (off-potion 2m CD \u2014 AH-buyable equiv of BoP Demonic Rune)"
+          },
+          {
+            "itemId": 12662,
+            "name": "Demonic Rune",
+            "note": "900\u20131,500 Mana (Felwood farm, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / AoE Oil",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Elemental Boss Pre-Pot (Well / Amethrax)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250954,
+            "name": "Potion of Elemental Purging",
+            "note": "Bonus damage vs Elementals (5m \u2014 Well of Sorrow, Amethrax)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands (+25 Int, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8423,
+            "name": "Cerebral Cortex Compound",
+            "note": "+25 Intellect (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "warrior-arms": {
+    "label": "Arms Warrior",
+    "class": "Warrior",
+    "notes": "Stacks Flask of Natural Aggression (+2% Crit in Hyjal/Barrow) + Elemental Sharpening Stone (+2% Crit) + Mongoose + Greater Strength + Firewater + Mighty Rage Potion + Dragonbreath Chili + Goblin Sapper + Dense Dynamite.",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (Hyjal/Barrow BiS)"
+          },
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (if under hit cap)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Stone / Oil (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 18262,
+            "name": "Elemental Sharpening Stone",
+            "note": "+2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Strength Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9206,
+            "name": "Elixir of Greater Strength",
+            "note": "+25 Strength (1h \u2014 AH-buyable equiv of BoP Juju Power)"
+          },
+          {
+            "itemId": 12451,
+            "name": "Juju Power",
+            "note": "+30 Strength (30m \u2014 Winterspring farm)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Attack Power Elixir (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 246948,
+            "name": "Distilled Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff to Winterfall Firewater)"
+          },
+          {
+            "itemId": 12820,
+            "name": "Winterfall Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival / Armor Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250071,
+            "name": "Steaming Stag Steak",
+            "note": "+Strength Well Fed"
+          },
+          {
+            "itemId": 250070,
+            "name": "Bear Bruscitti",
+            "note": "+Strength Well Fed"
+          },
+          {
+            "itemId": 20452,
+            "name": "Smoked Desert Dumplings",
+            "note": "+Strength Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Stacks w/ Well Fed!)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Combat Potion",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 13442,
+            "name": "Mighty Rage Potion",
+            "note": "+45\u201375 Rage & +60 Str for 20s (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / Melee AoE Oil",
+        "qty": 5,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Beast / Demon Slaying Potions (5m)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250955,
+            "name": "Potion of Beast Slaying",
+            "note": "+180 AP vs Beasts (5m \u2014 Sylvestris, Khalith, Tangleclaw, Chillhowl)"
+          },
+          {
+            "itemId": 9224,
+            "name": "Potion of Demon Slaying",
+            "note": "+265 AP vs Demons (5m \u2014 Torment, Umbrinoth)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands Buff (BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8410,
+            "name": "R.O.I.D.S.",
+            "note": "+25 Strength (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      },
+      {
+        "slot": "Sleeper Cleave Potion (Verified Live Arms)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250953,
+            "name": "Dragonfire Potion",
+            "note": "Sleeper AoE/cleave burst potion (verified in live Arms/Rogue logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "warrior-fury": {
+    "label": "Fury Warrior",
+    "class": "Warrior",
+    "notes": "Dual Elemental Sharpening Stone (+2% Crit \u00d72!) + Flask of Natural Aggression (+2% Crit in Hyjal/Barrow \u2014 used by #2 Bandalar & #3 Ala'ro 437s!) + Mongoose + Greater Strength + Firewater + Mighty Rage Potion + Dragonbreath Chili + Goblin Sapper!",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (Hyjal/Barrow BiS)"
+          },
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (if under hit cap)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Stone / Oil (2h)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 18262,
+            "name": "Elemental Sharpening Stone",
+            "note": "+2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Strength Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9206,
+            "name": "Elixir of Greater Strength",
+            "note": "+25 Strength (1h \u2014 AH-buyable equiv of BoP Juju Power)"
+          },
+          {
+            "itemId": 12451,
+            "name": "Juju Power",
+            "note": "+30 Strength (30m \u2014 Winterspring farm)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Attack Power Elixir (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 246948,
+            "name": "Distilled Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff to Winterfall Firewater)"
+          },
+          {
+            "itemId": 12820,
+            "name": "Winterfall Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Survival / Armor Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250071,
+            "name": "Steaming Stag Steak",
+            "note": "+Strength Well Fed"
+          },
+          {
+            "itemId": 250070,
+            "name": "Bear Bruscitti",
+            "note": "+Strength Well Fed"
+          },
+          {
+            "itemId": 20452,
+            "name": "Smoked Desert Dumplings",
+            "note": "+Strength Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Stacks w/ Well Fed!)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Combat Potion",
+        "qty": 10,
+        "options": [
+          {
+            "itemId": 13442,
+            "name": "Mighty Rage Potion",
+            "note": "+45\u201375 Rage & +60 Str for 20s (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering / Melee AoE Oil",
+        "qty": 5,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Beast / Demon Slaying Potions (5m)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 250955,
+            "name": "Potion of Beast Slaying",
+            "note": "+180 AP vs Beasts (5m \u2014 Sylvestris, Khalith, Tangleclaw, Chillhowl)"
+          },
+          {
+            "itemId": 9224,
+            "name": "Potion of Demon Slaying",
+            "note": "+265 AP vs Demons (5m \u2014 Torment, Umbrinoth)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "optional"
+      },
+      {
+        "slot": "Blasted Lands Buff (BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8410,
+            "name": "R.O.I.D.S.",
+            "note": "+25 Strength (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  },
+  "warrior-protection": {
+    "label": "Protection Warrior",
+    "class": "Warrior",
+    "notes": "Uses Flask of Natural Accuracy (+2% Hit) or Natural Aggression (+2% Crit) for threat in Hyjal/Barrow (Titans for prog/Onyxia), Elemental Sharpening Stone, Elixir of the Phalanx, Gift of Arthas, Greater Stoneshield pre-pot + Mighty Rage + Sapper/Dynamite/Immolation!",
+    "slots": [
+      {
+        "slot": "Flask (Hyjal/Barrow Zone Bonus, 2h)",
+        "qty": 1,
+        "options": [
+          {
+            "itemId": 274273,
+            "name": "Flask of Natural Accuracy",
+            "note": "+30 Stam & +2% Hit (Hyjal/Barrow threat BiS)"
+          },
+          {
+            "itemId": 274274,
+            "name": "Flask of Natural Aggression",
+            "note": "+30 Stam & +2% Crit (if hit-capped)"
+          },
+          {
+            "itemId": 13510,
+            "name": "Flask of the Titans",
+            "note": "+1,200 HP (progression / Onyxia)"
+          }
+        ],
+        "pick_cheapest": false,
+        "tier": "core"
+      },
+      {
+        "slot": "Weapon Stone (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 18262,
+            "name": "Elemental Sharpening Stone",
+            "note": "+2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Crit / Dodge Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 13452,
+            "name": "Elixir of the Mongoose",
+            "note": "+25 Agi (dodge/armor) & +2% Crit (1h)"
+          },
+          {
+            "itemId": 250351,
+            "name": "Elixir of the Grizzly",
+            "note": "+25 Stam & +2% Crit (1h)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Strength Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 9206,
+            "name": "Elixir of Greater Strength",
+            "note": "+25 Strength (1h \u2014 AH-buyable equiv of BoP Juju Power)"
+          },
+          {
+            "itemId": 12451,
+            "name": "Juju Power",
+            "note": "+30 Strength (30m \u2014 Winterspring farm)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Attack Power Elixir (2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 246948,
+            "name": "Distilled Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff to Winterfall Firewater)"
+          },
+          {
+            "itemId": 12820,
+            "name": "Winterfall Firewater",
+            "note": "+35 Melee AP (20m \u2014 identical buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Armor / HP Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 250329,
+            "name": "Elixir of the Phalanx",
+            "note": "+400 Max HP & +500 Armor (1h \u2014 stacks with Fortitude raid buff)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Debuff / Shadow Resist Elixir (2h)",
+        "qty": 4,
+        "options": [
+          {
+            "itemId": 9088,
+            "name": "Gift of Arthas",
+            "note": "+10 Shadow Resist & +8 Phys Dmg Taken proc on attackers (30m)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "HP5 Passive Elixir (2h)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 3826,
+            "name": "Troll's Blood Elixir",
+            "note": "HP5 passive sustain (1h, dirt cheap)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Well Fed Food (Str or Stam, 2h)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 250071,
+            "name": "Steaming Stag Steak",
+            "note": "+Strength Well Fed"
+          },
+          {
+            "itemId": 250070,
+            "name": "Bear Bruscitti",
+            "note": "+Strength Well Fed"
+          },
+          {
+            "itemId": 20452,
+            "name": "Smoked Desert Dumplings",
+            "note": "+Strength Well Fed"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Stacking Proc Food (Dragonbreath Chili)",
+        "qty": 12,
+        "options": [
+          {
+            "itemId": 12217,
+            "name": "Dragonbreath Chili",
+            "note": "Stacks WITH Well Fed! Fire breath proc on melee/spell (51/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Alcohol (+15 Stam, 2h)",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 21151,
+            "name": "Rumsey Rum Black Label",
+            "note": "+15 Stamina (15m \u2014 stacks with everything, 53/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Armor Pre-Pot (Physical Bosses)",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13455,
+            "name": "Greater Stoneshield Potion",
+            "note": "+2,000 Armor for 2m (pre-pot on heavy physical bosses)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Threat Burst Potion",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 13442,
+            "name": "Mighty Rage Potion",
+            "note": "+45\u201375 Rage & +60 Str for 20s (2m CD)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: Instant AoE Threat Bomb",
+        "qty": 6,
+        "options": [
+          {
+            "itemId": 10646,
+            "name": "Goblin Sapper Charge",
+            "note": "Off-GCD instant AoE bomb (74/180 logs \u2014 Council, Well, Battalion, trash; Engi req)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: 1m CD Dynamite",
+        "qty": 8,
+        "options": [
+          {
+            "itemId": 18641,
+            "name": "Dense Dynamite",
+            "note": "1m CD ranged AoE/ST bomb (31/180 logs \u2014 cheapest Engi bomb!)"
+          },
+          {
+            "itemId": 260814,
+            "name": "SAF-T Clever Dynamite",
+            "note": "Forever Engi bomb (11/180 logs \u2014 higher dmg, pricier)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Engineering: AoE Threat Oil",
+        "qty": 5,
+        "options": [
+          {
+            "itemId": 8956,
+            "name": "Oil of Immolation",
+            "note": "50 Fire AoE/3s for 15s (off-GCD melee/AoE proc, 16/180 logs)"
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "core"
+      },
+      {
+        "slot": "Blasted Lands (+25 Str / Stam, BoP)",
+        "qty": 2,
+        "options": [
+          {
+            "itemId": 8410,
+            "name": "R.O.I.D.S.",
+            "note": "+25 Strength (1h, Blasted Lands turn-in, BoP)",
+            "bop": true
+          }
+        ],
+        "pick_cheapest": true,
+        "tier": "optional"
+      }
+    ]
+  }
+}

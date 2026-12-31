@@ -157,7 +157,17 @@
       "report": "syntak-arrow",
       "headline": "#1 Boss & #1 Trash carry (0 deaths), yet forgot his own Trueshot Aura twice, wore a Wisdom Flask, & clipped 53.1s of Auto wind-ups.",
       "tips_count": 10,
-      "discord_dm": "**Syntak Arrow — The Barrow Deeps (8/9) Review**\n*Marksmanship Hunter · 717.9 DPS (Avg 89%, Best 99%) · 0 deaths*\n\nYou were the undisputed **#1 damage dealer in the raid on both bosses (717.9 DPS, 978,066 dmg, six 95–99 parses, 89 avg, 0 deaths) and trash (652.6 DPS, 1,143,270 dmg, +236.3k total ahead of #2 Mega Pìnt)** while matching #1 turret CPM with zero stationary Aimed Shot clips.\n\n**Top Fixes for Next Reset:**\n1. **Keep Trueshot Aura active before Bosses 1, 4 & 7 (+25–35 DPS on F4/F21):** Refresh Trueshot Aura out of combat before Boss 1 (Well), Boss 4 (Tangleclaw), and Boss 7 (Torment), and stay within 45 yd if a second Hunter joins.\n2. **Swap Distilled Wisdom for Natural Aggression + full pre-pot & explosive stack (+70–100 Boss DPS):** Run Flask of Natural Aggression (+2% Crit; or Natural Accuracy only if swapping Hit gear for Crit/Agi/T1) + Juju Might (never Firewater) + Ground Scorpok + Minor Force + Greater Mageblood (+20 MP5).\n3. **Replace all 11 Aimed Shots with Multi-Shot on F37 Torment (+75–85 DPS):** Whenever ≥2 valid targets stand in Multi-Shot arc (Khalith + Arrax, Darlissa + Ravus), spend 100% of 6.0s CDs on Multi-Shot instead of Aimed/Sniper, and never Serpent Sting mind-controlled teammates.\n4. **Pop Rapid Fire + Elune's Light at `00:05–00:10` and stagger Blackhand's Breadth (+40–70 Boss DPS):** Stack Rapid Fire + Elune's Light + Major Frenzy at `00:05–00:10` (unlocking 2nd uses at `03:06–03:18` on 3:25+ fights), stagger shared single-instance Blackhand's Breadth `0:05 → 0:25 → 0:45` with melee, and fire Rapid Fire on major trash packs >3m before a boss.\n5. **Hard-swap onto Khalith's Coiled Gallows cocoons within 0.5s (saves 4 melee, -45s kill):** Immediately swap onto every 11.6k-HP Coiled Gallows cocoon at 41 yd and cleave Multi-Shot off it onto Khalith/Arrax (~+120k raid dmg, lifts parse to ~950+ DPS)."
+      "discord_dm": "**Syntak Arrow — The Barrow Deeps (8/9) Review**\n*Marksmanship Hunter · 717.9 DPS (Avg 89%, Best 99%) · 0 deaths*\n\nYou were the undisputed **#1 damage dealer in the raid on both bosses (717.9 DPS, 978,066 dmg, six 95–99 parses, 89 avg, 0 deaths) and trash (652.6 DPS, 1,143,270 dmg, +236.3k total ahead of #2 Mega Pìnt)** while matching #1 turret CPM with zero stationary Aimed Shot clips.\n\n**Top Fixes for Next Reset:**\n1. **Keep Trueshot Aura active before Bosses 1, 4 & 7 (+25–35 DPS on F4/F21):** Refresh Trueshot Aura out of combat before Boss 1 (Well), Boss 4 (Tangleclaw), and Boss 7 (Torment), and stay within 45 yd if a second Hunter joins.\n2. **Swap Distilled Wisdom for Natural Aggression + full pre-pot & explosive stack (+70–100 Boss DPS):** Run Flask of Natural Aggression (+2% Crit; or Natural Accuracy only if swapping Hit gear for Crit/Agi/T1) + Juju Might (never Firewater) + Ground Scorpok + Minor Force + Greater Mageblood (+20 MP5).\n3. **Replace all 11 Aimed Shots with Multi-Shot on F37 Torment (+75–85 DPS):** Whenever ≥2 valid targets stand in Multi-Shot arc (Khalith + Arrax, Darlissa + Ravus), spend 100% of 6.0s CDs on Multi-Shot instead of Aimed/Sniper, and never Serpent Sting mind-controlled teammates.\n4. **Pop Rapid Fire + Elune's Light at `00:05–00:10` and stagger Blackhand's Breadth (+40–70 Boss DPS):** Stack Rapid Fire + Elune's Light + Major Frenzy at `00:05–00:10` (unlocking 2nd uses at `03:06–03:18` on 3:25+ fights), stagger shared single-instance Blackhand's Breadth `0:05 → 0:25 → 0:45` with melee, and fire Rapid Fire on major trash packs >3m before a boss.\n5. **Hard-swap onto Khalith's Coiled Gallows cocoons within 0.5s (saves 4 melee, -45s kill):** Immediately swap onto every 11.6k-HP Coiled Gallows cocoon at 41 yd and cleave Multi-Shot off it onto Khalith/Arrax (~+120k raid dmg, lifts parse to ~950+ DPS).",
+      "missing_enchants": [
+        {
+          "slot": "Shoulder",
+          "item": "Bone Golem Shoulders",
+          "itemId": 18686,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Mega Pìnt",
@@ -189,7 +199,41 @@
       "report": "mega-pint",
       "headline": "Vindicated on 0-SnD (except Well!), caught on 3.74 Shank CPM, 5 half-wasted Preps, 3 parried Ruptures, Hit Flask (0% miss) & bare boots.",
       "tips_count": 10,
-      "discord_dm": "**Mega Pìnt — The Barrow Deeps (8/9) Review**\n*Subtlety Rogue · 701.4 DPS (Avg 61%, Best 85%) · 1 deaths*\n\nVindicated by the Classic+ Forever Wiki for 0 Slice and Dice on standard bosses (Use Slice and Dice = false), you still finished **#2 Raid Boss DPS (701.4 DPS, 955,686 dmg, #1 raid on Del'lynar [85], plus 85 Torment, 83 Tangleclaw, 80 Amethrax)** while missing Battle Shout on 3 bosses and Windfury on F4 Well.\n\n**Top Fixes for Next Reset:**\n1. **Tighten Shank (3.74 → 5.8 CPM) and Death Mark (3.57 → 5.5 CPM) & cut mid-fight Eviscerates (+90–140 Boss DPS):** Keep 0 SnD on the other 7 bosses, press Shank on CD at ≤3 CP / ≤80 Energy, use Eviscerate strictly at ≤6.0s TTD, and spend 4 surplus finishers on Slice and Dice on F4 Well only.\n2. **Script the 2.0s Death Mark → 3.0s Shank → 5.0s Rupture opener & pool ≥90 Energy for Eureka! (+35–55 Boss DPS):** Open behind the boss `-2s Premed → 0.0s Garrote (20E w/ Poised) → 1.0s Hemo (5 CP, +40% bleed amp) → 2.0s 5-CP DM + Frenzy → 3.0s Shank → Hemo → 5.0s Rupture → 12.0s DM #2`, and pool to ≥90 Energy (105 Gnome cap) before pressing Eureka!.\n3. **Stop attacking from the front arc (63 parries/blocks & 3 parried Ruptures) (+15–25 Boss DPS):** Strafe strictly behind the rear hitbox seam before every Ghostly Strike, Rupture, or Death Mark—especially after tank repositions.\n4. **Eliminate Rupture clipping, <6.0s unexploded Death Marks & early Ghostly Strikes (+35–55 Boss DPS):** Refresh Rupture only after expiry, hold Hemo at Garrote <6s (<75 E) so Ghostly Strike lands at Garrote ≤4s, and press Eviscerate instead of DM whenever ≤6.0s remain."
+      "discord_dm": "**Mega Pìnt — The Barrow Deeps (8/9) Review**\n*Subtlety Rogue · 701.4 DPS (Avg 61%, Best 85%) · 1 deaths*\n\nVindicated by the Classic+ Forever Wiki for 0 Slice and Dice on standard bosses (Use Slice and Dice = false), you still finished **#2 Raid Boss DPS (701.4 DPS, 955,686 dmg, #1 raid on Del'lynar [85], plus 85 Torment, 83 Tangleclaw, 80 Amethrax)** while missing Battle Shout on 3 bosses and Windfury on F4 Well.\n\n**Top Fixes for Next Reset:**\n1. **Tighten Shank (3.74 → 5.8 CPM) and Death Mark (3.57 → 5.5 CPM) & cut mid-fight Eviscerates (+90–140 Boss DPS):** Keep 0 SnD on the other 7 bosses, press Shank on CD at ≤3 CP / ≤80 Energy, use Eviscerate strictly at ≤6.0s TTD, and spend 4 surplus finishers on Slice and Dice on F4 Well only.\n2. **Script the 2.0s Death Mark → 3.0s Shank → 5.0s Rupture opener & pool ≥90 Energy for Eureka! (+35–55 Boss DPS):** Open behind the boss `-2s Premed → 0.0s Garrote (20E w/ Poised) → 1.0s Hemo (5 CP, +40% bleed amp) → 2.0s 5-CP DM + Frenzy → 3.0s Shank → Hemo → 5.0s Rupture → 12.0s DM #2`, and pool to ≥90 Energy (105 Gnome cap) before pressing Eureka!.\n3. **Stop attacking from the front arc (63 parries/blocks & 3 parried Ruptures) (+15–25 Boss DPS):** Strafe strictly behind the rear hitbox seam before every Ghostly Strike, Rupture, or Death Mark—especially after tank repositions.\n4. **Eliminate Rupture clipping, <6.0s unexploded Death Marks & early Ghostly Strikes (+35–55 Boss DPS):** Refresh Rupture only after expiry, hold Hemo at Garrote <6s (<75 E) so Ghostly Strike lands at Garrote ≤4s, and press Eviscerate instead of DM whenever ≤6.0s remain.",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Mask of the Unforgiven",
+          "itemId": 13404,
+          "current": "Bare (unenchanted)",
+          "rec": "Lesser Arcanum of Voracity (+8 Agility)",
+          "manualKey": "arcanum_voracity_agi"
+        },
+        {
+          "slot": "Legs",
+          "item": "Devilsaur Leggings",
+          "itemId": 15062,
+          "current": "Tank Armor Kit (wrong slot kit)",
+          "rec": "Lesser Arcanum of Voracity (+8 Agility)",
+          "manualKey": "arcanum_voracity_agi"
+        },
+        {
+          "slot": "Feet",
+          "item": "Mongoose Boots",
+          "itemId": 18506,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Boots - Greater Agility (+7 Agi)",
+          "recipeSpellId": 20023
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Grimstitch Spaulders",
+          "itemId": 280876,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Mass Totems",
@@ -221,7 +265,41 @@
       "report": "mass-totems",
       "headline": "Two 99s (#1 raid twice), yet 1:07 late totems & a 26-dmg LB crit into 99%-DR Sonya; swap Crusader->+65 SP, keep Crit Stone, drop DMC:M.",
       "tips_count": 10,
-      "discord_dm": "**Mass Totems — The Barrow Deeps (8/9) Review**\n*Enhancement Shaman · 666.1 DPS (Avg 76%, Best 99%) · 1 deaths*\n\nYou proved Enhancement Shaman is Barrow Deeps' #3 overall DPS spec—finishing **#3 Raid Boss DPS (666.1 DPS, 907,561 dmg, 76 avg parse)** with **two 99 parses and two #1 raid finishes** (including a 99 on Amethrax with 0% Battle Shout, 0% Trueshot, and 0% Paladin auras) plus 5/5 Khalith Poison Cleansing.\n\n**Top Fixes for Next Reset:**\n1. **Stage totems & fresh Lightning Shield pre-pull (`-5s` to `-1s`) and snap totems via Totemic Call (+40–70 Boss DPS):** Refresh Lightning Shield at `-5s` and drop totems pre-pull via Call of the Elements (or staggered `-4s WF → -3s Mana Spring → -2s SoE → -1s Magma`).\n2. **Close the Shock (-22.1%), Stormstrike (-32.1%) & Fire Nova (-17.7%) CPM gap and stop self-clipping (+60–100 Boss DPS):** Never clip Flame Shock (<21.0s) or Magma (<40.0s), press Stormstrike (8.0s CD) and Earth Shock (5.4s CD) on CD, and hold Fire Nova/Magma around Del'lynar's 10.2s Inexorable Advance immunity (`00:47.64–00:57.85`, `01:49.69–01:59.95`—34 immune Magma ticks + 4 immune Novas).\n3. **Retire DMC: Maelstrom on movement bosses & stagger shared Blackhand's Breadth (+35–60 DPS on F26/F34/F41):** Lock Heart of Wyrmthalak (85.6% Top-20, 18.6–22.4 DPS = ~4× DMC) + Blackhand's Breadth (60.6% Top-20) on movement fights (save DMC strictly for Well/Umbrinoth), stagger shared BHB `0:05 → 0:25 → 0:45`, and chase Chained Essence, Gnomish Battle Chicken, or Wild God's Favor."
+      "discord_dm": "**Mass Totems — The Barrow Deeps (8/9) Review**\n*Enhancement Shaman · 666.1 DPS (Avg 76%, Best 99%) · 1 deaths*\n\nYou proved Enhancement Shaman is Barrow Deeps' #3 overall DPS spec—finishing **#3 Raid Boss DPS (666.1 DPS, 907,561 dmg, 76 avg parse)** with **two 99 parses and two #1 raid finishes** (including a 99 on Amethrax with 0% Battle Shout, 0% Trueshot, and 0% Paladin auras) plus 5/5 Khalith Poison Cleansing.\n\n**Top Fixes for Next Reset:**\n1. **Stage totems & fresh Lightning Shield pre-pull (`-5s` to `-1s`) and snap totems via Totemic Call (+40–70 Boss DPS):** Refresh Lightning Shield at `-5s` and drop totems pre-pull via Call of the Elements (or staggered `-4s WF → -3s Mana Spring → -2s SoE → -1s Magma`).\n2. **Close the Shock (-22.1%), Stormstrike (-32.1%) & Fire Nova (-17.7%) CPM gap and stop self-clipping (+60–100 Boss DPS):** Never clip Flame Shock (<21.0s) or Magma (<40.0s), press Stormstrike (8.0s CD) and Earth Shock (5.4s CD) on CD, and hold Fire Nova/Magma around Del'lynar's 10.2s Inexorable Advance immunity (`00:47.64–00:57.85`, `01:49.69–01:59.95`—34 immune Magma ticks + 4 immune Novas).\n3. **Retire DMC: Maelstrom on movement bosses & stagger shared Blackhand's Breadth (+35–60 DPS on F26/F34/F41):** Lock Heart of Wyrmthalak (85.6% Top-20, 18.6–22.4 DPS = ~4× DMC) + Blackhand's Breadth (60.6% Top-20) on movement fights (save DMC strictly for Well/Umbrinoth), stagger shared BHB `0:05 → 0:25 → 0:45`, and chase Chained Essence, Gnomish Battle Chicken, or Wild God's Favor.",
+      "missing_enchants": [
+        {
+          "slot": "Weapon",
+          "item": "Wyr'raendor, the Rotcleaver",
+          "itemId": 278217,
+          "current": "Crusader (upgrade to +65 SP)",
+          "rec": "Enchant 2H Weapon - Spellblasting (+65 SP)",
+          "recipeSpellId": 1219580
+        },
+        {
+          "slot": "Neck",
+          "item": "Nacreous Shell Necklace",
+          "itemId": 22403,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Necklace - Strength (+5 Str)",
+          "recipeSpellId": 1249019
+        },
+        {
+          "slot": "Chest",
+          "item": "Ogre Forged Hauberk",
+          "itemId": 18530,
+          "current": "Intellect +6 (upgrade)",
+          "rec": "Enchant Chest - Greater Stats (+4 All Stats)",
+          "recipeSpellId": 20025
+        },
+        {
+          "slot": "Feet",
+          "item": "Spiritcaller Treads",
+          "itemId": 278947,
+          "current": "Agility +7 (swap to +8% Speed)",
+          "rec": "Enchant Boots - Speed (+8% Run Speed)",
+          "recipeSpellId": 1328948
+        }
+      ]
     },
     {
       "name": "Vro Vro",
@@ -253,7 +331,53 @@
       "report": "vro-vro",
       "headline": "99 on Tangleclaw w/ 0% Battle Shout, then hoarded Death Wish to 2:34 (101s lost + 6 pots), 0 Rends w/ 3/3 Imp Rend & 54s blind on Sonya.",
       "tips_count": 10,
-      "discord_dm": "**Vro Vro — The Barrow Deeps (8/9) Review**\n*Fury Warrior · 647.8 DPS (Avg 77%, Best 99%) · 1 deaths*\n\nYou finished **#4 Raid Boss DPS (647.8 DPS, 882,552 dmg, 77 avg parse), #3 Trash DPS (552.0 DPS, 967,066 dmg), and #1 in Raid Interrupts (10/25 = 40.0%)**, capped by a **99 parse on Elder Tangleclaw (1,023.1 DPS, #1 raid by +150.6)** and **95s on Del'lynar and Torment**—all with 0% Battle Shout.\n\n**Top Fixes for Next Reset:**\n1. **Stop hoarding CDs: double-pot Mighty Rage (`00:05` + `02:05`), follow the Recklessness anti-overlap & stagger BHB (+60–110 Boss DPS + 35k Trash):** Pop Mighty Rage #1 at `00:05` (≤30 Rage) for 2 pots on every 2:08+ boss, pop DW #1 at `00:05` on >3:05 bosses (like F41 Sonya `00:05.46` + `03:32.54`) or cleanly at t−30s (`t−35s BHB → t−30s DW + Elune → t−20s MR #2 → t−15s Reck` for zero crit overlap!), stagger shared BHB `0:05 → 0:25 → 0:45 → 1:05`, and burn DW on trash >3:15 from the next boss.\n2. **Own 3:00 raid-wide Battle Shout at 100% uptime (+35–60 Personal / +180–280 Raid DPS):** Cast Battle Shout at `-3.0s` pre-pull alongside Bloodrage (covers every <3:00 boss with 0 combat GCDs), refresh once at ≤10s left on >3:00 fights, grab Rank 7 (+139 AP), and pitch in 1 Demo Shout when tanks miss it (0% on F4/F10/F34).\n3. **Respec `17/34/0` → `18/33/0` (Spearing Strike + 2/2 Imp Berserker Rage) & weave critting Rend (+25–45 Boss DPS):** Move 2 pts `Enrage 5→3` into `1/1 Spearing Strike` + `2/2 Imp Berserker Rage`, and stance-dance Battle (≤35 Rage, BT/WW ≥1.5s) for Overpower, Spearing Strike, and ST Rend (drop Rend on 2+ targets & <20% Execute)."
+      "discord_dm": "**Vro Vro — The Barrow Deeps (8/9) Review**\n*Fury Warrior · 647.8 DPS (Avg 77%, Best 99%) · 1 deaths*\n\nYou finished **#4 Raid Boss DPS (647.8 DPS, 882,552 dmg, 77 avg parse), #3 Trash DPS (552.0 DPS, 967,066 dmg), and #1 in Raid Interrupts (10/25 = 40.0%)**, capped by a **99 parse on Elder Tangleclaw (1,023.1 DPS, #1 raid by +150.6)** and **95s on Del'lynar and Torment**—all with 0% Battle Shout.\n\n**Top Fixes for Next Reset:**\n1. **Stop hoarding CDs: double-pot Mighty Rage (`00:05` + `02:05`), follow the Recklessness anti-overlap & stagger BHB (+60–110 Boss DPS + 35k Trash):** Pop Mighty Rage #1 at `00:05` (≤30 Rage) for 2 pots on every 2:08+ boss, pop DW #1 at `00:05` on >3:05 bosses (like F41 Sonya `00:05.46` + `03:32.54`) or cleanly at t−30s (`t−35s BHB → t−30s DW + Elune → t−20s MR #2 → t−15s Reck` for zero crit overlap!), stagger shared BHB `0:05 → 0:25 → 0:45 → 1:05`, and burn DW on trash >3:15 from the next boss.\n2. **Own 3:00 raid-wide Battle Shout at 100% uptime (+35–60 Personal / +180–280 Raid DPS):** Cast Battle Shout at `-3.0s` pre-pull alongside Bloodrage (covers every <3:00 boss with 0 combat GCDs), refresh once at ≤10s left on >3:00 fights, grab Rank 7 (+139 AP), and pitch in 1 Demo Shout when tanks miss it (0% on F4/F10/F34).\n3. **Respec `17/34/0` → `18/33/0` (Spearing Strike + 2/2 Imp Berserker Rage) & weave critting Rend (+25–45 Boss DPS):** Move 2 pts `Enrage 5→3` into `1/1 Spearing Strike` + `2/2 Imp Berserker Rage`, and stance-dance Battle (≤35 Rage, BT/WW ≥1.5s) for Overpower, Spearing Strike, and ST Rend (drop Rend on 2+ targets & <20% Execute).",
+      "missing_enchants": [
+        {
+          "slot": "Head",
+          "item": "Helm of Glory",
+          "itemId": 280899,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Rapidity (+1% Haste)",
+          "manualKey": "arcanum_rapidity"
+        },
+        {
+          "slot": "Neck",
+          "item": "Imperial Jewel",
+          "itemId": 11933,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Necklace - Strength (+5 Str)",
+          "recipeSpellId": 1249019
+        },
+        {
+          "slot": "Legs",
+          "item": "Legplates",
+          "current": "+10 AP Kit (upgrade to Rapidity)",
+          "rec": "Arcanum of Rapidity (+1% Haste)",
+          "manualKey": "arcanum_rapidity"
+        },
+        {
+          "slot": "Chest",
+          "item": "Chestplate",
+          "current": "All Stats +3 (upgrade to +4)",
+          "rec": "Enchant Chest - Greater Stats (+4 All Stats)",
+          "recipeSpellId": 20025
+        },
+        {
+          "slot": "Feet",
+          "item": "Boots",
+          "current": "Agility +7 (upgrade to +8% Speed)",
+          "rec": "Enchant Boots - Speed (+8% Run Speed)",
+          "recipeSpellId": 1328948
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Shoulders",
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Claude Pal",
@@ -285,7 +409,17 @@
       "report": "claude-pal",
       "headline": "Three 95 parses on dry bags & #2 Trash DPS; 4–15s SoR camping fired 0%-crit JoR, 81s sightseeing on Sonya, and 1 aura cast all night.",
       "tips_count": 10,
-      "discord_dm": "**Claude Pal — The Barrow Deeps (8/9) Review**\n*Retribution Paladin · 603.3 DPS (Avg 79%, Best 95%) · 1 deaths*\n\nYou posted **three 95 boss parses (Tangleclaw, Del'lynar, Torment) plus a 90 on Amethrax** at ilvl 61—hitting 95s without combat potions or Firewater—while finishing **#2 overall Trash Damage (967.6k, ahead of Fury, Enh, and Rogue)** with Meta-exact 12/8/31 Unsealed Wrath and zero downranked spells.\n\n**Top Fixes for Next Reset:**\n1. **Enforce the 3:1 Unsealed Wrath Echo-twist and dodge bugged JoR (+60–90 Boss DPS):** Pool 3 Echo of Command stacks, obey `$judgement_outlasts_the_swap` (Judge JoC first if ready before swing + 1.5s GCD), tap SoR for strictly 1 white swing, and snap back to SoC.\n2. **Reclaim 81.01s of darkness uptime on F41 Sonya (+190–220 DPS → 730+ DPS):** Tank Sonya 3 yd from an Effigy pillar for 1-step Mark of the Raven LoS (`2.5s` of 3.0s cast) and use Pursuit of Justice (+15%) plus a 1.5s cancel-bubble to stay swinging in darkness.\n3. **Lock Retribution Aura on yourself after every pull and death (+25+ DPS & raid mitigation):** Keep party-only Retribution Aura permanently active in the tank/melee group (re-toggle post-death) while Eg Bert flexes Devotion or raid-wide Frost, Shadow, and Fire Res Auras.\n4. **Stay behind stationary bosses to erase front-arc parries (+75 DPS on Well → 92+ parse):** Enter behind Well, Amethrax, and Sonya before Swing #1 lands so zero white swings, Seal procs, or Echo stacks get parried.\n5. **Cancel Divine Shield in 1.5s on Chillhowl and actually press it on Khalith (saves F10 death & +40+ DPS):** Bind `/cancelaura Divine Shield` + `/cast Divine Shield` for 1.0–1.5s immunes, pre-step on Khalith's 1.0s Fixate cast bar (bubbling immediately if targeted), keep Cleansing past Wave 1 (`0:23.53–0:27.87`), and put BoP/Freedom/LoH on live raid binds."
+      "discord_dm": "**Claude Pal — The Barrow Deeps (8/9) Review**\n*Retribution Paladin · 603.3 DPS (Avg 79%, Best 95%) · 1 deaths*\n\nYou posted **three 95 boss parses (Tangleclaw, Del'lynar, Torment) plus a 90 on Amethrax** at ilvl 61—hitting 95s without combat potions or Firewater—while finishing **#2 overall Trash Damage (967.6k, ahead of Fury, Enh, and Rogue)** with Meta-exact 12/8/31 Unsealed Wrath and zero downranked spells.\n\n**Top Fixes for Next Reset:**\n1. **Enforce the 3:1 Unsealed Wrath Echo-twist and dodge bugged JoR (+60–90 Boss DPS):** Pool 3 Echo of Command stacks, obey `$judgement_outlasts_the_swap` (Judge JoC first if ready before swing + 1.5s GCD), tap SoR for strictly 1 white swing, and snap back to SoC.\n2. **Reclaim 81.01s of darkness uptime on F41 Sonya (+190–220 DPS → 730+ DPS):** Tank Sonya 3 yd from an Effigy pillar for 1-step Mark of the Raven LoS (`2.5s` of 3.0s cast) and use Pursuit of Justice (+15%) plus a 1.5s cancel-bubble to stay swinging in darkness.\n3. **Lock Retribution Aura on yourself after every pull and death (+25+ DPS & raid mitigation):** Keep party-only Retribution Aura permanently active in the tank/melee group (re-toggle post-death) while Eg Bert flexes Devotion or raid-wide Frost, Shadow, and Fire Res Auras.\n4. **Stay behind stationary bosses to erase front-arc parries (+75 DPS on Well → 92+ parse):** Enter behind Well, Amethrax, and Sonya before Swing #1 lands so zero white swings, Seal procs, or Echo stacks get parried.\n5. **Cancel Divine Shield in 1.5s on Chillhowl and actually press it on Khalith (saves F10 death & +40+ DPS):** Bind `/cancelaura Divine Shield` + `/cast Divine Shield` for 1.0–1.5s immunes, pre-step on Khalith's 1.0s Fixate cast bar (bubbling immediately if targeted), keep Cleansing past Wave 1 (`0:23.53–0:27.87`), and put BoP/Freedom/LoH on live raid binds.",
+      "missing_enchants": [
+        {
+          "slot": "Shoulder",
+          "item": "Soulforge Spaulders",
+          "itemId": 226969,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Dis Enchanting",
@@ -317,7 +451,89 @@
       "report": "dis-enchanting",
       "headline": "35/11/5 & 95.9% active, yet clipped 71.5% of Wracks, wore 0/10 enchants + ilvl 32 gloves, and cast 0 Imp Demonic Sacrifices.",
       "tips_count": 10,
-      "discord_dm": "**Dis Enchanting — The Barrow Deeps (8/9) Review**\n*Affliction Warlock · 468.3 DPS (Avg 24%, Best 55%) · 1 deaths*\n\nYou nailed the 99.4%-meta 35/11/5 Affliction respec, led the raid in boss activity (95.86%, 98.96% on Sonya) with 97.3% Curse of the Elements uptime, zero mid-fight hard-cast Shadow Bolts, zero boss Drain Souls, and 36 clutch Felhunter trash purges/kicks.\n\n**Top Fixes for Next Reset:**\n1. **Let 6.0s Wrack channels finish instead of clipping 71.5% early (+64–150+ Boss DPS & -25 Life Taps):** Bind `/cast [nochanneling:Wrack] Wrack`, pop items strictly between channels, and follow `aff_wrack.apl.json`'s `interruptIf` (clip only after ≥2 ticks when Corruption or Bane of Agony drops—never for Siphon Life, Shadow Trance, or Life Tap).\n2. **Press Demonic Sacrifice on your IMP—NOT Succubus—plus indoor Doomguard (+60–155 Boss DPS):** Remember Classic+ Forever flipped 2004 demons—sacrifice **Imp** for Burning Shadow (+15% Shadow, 2 hr; Succubus gives Fire) on all zero-utility bosses, keep Felhunter strictly for F20 Blackmaw and F27–F40 Vor'danaar trash, and drop indoor Doomguard on Chillhowl/Sonya (save outdoor Inferno for Hyjal).\n3. **Enchant all 10/10 bare slots and dual-stack Wizard Oil + Major Spellstone (+160–166 Shadow SP & +2% Haste):** Enchant Soul Harvester +65 SP, dual-stack **Wizard Oil** (`temp=2627`, +24 SP) + **Major Spellstone** (`temp=8061`, +21 Shadow SP/+2% Haste; Major Firestone on Tangleclaw Hellfire), and enchant all 9 armor/jewelry slots before next pull.\n4. **Replace ilvl 32–52 gear anchors and patch 0% gear Spell Hit (24 boss resists!):** Upgrade to Felcloth Gloves, Burial Shawl, Don Mauricio's, Robe of the Void, 2pc T1 (+1% Hit skip 5pc), Royal Seal (70.6% Top-20), and Wild God's Blessing (50% Beasts)."
+      "discord_dm": "**Dis Enchanting — The Barrow Deeps (8/9) Review**\n*Affliction Warlock · 468.3 DPS (Avg 24%, Best 55%) · 1 deaths*\n\nYou nailed the 99.4%-meta 35/11/5 Affliction respec, led the raid in boss activity (95.86%, 98.96% on Sonya) with 97.3% Curse of the Elements uptime, zero mid-fight hard-cast Shadow Bolts, zero boss Drain Souls, and 36 clutch Felhunter trash purges/kicks.\n\n**Top Fixes for Next Reset:**\n1. **Let 6.0s Wrack channels finish instead of clipping 71.5% early (+64–150+ Boss DPS & -25 Life Taps):** Bind `/cast [nochanneling:Wrack] Wrack`, pop items strictly between channels, and follow `aff_wrack.apl.json`'s `interruptIf` (clip only after ≥2 ticks when Corruption or Bane of Agony drops—never for Siphon Life, Shadow Trance, or Life Tap).\n2. **Press Demonic Sacrifice on your IMP—NOT Succubus—plus indoor Doomguard (+60–155 Boss DPS):** Remember Classic+ Forever flipped 2004 demons—sacrifice **Imp** for Burning Shadow (+15% Shadow, 2 hr; Succubus gives Fire) on all zero-utility bosses, keep Felhunter strictly for F20 Blackmaw and F27–F40 Vor'danaar trash, and drop indoor Doomguard on Chillhowl/Sonya (save outdoor Inferno for Hyjal).\n3. **Enchant all 10/10 bare slots and dual-stack Wizard Oil + Major Spellstone (+160–166 Shadow SP & +2% Haste):** Enchant Soul Harvester +65 SP, dual-stack **Wizard Oil** (`temp=2627`, +24 SP) + **Major Spellstone** (`temp=8061`, +21 Shadow SP/+2% Haste; Major Firestone on Tangleclaw Hellfire), and enchant all 9 armor/jewelry slots before next pull.\n4. **Replace ilvl 32–52 gear anchors and patch 0% gear Spell Hit (24 boss resists!):** Upgrade to Felcloth Gloves, Burial Shawl, Don Mauricio's, Robe of the Void, 2pc T1 (+1% Hit skip 5pc), Royal Seal (70.6% Top-20), and Wild God's Blessing (50% Beasts).",
+      "missing_enchants": [
+        {
+          "slot": "Weapon",
+          "item": "Soul Harvester",
+          "itemId": 20536,
+          "current": "Bare (0 perm enchant)",
+          "rec": "Enchant 2H Weapon - Spellblasting (+65 SP)",
+          "recipeSpellId": 1219580
+        },
+        {
+          "slot": "Head",
+          "item": "Tempestwing Circlet",
+          "itemId": 278280,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Focus (+8 SP)",
+          "manualKey": "arcanum_focus"
+        },
+        {
+          "slot": "Neck",
+          "item": "Nacreous Shell Necklace",
+          "itemId": 22403,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Necklace - Spell Power (+6 SP)",
+          "recipeSpellId": 1249057
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Berylline Pads",
+          "itemId": 4197,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Chest",
+          "item": "Robes of Servitude",
+          "itemId": 20530,
+          "current": "Bare (unenchanted)",
+          "rec": "Mystic Rugged Armor Kit (+6 SP, +40 Armor)",
+          "buyItemId": 252487
+        },
+        {
+          "slot": "Wrist",
+          "item": "Magister's Bindings",
+          "itemId": 16683,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Bracer - Greater Spellpower (+16 SP)",
+          "recipeSpellId": 1220624
+        },
+        {
+          "slot": "Hands",
+          "item": "Dreadmist Wraps",
+          "itemId": 16705,
+          "current": "Bare (unenchanted)",
+          "rec": "Mystic Rugged Armor Kit (+6 SP, +40 Armor)",
+          "buyItemId": 252487
+        },
+        {
+          "slot": "Legs",
+          "item": "Dreadmist Leggings",
+          "itemId": 16699,
+          "current": "Bare (unenchanted)",
+          "rec": "Arcanum of Focus (+8 SP)",
+          "manualKey": "arcanum_focus"
+        },
+        {
+          "slot": "Feet",
+          "item": "Kayser's Boots of Precision",
+          "itemId": 22231,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Boots - Speed (+8% Run Speed)",
+          "recipeSpellId": 1328948
+        },
+        {
+          "slot": "Back",
+          "item": "Archivist Cape",
+          "itemId": 13386,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        }
+      ]
     },
     {
       "name": "Dingyy Il",
@@ -349,7 +565,33 @@
       "report": "dingyy-il",
       "headline": "Five 88-99s & #1 trash tank; cut 608 zero-dmg Sunders to triple Shield Block, press Reckless Swings (2 casts!) & solo-tank 9/9.",
       "tips_count": 10,
-      "discord_dm": "**Dingyy Il — The Barrow Deeps (8/9) Review**\n*Protection Warrior · 343.7 DPS (Avg 76%, Best 99%) · 1 deaths*\n\nYou posted **five 88–99 boss parses (99 Well, 97 Amethrax, 96 Del'lynar, 93 Tangleclaw, 88 Sonya)**, led tanks across 34 trash pulls (375.2 DPS, 90.21% active), and executed a textbook decoupled `Shield Wall → Berserker Stance → Recklessness → 8× 100%-crit Execute` finisher on Well of Sorrow.\n\n**Top Fixes for Next Reset:**\n1. **Slash Sunder spam (608 casts → 5–7 CPM) and triple Shield Block (+120–180 DPS & 0 Crits/Crushes):** Refresh 5-stack Sunder only at ≤10s (5–7 CPM), push Rage-neutral Shield Block to 7+ boss / 6+ trash CPM (blocks ranged Shoot Glaive & Poisoned Knife !), and double Revenge (2 Rage) from 3.2→7.5+ CPM.\n2. **Stance-weave `<20%` Execute on ALL 8 bosses—not just half (+120–230 DPS per boss):** Pair decoupled 4m Shield Wall / Last Stand / Stoneshield at 18–20% HP, dump Rage ≤40, swap to Battle or Berserker (w/ Recklessness), drink Mighty Rage Potion, and spam Execute.\n3. **Press 15s-CD Reckless Swings and 15m-CD Retaliation (+70–96 DPS + nonstop Rage):** Keybind Reckless Swings beside Shield Slam (or respec 4/15/32), and run the APL pre-pull `-4s Battle → -1.5s Retaliation → -1s Def` on Well, Tangleclaw, Torment, and Umbrinoth.\n4. **Lock in the `-6s` Battle Shout + early Demo Shout / Thunder Clap opener (+raid survival & threat):** Run `-6s Bloodrage → -5s Battle Shout` pre-pull (100% coverage on 7/8 bosses!), open `Shield Slam → Revenge → TC → Demo` in GCDs 1–4, and refresh TC/Demo at ≤6s remaining.\n5. **Prevent the F27 140-HP death and keybind ACA Damage Sigmoid (0 deaths & +450 free eHP):** Lock ACA in Slot 1 from Pull #1, press Damage Sigmoid every boss and trash emergency, pause 10s post-Chillhowl for healer res, and never hardcast 1.0s grenades <60% HP (sets Dodge/Parry/Block to 0%)."
+      "discord_dm": "**Dingyy Il — The Barrow Deeps (8/9) Review**\n*Protection Warrior · 343.7 DPS (Avg 76%, Best 99%) · 1 deaths*\n\nYou posted **five 88–99 boss parses (99 Well, 97 Amethrax, 96 Del'lynar, 93 Tangleclaw, 88 Sonya)**, led tanks across 34 trash pulls (375.2 DPS, 90.21% active), and executed a textbook decoupled `Shield Wall → Berserker Stance → Recklessness → 8× 100%-crit Execute` finisher on Well of Sorrow.\n\n**Top Fixes for Next Reset:**\n1. **Slash Sunder spam (608 casts → 5–7 CPM) and triple Shield Block (+120–180 DPS & 0 Crits/Crushes):** Refresh 5-stack Sunder only at ≤10s (5–7 CPM), push Rage-neutral Shield Block to 7+ boss / 6+ trash CPM (blocks ranged Shoot Glaive & Poisoned Knife !), and double Revenge (2 Rage) from 3.2→7.5+ CPM.\n2. **Stance-weave `<20%` Execute on ALL 8 bosses—not just half (+120–230 DPS per boss):** Pair decoupled 4m Shield Wall / Last Stand / Stoneshield at 18–20% HP, dump Rage ≤40, swap to Battle or Berserker (w/ Recklessness), drink Mighty Rage Potion, and spam Execute.\n3. **Press 15s-CD Reckless Swings and 15m-CD Retaliation (+70–96 DPS + nonstop Rage):** Keybind Reckless Swings beside Shield Slam (or respec 4/15/32), and run the APL pre-pull `-4s Battle → -1.5s Retaliation → -1s Def` on Well, Tangleclaw, Torment, and Umbrinoth.\n4. **Lock in the `-6s` Battle Shout + early Demo Shout / Thunder Clap opener (+raid survival & threat):** Run `-6s Bloodrage → -5s Battle Shout` pre-pull (100% coverage on 7/8 bosses!), open `Shield Slam → Revenge → TC → Demo` in GCDs 1–4, and refresh TC/Demo at ≤6s remaining.\n5. **Prevent the F27 140-HP death and keybind ACA Damage Sigmoid (0 deaths & +450 free eHP):** Lock ACA in Slot 1 from Pull #1, press Damage Sigmoid every boss and trash emergency, pause 10s post-Chillhowl for healer res, and never hardcast 1.0s grenades <60% HP (sets Dodge/Parry/Block to 0%).",
+      "missing_enchants": [
+        {
+          "slot": "Off-Hand",
+          "item": "The Immovable Object",
+          "itemId": 19321,
+          "current": "Stamina +9 (swap to Spike)",
+          "rec": "Thorium Shield Spike",
+          "buyItemId": 12645
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Thundercrest Pauldrons",
+          "itemId": 278297,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Feet",
+          "item": "Sabatons of Glory",
+          "itemId": 280900,
+          "current": "Minor Speed (verify +8% Speed)",
+          "rec": "Enchant Boots - Speed (+8% Run Speed)",
+          "recipeSpellId": 1328948
+        }
+      ]
     },
     {
       "name": "Eg Bert",
@@ -381,7 +623,41 @@
       "report": "eg-bert",
       "headline": "91s on Amethrax/Torment & 19 Khalith Cleanses; died w/ 0-mana LoH ready, 18 Sonya Seals, 4 bare slots (2 crits) & 4/8 blank trinkets.",
       "tips_count": 10,
-      "discord_dm": "**Eg Bert — The Barrow Deeps (8/9) Review**\n*Protection Paladin · 282.4 DPS (Avg 76%, Best 91%) · 1 deaths*\n\nYou posted a **76 overall Boss DPS parse (282.4 DPS, twin 91s on Amethrax & Torment)**, carried 19 raid Cleanses while solo-tanking Broodweaver Arrax, and already run the #1 `0/35/16` Shieldsworn build with post-nerf Wizard Oil and Wild Leather Armor Kits.\n\n**Top Fixes for Next Reset:**\n1. **Enchant all 4 bare slots to seal the 440 Defense crit-immunity cap (0 boss crits):** Apply Deflection (+5 Def) to Horn of Ve'han, Lesser Arcane Amalgamation (+150 HP) or Arcanum of Focus (+8 SP) to Head, Phase-1 Chromatic Mantle (+5 All Res) to Shoulders, Superior Defense (+70 Armor) or Greater Resistance to Cloak, and add 1 more Justice Prot piece for T1 2pc (+7 Def).\n2. **Never die OOM on F10 Khalith with 0-mana Lay on Hands and 20-mana Holy Strike ready (prevents 4-death wipe cascade):** Keep 20-mana Holy Strike (restores 4% / ~200+ max mana!) on 6s CD, carry Major Mana Potions + Cat 1153 Dark/Demonic Runes + Greater Stoneshield, and bind Lay on Hands plus `/cast Divine Shield` + `/cancelaura Divine Shield` for <25% tank busters.\n3. **Fix late Swift Judgement openers and never starve Chillhowl of Judgement of Wisdom (+15–30 DPS & healer mana):** Follow `default.apl.siml` (`0:00 Boss Judgement → Combat Seal → 0:00.3 Swift Judgement → Holy Strike → Consecration`) and lock JoW onto every boss inside `0:08` before touching adds.\n4. **Stop double-tapping Forever's persistent 30s Seals (+9 GCDs & ~1,800 mana saved on F41):** Trust that Judgement never consumes Seals in Forever and only refresh your active Seal as its 30s timer expires or for a planned Taunt."
+      "discord_dm": "**Eg Bert — The Barrow Deeps (8/9) Review**\n*Protection Paladin · 282.4 DPS (Avg 76%, Best 91%) · 1 deaths*\n\nYou posted a **76 overall Boss DPS parse (282.4 DPS, twin 91s on Amethrax & Torment)**, carried 19 raid Cleanses while solo-tanking Broodweaver Arrax, and already run the #1 `0/35/16` Shieldsworn build with post-nerf Wizard Oil and Wild Leather Armor Kits.\n\n**Top Fixes for Next Reset:**\n1. **Enchant all 4 bare slots to seal the 440 Defense crit-immunity cap (0 boss crits):** Apply Deflection (+5 Def) to Horn of Ve'han, Lesser Arcane Amalgamation (+150 HP) or Arcanum of Focus (+8 SP) to Head, Phase-1 Chromatic Mantle (+5 All Res) to Shoulders, Superior Defense (+70 Armor) or Greater Resistance to Cloak, and add 1 more Justice Prot piece for T1 2pc (+7 Def).\n2. **Never die OOM on F10 Khalith with 0-mana Lay on Hands and 20-mana Holy Strike ready (prevents 4-death wipe cascade):** Keep 20-mana Holy Strike (restores 4% / ~200+ max mana!) on 6s CD, carry Major Mana Potions + Cat 1153 Dark/Demonic Runes + Greater Stoneshield, and bind Lay on Hands plus `/cast Divine Shield` + `/cancelaura Divine Shield` for <25% tank busters.\n3. **Fix late Swift Judgement openers and never starve Chillhowl of Judgement of Wisdom (+15–30 DPS & healer mana):** Follow `default.apl.siml` (`0:00 Boss Judgement → Combat Seal → 0:00.3 Swift Judgement → Holy Strike → Consecration`) and lock JoW onto every boss inside `0:08` before touching adds.\n4. **Stop double-tapping Forever's persistent 30s Seals (+9 GCDs & ~1,800 mana saved on F41):** Trust that Judgement never consumes Seals in Forever and only refresh your active Seal as its 30s timer expires or for a planned Taunt.",
+      "missing_enchants": [
+        {
+          "slot": "Neck",
+          "item": "Horn of Ve'han",
+          "itemId": 275736,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Necklace - Deflection (+5 Def)",
+          "recipeSpellId": 1249060
+        },
+        {
+          "slot": "Head",
+          "item": "Foreman's Head Protector",
+          "itemId": 22223,
+          "current": "Bare (unenchanted)",
+          "rec": "Lesser Arcanum of Constitution (+100 HP)",
+          "manualKey": "arcanum_constitution"
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Stockade Pauldrons",
+          "itemId": 14552,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Back",
+          "item": "Arcanoweave Cloak",
+          "itemId": 272411,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        }
+      ]
     },
     {
       "name": "Jet Lagg",
@@ -413,7 +689,49 @@
       "report": "jet-lagg",
       "headline": "#1 healer 8/8 bosses (96 Sonya), yet 0% FF on 3 (-202 Raid DPS), 88% Regrowth R7 HoT loss, 9.9s Blizzard tan, & 0 Barkskins/Rebirths.",
       "tips_count": 10,
-      "discord_dm": "**Jet Lagg — The Barrow Deeps (8/9) Review**\n*Restoration Druid · 750.8 HPS (Avg 79%, Best 96%) · 2 deaths*\n\nYou anchored **#1 effective healing on all 8 bosses (750.8 HPS, 53.25% share, 96 Sonya, 93 Tangleclaw, 91 Chillhowl)** and all 34 trash pulls (50.53%), went 7-for-7 on Curse of Doom, and brought the exact #1 Serenity Field + Blue Dragon hardware.\n\n**Top Fixes for Next Reset:**\n1. **Lock Faerie Fire R4 into Pull GCD #1 on every boss (+~202 Raid DPS / ~274.7k boss damage):** Cast Faerie Fire R4 at `0:01` every pull, verify no resist at 0% hit (F34 `2:04.90` resisted → `2:06.37`), and refresh every `38s`.\n2. **Stop casting Regrowth R7 onto tanks already wearing Regrowth R9 (recovers 87.5–100% deleted HoT ticks):** Never mix Regrowth ranks on tanks—spot-heal active-R9 tanks with Healing Touch R7 (75% coef) / R8 (100%) / R10 (0% OH on F10/F26/F41), and save Regrowth R6 (305 mana, 95% coef) or R7 strictly for non-R9 targets.\n3. **Move out of Chillhowl Blizzard and bind Barkskin (0 casts all raid → prevents both boss deaths):** Sidestep ground AoE immediately after tick 1 and press 1m-CD Barkskin for pushback-free self-Regrowths and physical emergencies.\n4. **Press Rebirth on boss deaths and don't freeze on tank busters (prevents F10 9-death collapse):** Fire Regrowth R9 on tank busters immediately and combo `Barkskin → Rebirth` (`2.0s`, pushback-proof) the moment a tank or top melee drops (battle-rez expires if combat ends unaccepted).\n5. **Skip late Tangleclaw Innervate so it is live for Chillhowl, and never overlap Read Leyline (fixes F26 OOM):** Skip Innervate on Tangleclaw (or use `<1:10`), stack Innervate with Serenity / Insight / Blue Dragon, and keep Read Leyline (Energized) strictly staggered since Innervate cancels/blocks it."
+      "discord_dm": "**Jet Lagg — The Barrow Deeps (8/9) Review**\n*Restoration Druid · 750.8 HPS (Avg 79%, Best 96%) · 2 deaths*\n\nYou anchored **#1 effective healing on all 8 bosses (750.8 HPS, 53.25% share, 96 Sonya, 93 Tangleclaw, 91 Chillhowl)** and all 34 trash pulls (50.53%), went 7-for-7 on Curse of Doom, and brought the exact #1 Serenity Field + Blue Dragon hardware.\n\n**Top Fixes for Next Reset:**\n1. **Lock Faerie Fire R4 into Pull GCD #1 on every boss (+~202 Raid DPS / ~274.7k boss damage):** Cast Faerie Fire R4 at `0:01` every pull, verify no resist at 0% hit (F34 `2:04.90` resisted → `2:06.37`), and refresh every `38s`.\n2. **Stop casting Regrowth R7 onto tanks already wearing Regrowth R9 (recovers 87.5–100% deleted HoT ticks):** Never mix Regrowth ranks on tanks—spot-heal active-R9 tanks with Healing Touch R7 (75% coef) / R8 (100%) / R10 (0% OH on F10/F26/F41), and save Regrowth R6 (305 mana, 95% coef) or R7 strictly for non-R9 targets.\n3. **Move out of Chillhowl Blizzard and bind Barkskin (0 casts all raid → prevents both boss deaths):** Sidestep ground AoE immediately after tick 1 and press 1m-CD Barkskin for pushback-free self-Regrowths and physical emergencies.\n4. **Press Rebirth on boss deaths and don't freeze on tank busters (prevents F10 9-death collapse):** Fire Regrowth R9 on tank busters immediately and combo `Barkskin → Rebirth` (`2.0s`, pushback-proof) the moment a tank or top melee drops (battle-rez expires if combat ends unaccepted).\n5. **Skip late Tangleclaw Innervate so it is live for Chillhowl, and never overlap Read Leyline (fixes F26 OOM):** Skip Innervate on Tangleclaw (or use `<1:10`), stack Innervate with Serenity / Insight / Blue Dragon, and keep Read Leyline (Energized) strictly staggered since Innervate cancels/blocks it.",
+      "missing_enchants": [
+        {
+          "slot": "Feet",
+          "item": "Footpads of the Sisterhood",
+          "itemId": 278943,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Boots - Speed (+8% Run Speed)",
+          "recipeSpellId": 1328948
+        },
+        {
+          "slot": "Legs",
+          "item": "Moonwoven Leggings",
+          "itemId": 278945,
+          "current": "Bare (unenchanted)",
+          "rec": "Lesser Arcanum of Voracity (+8 Spirit)",
+          "manualKey": "arcanum_voracity_spi"
+        },
+        {
+          "slot": "Head",
+          "item": "Bad Hat",
+          "itemId": 260212,
+          "current": "Bare (unenchanted)",
+          "rec": "Lesser Arcanum of Voracity (+8 Spirit)",
+          "manualKey": "arcanum_voracity_spi"
+        },
+        {
+          "slot": "Back",
+          "item": "Soulwoven Drape",
+          "itemId": 276072,
+          "current": "Bare (unenchanted)",
+          "rec": "Enchant Cloak - Greater Resistance (+5 All)",
+          "recipeSpellId": 20014
+        },
+        {
+          "slot": "Shoulder",
+          "item": "Wildheart Spaulders",
+          "itemId": 16718,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        }
+      ]
     },
     {
       "name": "Maes Tro",
@@ -445,7 +763,31 @@
       "report": "maes-tro",
       "headline": "87 Chillhowl & 100% pre-pull Prayers; trade 45%-OH Renews for 20/31/0 Soul Warding shields, fix 0/153 dispels, and heal before buffing F27.",
       "tips_count": 10,
-      "discord_dm": "**Maes Tro — The Barrow Deeps (8/9) Review**\n*Holy Priest · 596.3 HPS (Avg 56%, Best 87%) · 3 deaths*\n\nYou posted a **clutch 87 parse on Chillhowl (695.8 HPS, 7.55% PoM overheal)** solo-anchoring the finish after Jet Lagg froze, maintained 100% pre-pull raid Prayers across all 8 bosses, and already run Phase-1 BiS Lesser Mana Oil + Serenity Field + Cavernous Royal Seal.\n\n**Top Fixes for Next Reset:**\n1. **Respec `17/34/0` → `20/31/0` (Soul Warding + Imp PW:S 3/3) and replace 35% of Renews with 150-mana shields (+120–180 Boss HPS):** Drop Inner Focus for Imp PW:S 3/3 + Soul Warding (keeping Mental Agility 3/3), trim Litany (5%/10%) to 1/2, and pre-shield bursts before Druid HoTs tick.\n2. **Pre-cast Prayer of Mending at `-3s` and close `18–38.5s` cooldown gaps (+40–70 Boss HPS):** Pre-cast PoM R3 on the MT at `-3s` every pull, fire it on CD (5.0–5.8 CPM), and bounce stranded charges with 26-mana Lesser Heal R1.\n3. **Never chain-cast 3 raid Prayers mid-pull while the tank is bleeding out (saves F27 MT death):** Stabilize tanks first (`PW:S → PoM → FH` or 0-mana Divine Grace) and save ~8,000-mana raid Prayers for out-of-combat.\n4. **On F34 Del'lynar, self-shield or self-Divine Grace below 40% HP and heal strictly via raid frames (beats 29-HP lethal overkill):** Press self-PW:S or 0-mana Divine Grace the instant you dip <40%, step out of puddles, keep Phalanx/Rumsey active (+15 HP/Stam!), and heal strictly through raid frames.\n5. **On F10 Khalith, press Fade when a tank dies, stop wasting Inner Focus on PW:S, and triage healers in Angel Form (prevents 3 deaths):** Tank dies → instant `Fade` + `self-PW:S`, pair any Inner Focus strictly with PoH R4, and triage healers/tanks first in Spirit of Redemption."
+      "discord_dm": "**Maes Tro — The Barrow Deeps (8/9) Review**\n*Holy Priest · 596.3 HPS (Avg 56%, Best 87%) · 3 deaths*\n\nYou posted a **clutch 87 parse on Chillhowl (695.8 HPS, 7.55% PoM overheal)** solo-anchoring the finish after Jet Lagg froze, maintained 100% pre-pull raid Prayers across all 8 bosses, and already run Phase-1 BiS Lesser Mana Oil + Serenity Field + Cavernous Royal Seal.\n\n**Top Fixes for Next Reset:**\n1. **Respec `17/34/0` → `20/31/0` (Soul Warding + Imp PW:S 3/3) and replace 35% of Renews with 150-mana shields (+120–180 Boss HPS):** Drop Inner Focus for Imp PW:S 3/3 + Soul Warding (keeping Mental Agility 3/3), trim Litany (5%/10%) to 1/2, and pre-shield bursts before Druid HoTs tick.\n2. **Pre-cast Prayer of Mending at `-3s` and close `18–38.5s` cooldown gaps (+40–70 Boss HPS):** Pre-cast PoM R3 on the MT at `-3s` every pull, fire it on CD (5.0–5.8 CPM), and bounce stranded charges with 26-mana Lesser Heal R1.\n3. **Never chain-cast 3 raid Prayers mid-pull while the tank is bleeding out (saves F27 MT death):** Stabilize tanks first (`PW:S → PoM → FH` or 0-mana Divine Grace) and save ~8,000-mana raid Prayers for out-of-combat.\n4. **On F34 Del'lynar, self-shield or self-Divine Grace below 40% HP and heal strictly via raid frames (beats 29-HP lethal overkill):** Press self-PW:S or 0-mana Divine Grace the instant you dip <40%, step out of puddles, keep Phalanx/Rumsey active (+15 HP/Stam!), and heal strictly through raid frames.\n5. **On F10 Khalith, press Fade when a tank dies, stop wasting Inner Focus on PW:S, and triage healers in Angel Form (prevents 3 deaths):** Tank dies → instant `Fade` + `self-PW:S`, pair any Inner Focus strictly with PoH R4, and triage healers/tanks first in Spirit of Redemption.",
+      "missing_enchants": [
+        {
+          "slot": "Shoulder",
+          "item": "Virtuous Mantle",
+          "itemId": 226952,
+          "current": "Bare (unenchanted)",
+          "rec": "Chromatic / Nature Mantle of the Dawn (+5 Resist)",
+          "manualKey": "shoulder_ad_resist"
+        },
+        {
+          "slot": "Weapon",
+          "item": "1H Healing Upgrade Target",
+          "current": "Staff (+100 Heal) -> 1H Insight",
+          "rec": "Enchant Weapon - Insight (Healer Mana/SP Proc)",
+          "recipeSpellId": 1248757
+        },
+        {
+          "slot": "Off-Hand",
+          "item": "Off-Hand Upgrade Target",
+          "current": "Pair w/ 1H Insight",
+          "rec": "Enchant Off-Hand - Wisdom (+6 Int, +5 Spi)",
+          "recipeSpellId": 1219579
+        }
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 # MuppetAnalysis — Classic+ Forever LLM Wiki Catalog (`index.md`)
 
 > **Read this file FIRST before any raid analysis, spec question, or weekly update.**
-> Compiled from **Patch 1.60.1 Wowhead Forever Class Guides (`200` pages)** + **`wowsims/forever` (`3fd7059`, `52` APLs & Go sim engine)** + **Live WCL Top-20 Meta (`12,257` parses across all `28` specs × `22` bosses + `78` `#1` deep-dives)**.
+> Compiled for **Alliance (`<Muppets>`)** from **Patch 1.60.1 Wowhead Forever Class Guides (`200` pages)** + **Method.gg Forever Raid Guides (`23` bosses)** + **`wowsims/forever` (`3fd7059`, `52` APLs & Go sim engine)** + **Live WCL Top-200 Meta (`74,120` parses + `180` deep-dives)**.
 > Governance & workflows: [`SCHEMA.md`](./SCHEMA.md) · Audit trail: [`log.md`](./log.md) · Sim APL Repo: [`apls/README.md`](./apls/README.md)
 
 ---
@@ -9,18 +9,20 @@
 ## 1. Global Mechanics & Server Engine
 | Page | Summary |
 | :--- | :--- |
-| [`mechanics/forever-global-mechanics.md`](./mechanics/forever-global-mechanics.md) | Authoritative Classic+ Forever engine rules (ratings, combat table, armor, Spell Piercing), all 10 custom racials, raid buff/debuff matrix, and WCL quirks. |
-| [`mechanics/consumables-and-enchants.md`](./mechanics/consumables-and-enchants.md) | Complete Classic+ Forever flasks, elixirs, Well Fed foods, potions, explosives, dual-slot weapon imbues, and permanent enchants encyclopedia with verified IDs. |
+| [`mechanics/forever-global-mechanics.md`](./mechanics/forever-global-mechanics.md) | Authoritative Classic+ Forever engine rules (ratings, combat table, armor, Spell Piercing), Alliance custom racials, raid buff/debuff matrix, Natural Flasks, and WCL quirks. |
+| [`mechanics/consumables-and-enchants.md`](./mechanics/consumables-and-enchants.md) | 180-log live-verified Classic+ Forever flasks (incl. Hyjal/Barrow Natural Flasks), elixirs, Well Fed foods, potions, explosives, weapon oils/stones, and permanent enchants encyclopedia. |
 
-## 2. Raid Boss Meta, Speedrun Routes & Top-20 Tips/Tricks
+## 2. Raid Boss Meta, Speedrun Routes & Method.gg Mechanics
 | Page | Summary |
 | :--- | :--- |
-| [`bosses/hyjal-summit.md`](./bosses/hyjal-summit.md) | Zone 3002 Hyjal Summit (20-Man, 13 Bosses) Top-20 spec meta, creature-type trinket swaps, speedrun routing (Normal vs Pre-Clear), and boss mechanics guide. |
-| [`bosses/barrow-deeps.md`](./bosses/barrow-deeps.md) | Zone 3003 Barrow Deeps (10m, 9 bosses) encyclopedia: Top-10 speedrun routing/skips, 28-spec dominance, all 9 bosses' mechanics, death traps & Top-20 swaps. |
+| [`bosses/hyjal-summit.md`](./bosses/hyjal-summit.md) | Zone 3002 Hyjal Summit (20-Man, 13 Bosses) Top-20 spec meta, Method.gg rotation-impacting buffs/debuffs, creature-type trinket swaps, and speedrun routing. |
+| [`bosses/barrow-deeps.md`](./bosses/barrow-deeps.md) | Zone 3003 Barrow Deeps (10-Man, 9 Bosses) encyclopedia: Method.gg buffs/debuffs & rotation windows, Top-10 speedrun routing/skips, 28-spec dominance & swaps. |
+| [`bosses/onyxia.md`](./bosses/onyxia.md) | Onyxia's Lair (40-Man, Dragonkin) Alliance boss brain: Method.gg P1/P2/P3 buffs, debuffs, threat resets, Fear Ward/Tremor setups, and Forever loot/consumable rules. |
 
-## 3. Weekly Live Top-20 Meta Snapshots
+## 3. Weekly Live Meta & Top-200 Outlier Intelligence
 | Page | Summary |
 | :--- | :--- |
+| [`meta/2026-12-31-top200-outliers-and-live-audit.md`](./meta/2026-12-31-top200-outliers-and-live-audit.md) | 74,120-row Top-200 long-kill & low-iLvl outlier forensics across all 17 `<Muppets>` specs + 180-log live consumable reality audit (Natural Flasks, oils, explosives). |
 | [`meta/2026-12-30-weekly-meta.md`](./meta/2026-12-30-weekly-meta.md) | 2026-12-30 Top-20 meta across 12,257 Hyjal & Barrow parses + 78 #1 deep-dives: 28-spec rankings, class winners, trinkets, patch shifts & roster plan. |
 
 ## 4. Spec Brains (All 28 Classic+ Forever Specs)
@@ -58,4 +60,5 @@
 ## 5. Simulator APL Repository & Immutable Raw Sources
 - **Synced Simulator APLs (`52` files):** [`apls/README.md`](./apls/README.md) — exact `.apl.json`, `.apl.siml`, and SIML rotations mirrored from `github.com/wowsims/forever` (`scripts/sync_apls.py`).
 - **Immutable Wowhead Guide Snapshots (`31` files):** `raw/wowhead/` — Patch 1.60.1 raw text snapshots for all 28 specs + Forever Racials + Hunter Pets + Shaman Tank.
+- **Immutable Method.gg Raid Guide Snapshots (`4` files):** `raw/method/` — All 23 published Forever raid boss guides (`13` Hyjal Summit, `9` Barrow Deeps, `1` Onyxia's Lair).
 - **Immutable Weekly Top-20 Meta Snapshots:** [`raw/weekly-meta/2026-12-30-zone3002-hyjal-top20.json`](./raw/weekly-meta/2026-12-30-zone3002-hyjal-top20.json) · [`raw/weekly-meta/2026-12-30-zone3003-barrow-top20.json`](./raw/weekly-meta/2026-12-30-zone3003-barrow-top20.json).

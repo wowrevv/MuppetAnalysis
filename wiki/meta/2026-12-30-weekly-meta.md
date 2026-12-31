@@ -1,9 +1,22 @@
+---
+title: Weekly Classic+ Forever Top-20 Meta Report (2026-12-30) — Alliance Edition
+pillar: meta
+faction: Alliance
+snapshot_date: 2026-12-30
+last_updated: 2026-12-31
+sources:
+  - wiki/raw/weekly-meta/2026-12-30-zone3002-hyjal-top20.json
+  - wiki/raw/weekly-meta/2026-12-30-zone3003-barrow-top20.json
+  - wiki/meta/2026-12-31-top200-outliers-and-live-audit.md
+  - wiki/mechanics/consumables-and-enchants.md
+---
+
 # Weekly Classic+ Forever Top-20 Meta Report — 2026-12-30
 
-> **Snapshot Date:** `2026-12-30` · **Patch:** Classic+ Forever `1.60.1+` (Phase 1)  
+> **Snapshot Date:** `2026-12-30` *(Alliance `<Muppets>` Audit & Live-Log Consumable Sync: `2026-12-31`)* · **Patch:** Classic+ Forever `1.60.1+` (Phase 1)  
 > **Dataset Scope:** **12,257 Top-20 parses** (`7,280` across 13 bosses in [Hyjal Summit (Zone 3002, 20-Man)](../bosses/hyjal-summit.md) + `4,977` across 9 bosses in [The Barrow Deeps (Zone 3003, 10-Man)](../bosses/barrow-deeps.md)) + **78 Rank `#1` Deep-Dive Audits** across all **28 specs**  
 > **Immutable Raw Sources:** [`2026-12-30-zone3002-hyjal-top20.json`](../raw/weekly-meta/2026-12-30-zone3002-hyjal-top20.json) · [`2026-12-30-zone3003-barrow-top20.json`](../raw/weekly-meta/2026-12-30-zone3003-barrow-top20.json) · [Synced Wowsims Forever APLs](../apls/README.md)  
-> **Global Reference Pillars:** [Forever Global Mechanics](../mechanics/forever-global-mechanics.md) · [Consumables & Enchants Reference](../mechanics/consumables-and-enchants.md)
+> **Companion Meta & Global Pillars:** [2026-12-31 Top-200 Outliers & 180-Log Live Audit](./2026-12-31-top200-outliers-and-live-audit.md) · [Forever Global Mechanics](../mechanics/forever-global-mechanics.md) · [Consumables & Enchants Reference](../mechanics/consumables-and-enchants.md)
 
 ---
 
@@ -141,20 +154,19 @@ All averages below are computed directly across the **13 bosses of Hyjal Summit 
 
 ## 3. Cross-Class Top-20 Trinket & Gear Meta Leaders (All 12,257 Parses)
 
-### 3A. Server-Wide Top 10 Most-Equipped Trinkets (All 28 Specs, `n = 12,257`)
+### 3A. Server-Wide Top Alliance-Usable Trinkets (All 28 Specs, `n = 12,257`)
 
-| Overall Rank | Trinket | Item ID | Total Equips | % of All 12,257 Parses | Primary Role(s) |
+| Rank | Trinket | Item ID | Total Equips | % of All 12,257 Parses | Primary Role(s) |
 | :-: | :--- | :---: | :---: | :---: | :--- |
 | **1** | **Heart of Wyrmthalak** | `[item=22321]` | **`3,695`** | **`30.1%`** | Physical DPS (`69.1%`) · Tanks (`27.3%`) |
 | **2** | **Weakness Analyzer** | `[item=272438]` | **`2,624`** | **`21.4%`** | Caster DPS (`66.2%`) |
 | **3** | **Blackhand's Breadth** | `[item=13965]` | **`2,510`** | **`20.5%`** | Physical DPS (`47.0%`) · Tanks (`18.2%`) |
 | **4** | **Serenity Field** | `[item=272439]` | **`1,598`** | **`13.0%`** | Healers (`73.1%` — highest role lock in game!) |
-| **5** | **Jewel of the Guard Captain** *(H)* | `[item=270225]` | **`1,126`** | **`9.2%`** | Caster DPS (`33.8%` Hyjal) · Prot Pal · Healers |
-| **6** | **Eye of the Beast** | `[item=13968]` | **`1,017`** | **`8.3%`** | Caster DPS (`24.7%`, `32.7%` Barrow) |
-| **7** | **Adaptive Combat Assistant** | `[item=272437]` | **`972`** | **`7.9%`** | Tanks (`62.7%`) · Physical DPS (`3.0%`) |
-| **8** | **Darkmoon Card: Maelstrom** | `[item=19289]` | **`926`** | **`7.6%`** | Physical DPS (`18.3%`, fast DW/Enh/Sub) |
-| **9** | **Cleansed Vilebranch Icon** *(A)* | `[item=270276]` | **`889`** | **`7.3%`** | Caster DPS (`27.7%` Hyjal) · Healers |
-| **10** | **Draconic Infused Emblem** | `[item=22268]` | **`735`** | **`6.0%`** | Caster DPS (`18.1%`, Arcane/Frost burst king) |
+| **5** | **Eye of the Beast** | `[item=13968]` | **`1,017`** | **`8.3%`** | Caster DPS (`24.7%`, `32.7%` Barrow) |
+| **6** | **Adaptive Combat Assistant** | `[item=272437]` | **`972`** | **`7.9%`** | Tanks (`62.7%`) · Physical DPS (`3.0%`) |
+| **7** | **Darkmoon Card: Maelstrom** | `[item=19289]` | **`926`** | **`7.6%`** | Physical DPS (`18.3%`, fast DW/Enh/Sub) |
+| **8** | **Cleansed Vilebranch Icon** *(Alliance Hinterlands)* | `[item=270276]` | **`889`** | **`7.3%`** *(slot `16.4%`)* | Caster DPS (`61.5%` Hyjal Forest-slot share) · Prot Pal · Healers |
+| **9** | **Draconic Infused Emblem** | `[item=22268]` | **`735`** | **`6.0%`** | Caster DPS (`18.1%`, Arcane/Frost burst king) |
 
 ### 3B. Role-by-Role Top-20 Trinket Leaders (Hyjal 20m vs. Barrow Deeps 10m)
 
@@ -166,12 +178,11 @@ All averages below are computed directly across the **13 bosses of Hyjal Summit 
 | **2** | **Blackhand's Breadth** `[item=13965]` | **`2,268` (`47.0%`)** | `1,288` (`45.0%`) | `980` (`49.8%`) | **`116 / 242`** | `2%` Crit + shared 20s enemy debuff `[sp=1318944]` — **must stagger in 20-man**! |
 | **3** | **Darkmoon Card: Maelstrom** `[item=19289]` | `883` (`18.3%`) | `451` (`15.8%`) | `432` (`22.0%`) | `47 / 242` | Strongest on fast DW/Windfury procs (Fury, Rogue, DW SV, Enh AoE). |
 | **4** | **Hand of Justice** `[item=11815]` | `487` (`10.1%`) | `250` (`8.7%`) | `237` (`12.0%`) | `16 / 242` | Budget/ST fallback when Forest & Undead bonuses are inactive. |
-| **5** | **Rune of the Guard Captain** `[item=19120]` *(H)* | `417` (`8.6%`) | **`354` (`12.4%`)** | `63` (`3.2%`) | `17 / 242` | **Forest/Grassland 3× bonus in Hyjal** (combined H+A Forest pair = **`24.9%` Hyjal vs. `5.9%` Barrow**!). |
-| **6** | **Cleansed Vilebranch Medallion** `[item=270275]` *(A)* | `411` (`8.5%`) | **`358` (`12.5%`)** | `53` (`2.7%`) | `28 / 242` | Alliance mirror of `Rune of the Guard Captain`; massive `#1` share in Hyjal! |
-| **7** | **Royal Seal of Eldre'Thalas** `[item=18465]` | `397` (`8.2%`) | `269` (`9.4%`) | `128` (`6.5%`) | `27 / 242` | Rogue class trinket (+Demon/endurance swaps on *Sonya* / *Umbrinoth*). |
-| **8** | **Seal of the Dawn** `[item=13209]` | `347` (`7.2%`) | **`342` (`12.0%`)** | `5` (`0.3%`) | `19 / 242` | **Mandatory Hyjal Undead swap:** **`336 / 440` (`76.4%`!)** on *Gharalis* + *Kathris*! |
-| **9** | **Gnomish Battle Chicken** `[item=10725]` | `195` (`4.0%`) | `130` (`4.5%`) | `65` (`3.3%`) | `15 / 242` | Speedrun / parse-party `+5%` melee haste squawk steroid (`Fury`/`Rogue`). |
-| **10** | **Chained Essence of Eranikus** `[item=10455]` | `118` (`2.4%`) | `69` (`2.4%`) | `49` (`2.5%`) | `10 / 242` | High-leverage AoE swap (*Bandalar*, *Council*, *Tangleclaw*, *Umbrinoth*!). |
+| **5** | **Cleansed Vilebranch Medallion** `[item=270275]` | `411` (`8.5%`) | **`358` (`12.5%`)** | `53` (`2.7%`) | `28 / 242` | **Alliance Forest/Grassland 3× bonus in Hyjal** (server-wide Forest-slot share = **`24.9%` Hyjal vs. `5.9%` Barrow**); massive `#1` share in Hyjal! |
+| **6** | **Royal Seal of Eldre'Thalas** `[item=18465]` | `397` (`8.2%`) | `269` (`9.4%`) | `128` (`6.5%`) | `27 / 242` | Rogue class trinket (+Demon/endurance swaps on *Sonya* / *Umbrinoth*). |
+| **7** | **Seal of the Dawn** `[item=13209]` | `347` (`7.2%`) | **`342` (`12.0%`)** | `5` (`0.3%`) | `19 / 242` | **Mandatory Hyjal Undead swap:** **`336 / 440` (`76.4%`!)** on *Gharalis* + *Kathris*! |
+| **8** | **Gnomish Battle Chicken** `[item=10725]` | `195` (`4.0%`) | `130` (`4.5%`) | `65` (`3.3%`) | `15 / 242` | Speedrun / parse-party `+5%` melee haste squawk steroid (`Fury`/`Rogue`). |
+| **9** | **Chained Essence of Eranikus** `[item=10455]` | `118` (`2.4%`) | `69` (`2.4%`) | `49` (`2.5%`) | `10 / 242` | High-leverage AoE swap (*Bandalar*, *Council*, *Tangleclaw*, *Umbrinoth*!). |
 
 #### Caster DPS (`n = 3,922` parses: `2,340` Hyjal · `1,582` Barrow · `197` `#1` slots)
 
@@ -179,12 +190,11 @@ All averages below are computed directly across the **13 bosses of Hyjal Summit 
 | :-: | :--- | :---: | :---: | :---: | :---: | :--- |
 | **1** | **Weakness Analyzer** `[item=272438]` | **`2,597` (`66.2%`)** | `1,420` (`60.7%`) | **`1,177` (`74.4%`)** | **`132 / 197`** | `#1` Caster trinket (`+5%` crit to periodic DoTs/channels until next direct crit — **don't kill it early with instant Shadow Bolt/Wrath!**). |
 | **2** | **Eye of the Beast** `[item=13968]` | `968` (`24.7%`) | `450` (`19.2%`) | **`518` (`32.7%`)** | `41 / 197` | On-use `+7%` Hit + crit staple, dominant in non-Forest Barrow Deeps. |
-| **3** | **Jewel of the Guard Captain** `[item=270225]` *(H)* | `928` (`23.7%`) | **`790` (`33.8%`)** | `138` (`8.7%`) | **`64 / 197`** | `+8 SP / 0.5% Crit` **tripled to `+24 SP` in Hyjal**! Combined H+A Forest pair = **`61.5%` (`1,438/2,340`) Hyjal vs. `15.9%` (`252/1,582`) Barrow**! |
-| **4** | **Cleansed Vilebranch Icon** `[item=270276]` *(A)* | `762` (`19.4%`) | **`648` (`27.7%`)** | `114` (`7.2%`) | `35 / 197` | Alliance Forest mirror; unequip on non-Forest Barrow bosses! |
-| **5** | **Draconic Infused Emblem** `[item=22268]` | `710` (`18.1%`) | `383` (`16.4%`) | `327` (`20.7%`) | `32 / 197` | `#1` trinket for Arcane Mage (`266/440`) & burst-window casters. |
-| **6** | **Royal Seal of Eldre'Thalas** `[item=18467]` | `554` (`14.1%`) | `210` (`9.0%`) | `344` (`21.7%`) | `22 / 197` | Warlock class trinket (`+SP` & Demon/Barrow workhorse). |
-| **7** | **Rune of the Dawn** `[item=19812]` | `335` (`8.5%`) | **`332` (`14.2%`)** | `3` (`0.2%`) | `18 / 197` | **Mandatory Hyjal Undead swap:** **`316 / 360` (`87.8%`!)** on *Gharalis* + *Kathris*! |
-| **8** | **Prism of Duality** `[item=278304]` | `263` (`6.7%`) | `145` (`6.2%`) | `118` (`7.5%`) | `12 / 197` | Procs deal **3× damage vs. Elves** (*Priestess*, *Ala'ro*, *Council*, *Del'lynar*). |
+| **3** | **Cleansed Vilebranch Icon** `[item=270276]` | `762` (`19.4%`) | **`648` (`27.7%`)** | `114` (`7.2%`) | `35 / 197` | **Alliance Forest/Grassland BiS:** `+8 SP / 0.5% Crit` **tripled to `+24 SP` in Hyjal** (server-wide Forest-slot share = **`61.5%` Hyjal vs. `15.9%` Barrow**); unequip on non-Forest Barrow bosses! |
+| **4** | **Draconic Infused Emblem** `[item=22268]` | `710` (`18.1%`) | `383` (`16.4%`) | `327` (`20.7%`) | `32 / 197` | `#1` trinket for Arcane Mage (`266/440`) & burst-window casters. |
+| **5** | **Royal Seal of Eldre'Thalas** `[item=18467]` | `554` (`14.1%`) | `210` (`9.0%`) | `344` (`21.7%`) | `22 / 197` | Warlock class trinket (`+SP` & Demon/Barrow workhorse). |
+| **6** | **Rune of the Dawn** `[item=19812]` | `335` (`8.5%`) | **`332` (`14.2%`)** | `3` (`0.2%`) | `18 / 197` | **Mandatory Hyjal Undead swap:** **`316 / 360` (`87.8%`!)** on *Gharalis* + *Kathris*! |
+| **7** | **Prism of Duality** `[item=278304]` | `263` (`6.7%`) | `145` (`6.2%`) | `118` (`7.5%`) | `12 / 197` | Procs deal **3× damage vs. Elves** (*Priestess*, *Ala'ro*, *Council*, *Del'lynar*). |
 
 #### Tanks (`n = 1,320` parses: `780` Hyjal · `540` Barrow · `65` `#1` slots) & Healers (`n = 2,187`: `1,300` Hyjal · `887` Barrow · `108` `#1` slots)
 
@@ -204,15 +214,15 @@ All averages below are computed directly across the **13 bosses of Hyjal Summit 
 
 - **Top Rings:** `Don Julio's Band [item=19325]` (`27 / 78` `#1`s — universal melee/tank king), `Channeler's Ring [item=272406]` (`24 / 78` — universal caster/hybrid SP king), `Cutthroat's Signet [item=272408]` (`19 / 78`), `Don Mauricio's Band of Domination [item=22433]` (`11 / 78`), `Fordring's Seal [item=16058]` (`10 / 78`), `Rune Band of Wizardry [item=22339]` (`9 / 78`).
 - **Top Necks & Helms:** `Nacreous Shell Necklace [item=22403]` (`24 / 78` — dominant caster/healer/hybrid neck!), `Mark of Fordring [item=15411]` (`12 / 78`), `Animated Chain Necklace [item=18723]` (`10 / 78`), `Onyxia Tooth Pendant [item=18404]` (`9 / 78`); `Spellweaver's Turban [item=22267]` (`11 / 78`), `Sorcerer's Crown [item=226935]` (`6 / 78`), `Lionheart Helm [item=12640]` (`6 / 78`).
-- **Weapon Enchant & Imbue Laws:** Casters run Forever's 2H **`+65 Spell Power [ench=7662]`** (or `Revelation`) + **`Brilliant Wizard Oil`** (`100%` of `#1` Mage/Warlock/Shadow/Balance); Healers run **`Insight` + `Lesser Mana Oil`**; Physical melee run **`Crusader` + `Elemental Sharpening Stone (+2% Crit)`** (which **stacks with `Windfury Totem` AND Poisons** on Forever!); 2H Weaving Hunters run **`+25 Agility` + `Elemental Sharpening Stone (+2% Crit)`** or `Lesser Mana Oil` + mandatory **`+8% Run Speed [ench=8737]`** boots!
+- **Weapon Enchant, Imbue & Flask Laws (Live-Log Verified across 180 Logs):** Casters run Forever's 2H **`+65 Spell Power [ench=7662]`** (or `Revelation`) + **`Wizard Oil [item=20750]`** (`+24` SP; `60/180` — `100%` of live Mage/Warlock/Shadow/Balance parses; `Brilliant Wizard Oil` and `Brilliant Mana Oil` are locked out of Phase 1 at `0/180` live sightings, and Warlock `Major Spellstone [item=13603]` / `Major Firestone [item=13701]` also show `0/180` in WCL `tempEnchName` even though `wowsims/forever` models a second imbue slot); Healers & MM Hunters run **`Insight` / `+25 Agi` + `Lesser Mana Oil [item=20747]`** (`34/180`); Physical melee run **`Crusader` + `Elemental Sharpening Stone [item=18262]` (`+2%` Crit)** (which **stacks with `Windfury Totem` AND Poisons** on Forever!) plus **`Flask of Natural Aggression [item=274274 / sp=1293741]`** (`+30` Stam + `+2%` ALL Crit in Hyjal/Barrow — `30/180` live logs!) or **`Flask of Natural Accuracy [item=274273 / sp=1293740]`** (`+30` Stam + `+2%` Hit/Spell Hit in Hyjal/Barrow — `6/180` live logs!); 2H Weaving Hunters pair `+25 Agility` with mandatory **`+8% Run Speed [ench=8737]`** boots! See [2026-12-31 Live Consumable Audit](./2026-12-31-top200-outliers-and-live-audit.md) for the full 180-log verification matrix.
 
 ---
 
 ## 4. Top 10 Non-Obvious Tips, Tricks & Live Patch Shifts Discovered This Week
 
 ### 1. Post-Nerf `Shadow Oil` (`10s` ICD) & `Flame Lash` (`SPCoef = 0`) — Know Which Proc Survived
-- **`Shadow Oil [item=3824]` (`Shadow Bolt [sp=350026]`) is DEAD for Enhancement & Physical Melee:** Verified at a **10-second ICD** (`spell_overrides.go`), post-nerf `Shadow Oil` procced only `13` times in a `267.7s` `#1` *Council* Enhancement parse (`18.1 DPS`, `0.69%`) and just `8` times (`3.6 DPS`, `71.4` avg) on `#1` Prot Paladin *Bandalar*. Dropping **`Elemental Sharpening Stone (+2% Crit)`** for `Shadow Oil` on Enhancement crashes `Flurry` uptime (`-15%`) and physical DPS (`-160 DPS` on single target!). **Sole remaining niche:** **Protection Paladins** (`100%` of `#1` deep dives) still use `Shadow Oil` (`17.6–24.4 DPS` via `Seal of Fury`/`SoR` double-procs on `1H` weapons where `+2% Crit` yields less threat than SP-scaled procs).
-- **`Heart of Wyrmthalak [item=22321]` (`Flame Lash [sp=27655]`) STILL Reigns `#1` Post-Nerf:** Even with `SPCoef = 0` (`140` base Fire damage, `1.95 PPM`, `3×` vs. Orcs), `Flame Lash` averaged `154.6–225.1` per hit (`11.8–34.3 DPS` across 20 `#1` deep dives, peaking at `34.3 DPS` on `#1` Fury *Bandalar* and `26.8 DPS` on `#1` Sub *Bandalar*). That keeps it `#1` overall (`69.1%` Physical DPS), **but** it is no longer untouchable: swap it out for `Seal of the Dawn` on Undead (`76.4%`) or `Cleansed Vilebranch Medallion`/`Chained Essence of Eranikus` on niche Hyjal fights!
+- **`Shadow Oil [item=3824]` (`Shadow Bolt [sp=350026]`) is DEAD for Enhancement & Physical Melee:** Verified at a **10-second ICD** (`spell_overrides.go`), post-nerf `Shadow Oil` procced only `13` times in a `267.7s` `#1` *Council* Enhancement parse (`18.1 DPS`, `0.69%`) and just `8` times (`3.6 DPS`, `71.4` avg) on `#1` Prot Paladin *Bandalar*. Dropping **`Elemental Sharpening Stone [item=18262]` (`+2%` Crit)** for `Shadow Oil` on Enhancement crashes `Flurry` uptime (`-15%`) and physical DPS (`-160 DPS` on single target!). **Sole remaining niche:** **Protection Paladins** (`100%` of `#1` deep dives) still use `Shadow Oil` (`17.6–24.4 DPS` via `Seal of Fury`/`SoR` double-procs on `1H` weapons where `+2% Crit` yields less threat than SP-scaled procs).
+- **`Heart of Wyrmthalak [item=22321]` (`Flame Lash [sp=27655]`) STILL Reigns `#1` Post-Nerf:** Even with `SPCoef = 0` (`140` base Fire damage, `1.95 PPM`), `Flame Lash` (`46/180` live logs — strictly the `Heart of Wyrmthalak` trinket proc, **not** an imbue scroll!) averaged `154.6–225.1` per hit (`11.8–34.3 DPS` across 20 `#1` deep dives, peaking at `34.3 DPS` on `#1` Fury *Bandalar* and `26.8 DPS` on `#1` Sub *Bandalar*). That keeps it `#1` overall (`69.1%` Physical DPS), **but** it is no longer untouchable: swap it out for `Seal of the Dawn [item=13209]` on Undead (`76.4%`) or `Cleansed Vilebranch Medallion [item=270275]`/`Chained Essence of Eranikus [item=10455]` on niche Hyjal fights!
 
 ### 2. `Dragonbreath Chili [item=12217 / sp=15851]` Stacks With `Well Fed` & Explodes on `Council of Thorns` (`442.5 DPS`!)
 - On Classic+ Forever, **`Dragonbreath Chili` (aura `[sp=15852]` / damage `[sp=15851]`) stacks simultaneously with stat `Well Fed`** (`25 / 26` Chili-using `#1` deep dives also ran stat `Well Fed`!) — see [Consumables & Enchants](../mechanics/consumables-and-enchants.md).
@@ -278,22 +288,22 @@ Synthesizing this week's 12,257-parse global meta directly against Muppets' **20
 1. **Lock Static Compositions — Kill the `16:00` of Mid-Raid Respec Pauses:** `80.0%` (`+25:27`) of our Hyjal Top-10 gap was pure out-of-combat idle (`41:02` vs. `#10`'s `15:35`), led by **four respec pauses (`16:00`)** and an accidental `3T / 4H` *Council of Thorns* slog (`4:12` vs. `#10`'s `2:31`!). Lock **Hyjal at `2T / 3H / 15 DPS`** permanently (`Dingyy Il` + `Eg Bert`; `Jet Lagg` + `Arabella Ivanovic` + `Orianna Heals` locked full-time Holy — zero Shadow/Guardian mid-raid respecs!). Lock **Barrow Deeps at `1T / 2H / 7 DPS`** (`Dingyy Il` solo-tank `8/9`, flexing `Eg Bert` to Retribution or `0/35/16` Prot specifically for **Umbrinoth**, where `0/35/16` Prot Paladin is the **`#1` Tank in the game (`743.1` / `902.0`)**!).
 2. **Enforce Mandatory Zone Trinket & Consumable Checks Before Pull 1:**
    - **Hyjal Undead Swap (*Gharalis* + *Kathris*):** Every Physical DPS equips **`Seal of the Dawn [item=13209]`** (`76.4%` Top-20) and every Caster equips **`Rune of the Dawn [item=19812]`** (`87.8%` Top-20).
-   - **Hyjal Forest Bonus (All 13 Bosses):** Casters equip **`Jewel of the Guard Captain [270225]` / `Cleansed Vilebranch Icon [270276]`** (`61.5%` Top-20); Physical DPS evaluate **`Rune of the Guard Captain [19120]` / `Cleansed Vilebranch Medallion [270275]`** (`24.9%`); **unequip inside Barrow Deeps!**
-   - **Mandatory `Dragonbreath Chili [item=12217]`:** Every melee DPS and tank pops Chili alongside stat `Well Fed` — especially on *Bandalar* and *Council of Thorns* (`+190–440 DPS` ceiling on Ret/Enh/Prot Pal!).
-   - **Fix Raid Debuff/CD Coordination:** Assign `Lockbron James` / `Dis Enchanting` a permanent **`Curse of Recklessness [sp=11717]` + `Curse of the Elements [sp=1311680]`** split (`0 / 13` bosses had CoR in Hyjal!), and assign a **staggered `Blackhand's Breadth [sp=1318944]` rotation** (`0:00` → `0:20` → `0:40`) so melee/hunters stop deleting each other's 20s debuff (`47.5s` wasted on *Decay* alone!).
+   - **Hyjal Forest Bonus (All 13 Bosses — Alliance Hinterlands Pair):** Casters equip **`Cleansed Vilebranch Icon [item=270276]`** (`61.5%` Top-20 Forest-slot share in Hyjal); Physical DPS evaluate **`Cleansed Vilebranch Medallion [item=270275]`** (`24.9%` Top-20 Forest-slot share in Hyjal); **unequip inside Barrow Deeps!**
+   - **Mandatory `Dragonbreath Chili [item=12217]` & Hyjal/Barrow Natural Flasks:** Every melee DPS and tank pops Chili alongside stat `Well Fed` — especially on *Bandalar* and *Council of Thorns* (`+190–440 DPS` ceiling on Ret/Enh/Prot Pal!) — and physical DPS run **`Flask of Natural Aggression [item=274274 / sp=1293741]`** (`+2%` ALL Crit) or **`Flask of Natural Accuracy [item=274273 / sp=1293740]`** (`+2%` Hit when hit-starved).
+   - **Fix Raid Debuff/CD Coordination:** Keep `100%` **`Curse of the Elements [sp=1311680]`** (covers ALL magic schools including Shadow on Forever!) and `100%` armor-debuff coverage via **`Faerie Fire [sp=9907]`** OR **`Curse of Recklessness [sp=11717]`** (remember: CoR and Faerie Fire do **NOT** stack on Forever — `-505` Armor each — so assign a Warlock CoR backup whenever a Druid misses FF!). Assign a **staggered `Blackhand's Breadth [sp=1318944]` rotation** (`0:00` → `0:20` → `0:40`) so melee/hunters stop deleting each other's 20s debuff (`47.5s` wasted on *Decay* alone!).
 3. **Hyjal Route Choice Next Reset:** Skip optional `F28` dark-forest pulls (*Sunless Atrocity* `127.7k` + *Spectral Mauler* `209.2k` — skipped by 100% of Top-10), cleanly AoE *Underdusk Frenzy* (`48s`, `0` deaths instead of `3:01` swim-death recovery), and cut pre-boss stalls to `25–35s` → immediate **`~58:00–1:01:00` Top-10 Normal Clear**. If the guild votes for a **Top-3 (`<50:00`)** push later in Phase 1, adopt the World `#1/#2` **Gloomlurker-first trash pre-clear circuit**.
 
 ### 5B. High-ROI Roster Spec, Talent & Gear Action Table
 
 | Raider(s) | Current Spec / Build | Meta-Backed Upgrade for Next Reset | Expected Impact |
 | :--- | :--- | :--- | :--- |
-| **Pikz Xo · Mega Pìnt** | [Subtlety Rogue](../classes/rogue-subtlety.md) `12/8/31` | Respec **`13/7/31`** (`2/2 Lethality`, `2/2 Elusiveness`), swap weapon stones to **dual `Elemental Sharpening Stone (+4% Crit)`**, enforce **`Flask of Natural Aggression [sp=1293741]`** (Pikz was `0/13` unflasked; Mega ran redundant Hit Flask!), and add `Dragonbreath Chili` + trash cleave (`Blade Flurry` swap). | `+100–180 Boss DPS` · `+200 Trash DPS` |
+| **Pikz Xo · Mega Pìnt** | [Subtlety Rogue](../classes/rogue-subtlety.md) `12/8/31` | Respec **`13/7/31`** (`2/2 Lethality`, `2/2 Elusiveness`), swap weapon stones to **dual `Elemental Sharpening Stone [item=18262]` (`+4%` Crit)**, enforce **`Flask of Natural Aggression [item=274274 / sp=1293741]`** (Pikz was `0/13` unflasked; Mega ran redundant `Flask of Natural Accuracy [item=274273 / sp=1293740]`!), and add `Dragonbreath Chili [item=12217]` + trash cleave (`Blade Flurry` swap). | `+100–180 Boss DPS` · `+200 Trash DPS` |
 | **Arabella Ivanovic · Maes Tro · Orianna Heals** | [Holy Priest](../classes/priest-holy.md) `17/34/0` & flex | Respec Arabella & Maes Tro **`17/34/0` → `20/31/0` Soul Warding** (`18/22` `#1` Holy parses; unlocks `0s`-CD `150`-mana `PW:S`!) and lock Orianna permanently on **`20/31/0` Holy** (already hit `99`/`96` parses!). | `+120–250 HPS` · Eliminates respec pauses |
 | **Mass Totems** | [Enhancement Shaman](../classes/shaman-enhancement.md) `17/32/2` | **Drop post-nerf `Shadow Oil` immediately** → return to **`Elemental Sharpening Stone (+2% Crit)` + `Crusader`** (ST) / `+65 SP` (AoE), maintain `Dragonbreath Chili` on all 13 bosses (`252 DPS` Council ceiling!), and stop holding 5-stack `Maelstrom Ready! [sp=408501]` (`2.11s` avg hold). | `+100–160 ST DPS` · `#1` Umbrinoth carry |
 | **Syntak Arrow** | [MM Hunter](../classes/hunter-marksmanship.md) `5/41/5` | Keep `5/41/5` for ST consistency (already `95.5` avg!), add **in-combat `Explosive Trap` every 35s Treant wave on Council** (`+200 DPS`), swap off `Barkskin`, replace Mana Pots with `Major Frenzy + Dark Rune`, and test a **`0/19/32` Lone Wolf Survival** off-spec (`#1` on Council `1,602` & Ala'ro `1,239`!). | `95.5` → `98–99+` avg · `+250` Council DPS |
 | **Barn Pew · Doubt Cleanfuse** | [Fire](../classes/mage-fire.md) `17/31/3` · [Arcane](../classes/mage-arcane.md) `32/16/3` | **Barn Pew:** Put **Rank 5 `Blast Wave [sp=13021]`** on bars (`2.4×` dmg over R1!), enchant `Soulrip Staff` with **`+65 SP [ench=7662]`**, adopt `Arcane Blast`/`Missile Barrage` hybrid (`17/31/3` or `15/33/3`), or dual-spec **`32/16/3` Arcane** (`+111.4` Hyjal median!). **Doubt Cleanfuse:** Fix `Rank 2` Fireball bar bug, keep `Mage Armor` `100%`, enchant 6 bare slots, and stop AFKing trash (`347` DPS!). | `+150–250 Boss DPS` each · `+300` Trash DPS |
-| **Vro Vro · Gondor Gondor** | [Fury](../classes/warrior-fury.md) `17/34/0` · [Arms](../classes/warrior-arms.md) `32/18/1` | **Vro Vro:** Respec **`17/34/0` → `18/33/0`** (`88.0%` Top-20; adds `Spearing Strike` + critting `Rend`), swap `Hit Flask` → `Natural Aggression`, farm **`Heart of Wyrmthalak`**, pop `Death Wish` at `0:05`. **Gondor:** Lock `100%` `Battle Shout`, stop Sunder-taxing on Council, and consider `18/33/0` DW Fury (`+99 DPS` Hyjal median!) once 1Hs drop. | `+120–180 Boss DPS` each |
-| **Lockbron James · Dis Enchanting** | [Affliction Warlock](../classes/warlock-affliction.md) `35/11/5` | **Both:** Stop clipping 6-tick `Wrack [sp=1316697]` (`113` / `118` clipped channels!), stop deleting `Weakness Analyzer` with early `Shadow Bolt` crits, and split **CoE + CoR** (`0/13` CoR!). **Dis Enchanting:** Enchant all 10 bare slots (`+65 SP` staff + `Brilliant Wizard Oil` = `+155 SP` in town!) and sacrifice Succubus (`+15%` Shadow) on non-purge bosses. | Lockbron `97+` avg · Dis `468` → `850+ DPS` |
+| **Vro Vro · Gondor Gondor** | [Fury](../classes/warrior-fury.md) `17/34/0` · [Arms](../classes/warrior-arms.md) `32/18/1` | **Vro Vro:** Respec **`17/34/0` → `18/33/0`** (`88.0%` Top-20; adds `Spearing Strike` + critting `Rend`), swap `Flask of Natural Accuracy [item=274273]` → **`Flask of Natural Aggression [item=274274 / sp=1293741]`**, farm **`Heart of Wyrmthalak [item=22321]`**, pop `Death Wish` at `0:05`. **Gondor:** Lock `100%` `Battle Shout`, stop Sunder-taxing on Council, and consider `18/33/0` DW Fury (`+99 DPS` Hyjal median!) once 1Hs drop. | `+120–180 Boss DPS` each |
+| **Lockbron James · Dis Enchanting** | [Affliction Warlock](../classes/warlock-affliction.md) `35/11/5` | **Both:** Stop clipping 6-tick `Wrack [sp=1316697]` (`113` / `118` clipped channels!), stop deleting `Weakness Analyzer [item=272438]` with early `Shadow Bolt` crits, and keep `100%` **`Curse of the Elements [sp=1311680]`** (covers Shadow too!) + backup `Curse of Recklessness [sp=11717]` whenever `Faerie Fire [sp=9907]` drops. **Dis Enchanting:** Enchant all 10 bare slots (`+65 SP [ench=7662]` staff + **`Wizard Oil [item=20750]`** = `+140+ SP` in town!) and sacrifice Succubus (`+15%` Shadow) on non-purge bosses. | Lockbron `97+` avg · Dis `468` → `850+ DPS` |
 | **Claude Pal · Shakin Bacøn** | [Retribution Paladin](../classes/paladin-retribution.md) `12/8/31` | Tight **1-GCD (`1.5–2.3s`) `SoC → SoR` twist** (never camp SoR `4–15s`!), **100% `Dragonbreath Chili` facing Council packs** (`442.5 DPS` `#1` ceiling!), add `Major Spellblasting` + Fire/Arcane elixirs, and enchant bare slots. | `+120–250` Boss/Council DPS |
 | **Archdruid Bam · Miz Xx · Jet Lagg** | [Feral](../classes/druid-feral.md) · [Balance](../classes/druid-balance.md) · [Resto](../classes/druid-restoration.md) | **Bam:** Stay permanently **`9/32/10` / `8/33/10` Feral** (zero `0/41/10` mid-raid respecs — Bear-weave when needed!). **Miz Xx:** Respec to **`5/5 Heart of the Wild [sp=17003]`** (`+62 Int` matching `3/3` `#1`s) and fire `Weakness Analyzer` strictly before DoTs/`Hurricane`. **Jet Lagg:** Maintain `Swiftmend` cadence + re-apply `GotW` immediately after deaths (`93.8` avg → `98+`!). | Eliminates `~10m` raid idle + `+100` DPS/HPS |
 | **Dingyy Il · Eg Bert** | [Prot Warrior](../classes/warrior-protection.md) · [Prot Paladin](../classes/paladin-protection.md) | **Dingyy Il:** Halve `Sunder Armor` spam (`252` Hyjal / `578` Barrow) to triple **`Shield Block`** uptime (`33% → 70%+`) & solo-tank `8/9` Barrow. **Eg Bert:** Keep **`0/35/16`** for *Council* (`#1` Tank `1,457` med!) + **Umbrinoth (`#1` Tank `743` med, `16/20` `0/35/16`)**, replace slow `2.20` sword w/ fast SP/proc 1H + **`Shadow Oil` + `Dragonbreath Chili`**, and test **`23/28/0` Shock-Prot** on pure ST bosses or Ret off-spec in Barrow! | Zero preventable tank deaths · `+150–250` Tank DPS |
@@ -303,7 +313,8 @@ Synthesizing this week's 12,257-parse global meta directly against Muppets' **20
 
 ## Cross-Link Navigation
 
-- **Zone Boss Brains:** [Hyjal Summit (Zone 3002, 20-Man)](../bosses/hyjal-summit.md) · [The Barrow Deeps (Zone 3003, 10-Man)](../bosses/barrow-deeps.md)
+- **Meta Intelligence Reports:** [2026-12-31 Top-200 Outliers & 180-Log Live Consumable Audit](./2026-12-31-top200-outliers-and-live-audit.md)
+- **Zone Boss Brains:** [Hyjal Summit (Zone 3002, 20-Man)](../bosses/hyjal-summit.md) · [The Barrow Deeps (Zone 3003, 10-Man)](../bosses/barrow-deeps.md) · [Onyxia's Lair (40-Man)](../bosses/onyxia.md)
 - **Global Mechanics:** [Classic+ Forever Global Mechanics](../mechanics/forever-global-mechanics.md) · [Consumables, Enchants & Trinket IDs](../mechanics/consumables-and-enchants.md) · [Wowsims Forever APL Index](../apls/README.md)
 - **All 28 Compiled Spec Brains:**
   - **Druid:** [Balance](../classes/druid-balance.md) · [Feral](../classes/druid-feral.md) · [Guardian](../classes/druid-guardian.md) · [Restoration](../classes/druid-restoration.md)

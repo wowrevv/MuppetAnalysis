@@ -22,6 +22,12 @@ WIKI = ROOT / "wiki"
 COMPILED_DIRS = ("classes", "bosses", "mechanics", "meta")
 FORBIDDEN_RE = re.compile(r"(dbm_da|combat[-_ ]?timer|libcync|rotation\s+bot|file:///|/home/\w+)", re.IGNORECASE)
 MYTH_RE = re.compile(r"(moonkin\s+aura\s+(?:never\s+)?overwrit(?:es|ing)\s+melee\s+crit|overwritten\s+by\s+`?moonkin\s+aura`?,?\s+fix)", re.IGNORECASE)
+HORDE_RE = re.compile(
+    r"\b(horde|tauren|trolls?|forsaken|blood\s+fury|berserking|will\s+of\s+the\s+forsaken|wotf|war\s+stomp|"
+    r"hardiness|orgrimmar|thunder\s+bluff|undercity|jewel\s+of\s+the\s+guard\s+captain|"
+    r"rune\s+of\s+the\s+guard\s+captain|270225|19120|high\s+warlord|orcs?)\b",
+    re.IGNORECASE,
+)
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
 
@@ -61,6 +67,10 @@ def main():
         mm = MYTH_RE.search(txt)
         if mm:
             errors.append(f"Vanilla RaidCrit myth regression '{mm.group(0)}' in {rel_fp}")
+        if fp in compiled_pages or fp.name == "index.md":
+            hm = HORDE_RE.search(txt)
+            if hm:
+                errors.append(f"Horde reference '{hm.group(0)}' in Alliance-only {rel_fp}")
 
         # Unbalanced code fences
         fences = len(re.findall(r"^```", txt, re.M))
@@ -102,9 +112,12 @@ def main():
 
     # Check raw snapshots exist
     wh_raw = list((WIKI / "raw" / "wowhead").glob("*.md"))
+    mh_raw = list((WIKI / "raw" / "method").glob("*.md"))
     wm_raw = list((WIKI / "raw" / "weekly-meta").glob("*.json"))
     if len(wh_raw) < 28:
         errors.append(f"Expected >=28 immutable Wowhead snapshots under wiki/raw/wowhead/, found {len(wh_raw)}")
+    if len(mh_raw) < 4:
+        errors.append(f"Expected >=4 immutable Method.gg snapshots under wiki/raw/method/, found {len(mh_raw)}")
     if len(wm_raw) < 2:
         errors.append(f"Expected >=2 weekly Top-20 meta JSONs under wiki/raw/weekly-meta/, found {len(wm_raw)}")
 

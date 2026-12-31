@@ -1,46 +1,40 @@
-# Classic+ Forever Global Mechanics, Racials & WCL Forensics Reference
+# Classic+ Forever Global Mechanics, Alliance Racials & WCL Forensics Reference
 
-> **Scope:** Authoritative engine-level specification for **World of Warcraft: Forever** (`Patch 1.60.1`, Phase 1: [Hyjal Summit](../bosses/hyjal-summit.md) & [The Barrow Deeps](../bosses/barrow-deeps.md)).  
-> **Sources Triangulated:** Classic+ Forever game spell database & simulator core (`wowsims/forever`, commit `3fd7059`), Wowhead Forever guides, and live `forever.warcraftlogs.com` Top-20 / `#1` combat logs (`6,148` physical/hybrid parses + full Hyjal & Barrow Deeps speedrun logs).  
-> **Companion Pages:** [Consumables & Enchants (`sp=` / `ench=` Ledger)](./consumables-and-enchants.md) · [Sim APL Repository](../apls/README.md) · [Hyjal Summit](../bosses/hyjal-summit.md) · [The Barrow Deeps](../bosses/barrow-deeps.md)
-
----
-
-## 1. Classic+ Forever Custom Racials & Best Race-Class Combinations
-
-Classic+ Forever **removes all 2004 Vanilla weapon-skill racials** (`Human` Sword/Mace, `Orc` Axe, `Dwarf` Gun, `Troll` Bow), introduces **two faction-split Skyborne Elf sub-races** (`High Order Skyborne` for Alliance, `Windshaper Skyborne` for Horde), unlocks **six new race-class combinations** (including cross-faction **Dwarf Shaman** and **Undead Paladin**), and rebalances every PvE racial to sit within roughly `0.5%–1.5%` on neutral targets.
-
-### 1.1 Available Class-Race Combinations (Patch 1.60.1)
-
-*Bold **NEW** marks combinations unlocked in Classic+ Forever. Note that Skyborne Mage is **Alliance-only** (`High Order Skyborne`) while Skyborne Shaman is **Horde-only** (`Windshaper Skyborne`).*
-
-| Class | Human (A) | Dwarf (A) | Night Elf (A) | Gnome (A) | High Order Skyborne (A) | Orc (H) | Undead (H) | Tauren (H) | Troll (H) | Windshaper Skyborne (H) | Class Weapon / Dual-Wield Changes vs. 2004 Vanilla |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Warrior** | Yes | Yes | Yes | Yes | **NEW** | Yes | Yes | Yes | Yes | **NEW** | Standard weapon proficiencies; can Dual-Wield |
-| **Paladin** | Yes | Yes | — | — | — | — | **NEW** *(custom mount)* | — | — | — | Horde Paladin unlocked via Undead |
-| **Hunter** | **NEW** | Yes | Yes | — | **NEW** | Yes | — | Yes | Yes | **NEW** | Can Dual-Wield; `Ranged` deadzone `5–11.67 yd` |
-| **Rogue** | Yes | Yes | Yes | Yes | **NEW** | Yes | Yes | — | Yes | **NEW** | **Can wield 1H Axes**; can Dual-Wield |
-| **Priest** | Yes | Yes | Yes | **NEW** | — | — | Yes | — | Yes | — | `Fear Ward [sp=6346]` baseline for all races |
-| **Shaman** | — | **NEW** | — | — | — | Yes | — | Yes | Yes | **NEW** *(Horde)* | Alliance Shaman via Dwarf; **cannot Dual-Wield (2H only)** |
-| **Mage** | Yes | — | — | Yes | **NEW** *(Alliance)* | **NEW** | Yes | — | Yes | — | Standard caster proficiencies |
-| **Warlock** | Yes | — | — | Yes | — | Yes | Yes | — | **NEW** | — | Standard caster proficiencies |
-| **Druid** | — | — | Yes | — | **NEW** | — | — | Yes | — | **NEW** | **Can wield Polearms**; custom `Feral Combat Skill` in forms |
+> **Scope:** Authoritative **Alliance (`<Muppets>`)** engine-level specification for **World of Warcraft: Forever** (`Patch 1.60.1`, Phase 1: [Hyjal Summit](../bosses/hyjal-summit.md), [The Barrow Deeps](../bosses/barrow-deeps.md), & [Onyxia's Lair](../bosses/onyxia.md)) · **Last Updated:** `2026-12-31`  
+> **Sources Triangulated:** Classic+ Forever game spell database & simulator core (`wowsims/forever`, commit `3fd7059`), Wowhead Forever guides, `6,148` Top-20 physical/hybrid parses, and **180 live endgame `forever.warcraftlogs.com` combat logs** (`102` Top-200 outlier audits + `78` `#1` Hyjal parses).  
+> **Companion Pages:** [Consumables & Enchants (`sp=` / `ench=` Ledger)](./consumables-and-enchants.md) · [Sim APL Repository](../apls/README.md) · [Hyjal Summit](../bosses/hyjal-summit.md) · [The Barrow Deeps](../bosses/barrow-deeps.md) · [Onyxia's Lair](../bosses/onyxia.md)
 
 ---
 
-### 1.2 Complete Custom Racial Ledger (Verified Spell IDs & Engine Behavior)
+## 1. Classic+ Forever Alliance Custom Racials & Best Race-Class Combinations
 
-#### Skyborne Elves (Alliance: High Order · Horde: Windshaper)
+Classic+ Forever **removes all 2004 Vanilla weapon-skill racials** (`Human` Sword/Mace, `Dwarf` Gun), introduces the Alliance **High Order Skyborne** elf race, unlocks **four new Alliance race-class combinations** (**Human Hunter**, **Gnome Priest**, **Dwarf Shaman**, and **High Order Skyborne** `Warrior`/`Hunter`/`Rogue`/`Mage`/`Druid`), and rebalances every Alliance PvE racial to sit within roughly `0.5%–1.5%` on neutral targets.
 
-| Sub-Race | Racial Ability | Exact `sp=` ID | Cooldown / Cast | Verified Effect & Engine Rules |
-| :--- | :--- | :---: | :---: | :--- |
-| **Both Skyborne** | **Wind Blessed** *(Passive)* | `[sp=1259710]` | Passive | **`+2%` Melee, Ranged, and Spellcasting Haste** (multiplicative `1.02×` AttackSpeed and CastSpeed). |
-| **Both Skyborne** | **Elemental Insight** *(Passive)* | `[sp=1259707]` | Passive | **`+5%` damage dealt versus Elementals** (damage multiplier only; does not add extra crit damage multiplier). |
-| **Both Skyborne** | **Walk on Air** | `[sp=1259416]` | `1.5m` CD / Instant | Controlled downward air glide for `10s`. |
-| **High Order (A)** | **Read Leyline** → *Energized* | `[sp=1259705]` → `[sp=1270842]` | `2m` CD / `0.5s` cast (GCD) | **`+50%` Health & Mana regeneration for `15s`** (multiplies Mana regen speed; scales Spirit HP regen in combat only under in-combat Spirit regen effects). Casting at an open-world Ley Line grants `Attuned` (`+100%` for `1h`), **stripped upon entering a raid**. **Cannot be cast during `Innervate [sp=29166]`**, and receiving `Innervate` immediately terminates `Energized`. |
-| **Windshaper (H)** | **Skysight** → *Elemental Blessing* | `[sp=1259686]` → `[sp=1259688]` | `2m` CD / `0.5s` cast (GCD) | **`+15%` movement and mounted speed** (`30s` tooltip; `15s` in sim build). Casting at an elemental convergence grants `Charged` (`+30%` for `1h`), **stripped upon entering a raid**. |
+> [!IMPORTANT]
+> **Alliance `<Muppets>` Roster Realities (Verified Across 180 Live Phase 1 Logs):**
+> 1. **Alliance Has BOTH Paladins AND Shamans:** On Classic+ Forever, `<Muppets>` fields **Paladins** (`Human`, `Dwarf`) **AND Shamans** (`Dwarf Shaman`) in the same raid, stacking full Paladin Blessings/Auras alongside raid-wide Shaman Totems (`Windfury`, `Grace of Air`, `Strength of Earth`) and party `Mana Spring` / `Mana Tide`.
+> 2. **NO `Bloodlust` or `Heroism` in Phase 1 (`0/180` Live Logs):** Neither `Bloodlust` nor `Heroism` exists as a Shaman raid cooldown in Classic+ Forever Phase 1! Raid burst windows instead align personal class CDs, Alliance racial CDs (`Elune's Light [sp=1259799]`, `Eureka!`), `Power Infusion [sp=10060]`, `Gnomish Battle Chicken [item=10725]` (`Battle Squawk [sp=23060]`, `+5%` party melee haste — `12/180` logs), and combat potions (`Major Spellblasting Potion [item=250937]`, `Mighty Rage Potion [item=13442]`, `Major Frenzy Potion [item=250945]`).
+> 3. **NO World Buffs in Phase 1 (`0/180` Live Logs):** All open-world buffs (plus Skyborne open-world `Attuned`) are disabled/stripped upon entering Forever raids.
 
-#### Alliance Racials
+### 1.1 Available Alliance Class-Race Combinations (Patch 1.60.1)
+
+*Bold **NEW** marks Alliance combinations unlocked in Classic+ Forever.*
+
+| Class | Human | Dwarf | Night Elf | Gnome | High Order Skyborne | Class Weapon / Forever Changes vs. 2004 Vanilla |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Warrior** | Yes | Yes | Yes | Yes | **NEW** | Standard weapon proficiencies; can Dual-Wield; normalized rage |
+| **Paladin** | Yes | Yes | — | — | — | `Greater Blessing of Salvation` & `Light` removed; `Judgement` does not consume Seals |
+| **Hunter** | **NEW** | Yes | Yes | — | **NEW** | Can Dual-Wield; `Ranged` deadzone `5–11.67 yd`; `0.00s` stationary `Auto Shot` clip |
+| **Rogue** | Yes | Yes | Yes | Yes | **NEW** | **Can wield 1H Axes**; can Dual-Wield; Weapon Stones stack with Poisons & `Windfury` |
+| **Priest** | Yes | Yes | Yes | **NEW** | — | `Fear Ward [sp=6346]` baseline for all Priest races |
+| **Shaman** | — | **NEW** | — | — | — | **Alliance Shaman via Dwarf!** **Cannot Dual-Wield (2H only)**; **NO `Bloodlust`/`Heroism` in Phase 1** |
+| **Mage** | Yes | — | — | Yes | **NEW** | Standard caster proficiencies; `High Order Skyborne` adds `+2%` Haste + `Read Leyline` |
+| **Warlock** | Yes | — | — | Yes | — | Standard caster proficiencies; `Curse of the Elements [sp=1311680]` covers Shadow |
+| **Druid** | — | — | Yes | — | **NEW** | **Can wield Polearms**; custom `Feral Combat Skill` in forms |
+
+---
+
+### 1.2 Complete Alliance Custom Racial Ledger (Verified Spell IDs & Engine Behavior)
 
 | Race | Racial Ability | Exact `sp=` ID | Cooldown / Cast | Verified Effect & Engine Rules |
 | :--- | :--- | :---: | :---: | :--- |
@@ -60,50 +54,33 @@ Classic+ Forever **removes all 2004 Vanilla weapon-skill racials** (`Human` Swor
 | **Gnome** | **Expansive Mind** *(Passive)* | `[sp=20591]` | Passive | **`+5%` maximum primary resource**: `+5%` Mana (Mage/Warlock/Priest), **`105` Max Rage** (Warrior), or **`105` Max Energy** (Rogue)! |
 | **Gnome** | **Engineering Specialization** | `[sp=20593]` | Passive | Increased Engineering skill / fewer device misfires. |
 | **Gnome** | **Escape Artist** | `[sp=20589]` | Active | Brief immunity to Roots and Snares. |
-
-#### Horde Racials
-
-| Race | Racial Ability | Exact `sp=` ID | Cooldown / Cast | Verified Effect & Engine Rules |
-| :--- | :--- | :---: | :---: | :--- |
-| **Orc** | **Blood Fury** | `[sp=20572]` | `2m` CD / Off-GCD | **`+10%` Melee AP, Ranged AP, Spell Damage (all 6 magic schools), AND Healing Power for `15s`** (multiplicative `1.10×`, no healing-taken penalty!). |
-| **Orc** | **Command** *(Passive)* | `[sp=21563]` | Passive | **`+5%` damage dealt by tamed Hunter & Warlock pets** (`1.05×`). **Does NOT apply to guardians** (Hunter summoned hawks, item-proc pets, etc.). |
-| **Orc** | **Shatter Curse** | `[sp=1299026]` | `3m` CD / On-GCD | Removes/grants immunity to Curses & Banes + **`-5%` Magical damage taken** (`0.95×` across all 6 magic schools) for `8s`. |
-| **Orc** | **Hardiness** *(Passive)* | `[sp=20573]` | Passive | Stun durations reduced by `20%` (replaces Vanilla RNG stun resist). |
-| **Troll** | **Berserking** | `[sp=20554]` | `3m` CD / Off-GCD | **Flat `+10%` Attack Speed and Spellcasting Speed for `15s`** (`1.10×` multiplicative — no longer scales with missing health!). |
-| **Troll** | **Beast Slaying** *(Passive)* | `[sp=20557]` | Passive | **`+5%` damage dealt versus Beasts**. |
-| **Troll** | **Regeneration** *(Passive)* | `[sp=20555]` | Passive | `+20%` Health Regeneration (`1.20×`), with `20%` of out-of-combat HP regen continuing during combat. |
-| **Troll** | **Rapid Regeneration** | `[sp=1260270]` | Active | Regenerates `50%` of maximum Health over `6s`; cancelled by movement, actions, or damage taken. |
-| **Undead** | **Touch of the Grave** *(Passive)* | Melee `[1260189]`<br>Caster `[1260201]`<br>Drain `[1260198]` | `15s` ICD | Landed damaging attacks/spells proc Shadow drain `[sp=1260198]`: **`20%` proc chance for Warrior/Paladin/Rogue `[1260189]`**, **`30%` for all other classes `[1260201]`**. Deals **`4%` of Undead's max HP** as Shadow damage (ignores Shadow modifiers & downrank scaling) and heals for **`125%` of damage dealt (`5%` max HP)**. *(Note: Wowhead's general racial table still prints "up to 5%" damage; live Patch 1.60.1 spell data confirms `4%` dmg / `5%` heal and `20%`/`30%` split.)* |
-| **Undead** | **Will of the Forsaken** | `[sp=7744]` | Active | Instantly removes Charm, Fear, and Sleep effects. |
-| **Undead** | **Cannibalize** | `[sp=20577]` | Active | Restores `7%` Health AND **`7%` Mana** every `2s` for `10s` (`35%` HP/Mana total) from nearby Humanoid/Undead corpses. |
-| **Undead** | **Underwater Breathing** | `[sp=5227]` | Passive | `+300%` breath duration. |
-| **Tauren** | **Endurance** *(Passive)* | `[sp=20550]` | Passive | **`+5%` total Health** (`1.05×` — scales flat stamina/health buffs added later, including `Flask of the Titans`). |
-| **Tauren** | **War Stomp** | `[sp=20549]` | `1.5m` CD | Stuns up to 5 enemies within melee range for `2s`. |
-| **Tauren** | **Plainsrunning** | `[sp=1259918]` | Passive | Ramps `+2%` movement speed per stack while moving continuously, up to `+60%`. |
-| **Tauren** | **Cultivation** | `[sp=20552]` | Passive | Grow bonus herbs without Herbalism. |
+| **High Order Skyborne** | **Wind Blessed** *(Passive)* | `[sp=1259710]` | Passive | **`+2%` Melee, Ranged, and Spellcasting Haste** (multiplicative `1.02×` AttackSpeed and CastSpeed). |
+| **High Order Skyborne** | **Elemental Insight** *(Passive)* | `[sp=1259707]` | Passive | **`+5%` damage dealt versus Elementals** (damage multiplier only; does not add extra crit damage multiplier). |
+| **High Order Skyborne** | **Read Leyline** → *Energized* | `[sp=1259705]` → `[sp=1270842]` | `2m` CD / `0.5s` cast (GCD) | **`+50%` Health & Mana regeneration for `15s`** (multiplies Mana regen speed; scales Spirit HP regen in combat only under in-combat Spirit regen effects). Open-world `Attuned` (`+100%` for `1h`) is **stripped upon entering a raid**. **Cannot be cast during `Innervate [sp=29166]`**, and receiving `Innervate` immediately terminates `Energized`. |
+| **High Order Skyborne** | **Walk on Air** | `[sp=1259416]` | `1.5m` CD / Instant | Controlled downward air glide for `10s`. |
 
 ---
 
-### 1.3 Best Race-Class Combinations (PvE Raid Performance)
+### 1.3 Best Alliance Race-Class Combinations (PvE Raid Performance)
 
-*Because weapon-skill racials are gone, PvE DPS races for most specs sit within `~0.5%–1.5%` on neutral targets; creature-type passives (`Big Game Hunter`, `Beast Slaying`, `Elemental Insight`) overtake generic racials by `+4%–5%` on Beast or Elemental bosses.*
+*Because weapon-skill racials are gone, Alliance PvE DPS races for most specs sit within `~0.5%–1.5%` on neutral targets; creature-type passives (`Big Game Hunter` `+5%` Beasts, `Elemental Insight` `+5%` Elementals) overtake generic racials by `+4%–5%` on Beast or Elemental bosses.*
 
-| Class | Role / Spec(s) | Alliance #1 (Runner-Up) | Horde #1 (Runner-Up) | Key Synergy & Spec Guide Links |
-| :--- | :--- | :--- | :--- | :--- |
-| **Warrior** | DPS ([Arms](../classes/warrior-arms.md) / [Fury](../classes/warrior-fury.md)) | **Night Elf** (`Elune's Light`) / **Gnome** (`Eureka!` + `105` Rage) | **Orc** (`Blood Fury` 2m CD) / **Windshaper Skyborne** (`+2%` Haste) | `Elune's Light` feeds `Impale`/`Deep Wounds`/`Flurry`; `Dwarf`/`Troll` dominate Beast bosses (`+5%`). |
-| **Warrior** | Tank ([Protection](../classes/warrior-protection.md)) | **Dwarf** (`Stoneform` `-10%` phys + `+1%` Hit) / **Night Elf** (`+1%` Dodge) | **Tauren** (`+5%` total HP) / **Undead** (`Touch of the Grave` threat + leech) | `Tauren` max EHP; `Undead` `Touch of the Grave` scales directly off tank max HP (`~10–11k` HP → `~400+` Shadow drain/15s!). |
-| **Paladin** | [Retribution](../classes/paladin-retribution.md) / [Protection](../classes/paladin-protection.md) | **Human** (`+1%` All Crit) / **Dwarf** (`+1%` Hit, `Stoneform`) | **Undead** *(only Horde race)* | Undead Prot/Ret gains free `Touch of the Grave` Shadow damage + self-heal scaling off tank/plate HP. |
-| **Paladin** | [Holy](../classes/paladin-holy.md) | **Human** (`+1%` Spell Crit for `Illumination` + `+10%` Spirit) | **Undead** *(only Horde race)* | `Ruthless` directly fuels `Illumination` mana refunds on `Flash of Light`/`Holy Light`. |
-| **Hunter** | [BM](../classes/hunter-beast-mastery.md) / [MM](../classes/hunter-marksmanship.md) / [SV](../classes/hunter-survival.md) | **Night Elf** (`Elune's Light` + `Rapid Fire`) / **Dwarf** (`+5%` Beasts, `+1%` Hit) | **Orc** (`+5%` Pet + `Blood Fury` — clear BM #1!) / **Troll** (`+5%` Beasts, `Berserking`) | Orc `Command` multiplies BM pet DPS (`+5%`); `Dwarf`/`Troll` crush Beast encounters in Hyjal/Barrow. |
-| **Rogue** | [Assassination](../classes/rogue-assassination.md) / [Combat](../classes/rogue-combat.md) / [Subtlety](../classes/rogue-subtlety.md) | **Gnome** (`105` Energy + `Eureka!`) / **High Order Skyborne** (`+2%` Haste) | **Orc** (`Blood Fury`) / **Windshaper Skyborne** (`+2%` Haste) | Gnome APL pools to `>=90` Energy before `Eureka! [1259812]` for cheaper/harder-hitting finishers. |
-| **Priest** | [Shadow](../classes/priest-shadow.md) | **Human** (`+1%` Crit, `+10%` Spirit) / **Gnome** (`Eureka!` boosts `Mind Flay`!) | **Undead** (`30%` proc `Touch of the Grave` — Sim #1 ST!) / **Troll** (`Berserking`) | `Eureka! [1259823]` boosts `Mind Blast` + `Mind Flay` ticks; `Undead` gains `~20–30` passive DPS + self-healing. |
-| **Priest** | [Holy](../classes/priest-holy.md) / [Discipline](../classes/priest-discipline.md) | **Human** (`+10%` Spirit → `Spiritual Guidance`!) / **Gnome** (`+5%` Mana + `Eureka!` healing CD) | **Troll** (`Berserking` throughput) / **Undead** (`Cannibalize` mana + `WotF`) | `Human` `+10%` Spirit feeds `Spiritual Guidance` (`25%` Spirit → Healing Power) & regen; `Gnome` excels on Discipline burst. |
-| **Shaman** | [Enhancement](../classes/shaman-enhancement.md) | **Dwarf** *(only Alliance race — `+1%` all Hit saves talents!)* | **Orc** (`Blood Fury` boosts AP **and** SP!) / **Windshaper Skyborne** (`+2%` Haste) | Orc `Blood Fury` double-dips on hybrid Enh AP + Spell Power; Dwarf `+1%` Hit eases `Tidal Focus`/gear caps. |
-| **Shaman** | [Elemental](../classes/shaman-elemental.md) / [Restoration](../classes/shaman-restoration.md) | **Dwarf** *(only Alliance race)* | **Windshaper Skyborne** (`+2%` Spell Haste) / **Orc** (`+10%` SP/Healing `Blood Fury`) / **Troll** (`Berserking`) | `Wind Blessed` passive `+2%` Spell Haste reduces both cast times and the `1.5s` GCD all fight. |
-| **Mage** | [Arcane](../classes/mage-arcane.md) / [Fire](../classes/mage-fire.md) / [Frost](../classes/mage-frost.md) | **High Order Skyborne** (`+2%` Haste + `Read Leyline`) / **Gnome** (`+5%` Mana + `Eureka!`) / **Human** (`+1%` Crit) | **Orc** (`Blood Fury` 2m CD) / **Troll** (`Berserking`) / **Undead** (`Touch of the Grave`) | All 6 Mage races sim within `~0.5%` neutral; High Order Skyborne shines on Arcane (`+2%` Haste + mana regen CD). |
-| **Warlock** | [Affliction](../classes/warlock-affliction.md) / [Demonology](../classes/warlock-demonology.md) / [Destruction](../classes/warlock-destruction.md) | **Human** (`+1%` Crit) / **Gnome** (`+5%` Mana; weaker on Affliction since `Eureka!` skips DoTs) | **Orc** (`Blood Fury` + `Command` `+5%` pet — BiS Demo!) / **Troll** (`Berserking` — BiS Destro/Beasts) | `Orc` dominates Demonology; `Eureka! [1259821]` buffs Warlock channels (`Wrack`/`Drain Soul`) and direct nukes only. |
-| **Druid** | [Balance](../classes/druid-balance.md) / [Restoration](../classes/druid-restoration.md) | **High Order Skyborne** (`+2%` Haste + `Read Leyline` — clear BiS!) | **Windshaper Skyborne** (`+2%` Haste) / **Tauren** (`+5%` HP) | `Wind Blessed` (`+2%` Haste) is the premier caster/healer Druid racial; remember `Read Leyline` conflicts with `Innervate`. |
-| **Druid** | [Feral](../classes/druid-feral.md) / [Guardian](../classes/druid-guardian.md) | **Night Elf** (`Elune's Light` `+10%` Crit + `+1%` Dodge) / **High Order Skyborne** (`+2%` Haste) | **Tauren** (`+5%` total HP — BiS Bear EHP) / **Windshaper Skyborne** (`+2%` Haste — BiS Cat DPS) | `Elune's Light` lines up directly with Feral burst windows; `Tauren` `Endurance` multiplies Bear Form HP. |
+| Class | Role / Spec(s) | Alliance #1 (Runner-Up) | Key Synergy & Spec Guide Links |
+| :--- | :--- | :--- | :--- |
+| **Warrior** | DPS ([Arms](../classes/warrior-arms.md) / [Fury](../classes/warrior-fury.md)) | **Night Elf** (`Elune's Light`) / **Gnome** (`Eureka!` + `105` Rage) | `Elune's Light [sp=1259799]` feeds `Impale`/`Deep Wounds`/`Flurry`; **Dwarf** (`Big Game Hunter`) dominates Beast bosses (`+5%`) and saves `10` Hit Rating; **High Order Skyborne** offers passive `+2%` Haste. |
+| **Warrior** | Tank ([Protection](../classes/warrior-protection.md)) | **Dwarf** (`Stoneform` `-10%` phys + `+1%` Hit) / **Night Elf** (`+1%` Dodge) | `Stoneform [sp=20594]` provides an on-demand `-10%` physical mitigation + bleed/poison/disease cleanse CD; `Artisan's Precision [sp=1259719]` eases threat hit-cap gearing. |
+| **Paladin** | [Retribution](../classes/paladin-retribution.md) / [Protection](../classes/paladin-protection.md) | **Human** (`+1%` All Crit) / **Dwarf** (`+1%` Hit, `Stoneform`, `+5%` Beasts) | **Human** `Ruthless [sp=20597]` amplifies crit/Vengeance scaling; **Dwarf** brings `Stoneform` tank mitigation, `+1%` Hit, and `+5%` Beast damage. |
+| **Paladin** | [Holy](../classes/paladin-holy.md) | **Human** (`+1%` Spell Crit for `Illumination` + `+10%` Spirit) / **Dwarf** (`Stoneform`) | `Ruthless [sp=20597]` directly fuels `Illumination` mana refunds on `Flash of Light`/`Holy Light`. |
+| **Hunter** | [BM](../classes/hunter-beast-mastery.md) / [MM](../classes/hunter-marksmanship.md) / [SV](../classes/hunter-survival.md) | **Night Elf** (`Elune's Light` + `Rapid Fire`) / **Dwarf** (`+5%` Beasts, `+1%` Hit) | **Dwarf** `Big Game Hunter [sp=1259721]` crushes Beast encounters in Hyjal/Barrow while saving `10` Hit Rating; **High Order Skyborne** (`+2%` Haste) & **Human** (`+1%` Crit) are strong neutral alternatives. |
+| **Rogue** | [Assassination](../classes/rogue-assassination.md) / [Combat](../classes/rogue-combat.md) / [Subtlety](../classes/rogue-subtlety.md) | **Gnome** (`105` Energy + `Eureka!`) / **High Order Skyborne** (`+2%` Haste) | Gnome APL pools to `>=90` Energy before `Eureka! [sp=1259812]` for cheaper/harder-hitting finishers; **Night Elf** adds `Elune's Light` + stealth level, and **Dwarf** leads on Beast bosses (`+5%`). |
+| **Priest** | [Shadow](../classes/priest-shadow.md) | **Human** (`+1%` Crit, `+10%` Spirit) / **Gnome** (`+5%` Mana + `Eureka!` boosts `Mind Flay`!) | `Eureka! [sp=1259823]` boosts `Mind Blast` + `Mind Flay` ticks; **Dwarf** (`+1%` Spell Hit) eases Shadow's `17%` hit budget. |
+| **Priest** | [Holy](../classes/priest-holy.md) / [Discipline](../classes/priest-discipline.md) | **Human** (`+10%` Spirit → `Spiritual Guidance`!) / **Gnome** (`+5%` Mana + `Eureka!` healing CD) | **Human** `+10%` Spirit feeds `Spiritual Guidance` (`25%` Spirit → Healing Power) & regen; **Gnome** excels on Discipline burst healing via `Eureka! [sp=1259823]`. |
+| **Shaman** | [Enhancement](../classes/shaman-enhancement.md) | **Dwarf** *(Alliance Shaman race — `+1%` all Hit + `+5%` Beasts!)* | `Artisan's Precision [sp=1259719]` eases hybrid physical/spell hit caps (`Tidal Focus`/gear slots), `Big Game Hunter` boosts Beast bosses by `+5%`, and `Stoneform` adds cleanse/mitigation utility. |
+| **Shaman** | [Elemental](../classes/shaman-elemental.md) / [Restoration](../classes/shaman-restoration.md) | **Dwarf** *(Alliance Shaman race)* | `+1%` Spell Hit frees Elemental gearing for Crit/Haste/SP, while `Stoneform [sp=20594]` provides bleed/poison survival utility for healers and casters alike. |
+| **Mage** | [Arcane](../classes/mage-arcane.md) / [Fire](../classes/mage-fire.md) / [Frost](../classes/mage-frost.md) | **High Order Skyborne** (`+2%` Haste + `Read Leyline`) / **Gnome** (`+5%` Mana + `Eureka!`) / **Human** (`+1%` Crit) | All 3 Alliance Mage races sim within `~0.5%` neutral; **High Order Skyborne** shines on Arcane (`+2%` Haste + `Read Leyline [sp=1259705]` mana regen CD) and Elemental bosses (`+5%`). |
+| **Warlock** | [Affliction](../classes/warlock-affliction.md) / [Demonology](../classes/warlock-demonology.md) / [Destruction](../classes/warlock-destruction.md) | **Human** (`+1%` Crit) / **Gnome** (`+5%` Mana; weaker on Affliction since `Eureka!` skips DoTs) | **Human** `Ruthless [sp=20597]` scales cleanly across all three trees; **Gnome** `Eureka! [sp=1259821]` buffs Warlock channels (`Wrack`/`Drain Soul`) and direct nukes only. |
+| **Druid** | [Balance](../classes/druid-balance.md) / [Restoration](../classes/druid-restoration.md) | **High Order Skyborne** (`+2%` Haste + `Read Leyline` — clear BiS!) / **Night Elf** (`Elune's Light`) | `Wind Blessed [sp=1259710]` (`+2%` Haste) is the premier Alliance caster/healer Druid racial; remember `Read Leyline [sp=1259705]` conflicts with `Innervate [sp=29166]`. |
+| **Druid** | [Feral](../classes/druid-feral.md) / [Guardian](../classes/druid-guardian.md) | **Night Elf** (`Elune's Light` `+10%` Crit + `+1%` Dodge) / **High Order Skyborne** (`+2%` Haste) | `Elune's Light [sp=1259799]` lines up directly with Feral burst windows while `Quickness [sp=20582]` (`+1%` Dodge + `+2%` move speed) bolsters Guardian avoidance and positioning. |
 
 ---
 
@@ -118,13 +95,14 @@ Classic+ Forever **removes all 2004 Vanilla weapon-skill racials** (`Human` Swor
 | **Level-Based Partial Resist** | `~24` unavoidable hidden resistance (`~6%` avg resist) vs. +3 boss | **REMOVED!** A +3 boss adds **0** level-based resistance (`spell_resistances.go`). |
 | **Spell Piercing (Penetration)** | Capped at `0` resistance; wasted on 0-resist bosses | **Scales PAST `0` into negative resistance** for bonus `10%`-step damage (`R / (|R| + 499)` at L60) + `1/6%` binary miss reduction per point! |
 | **Spell Haste & GCD** | Rare; never lowered GCD | **Haste Rating (`10 = 1%`) scales Melee, Ranged, AND Spell speed** and lowers the `1.5s` GCD down to the **`1.000s` floor** (`50%` Haste). |
-| **Weapon Skill Racials** | `+5` Sword/Mace/Axe racials mandatory (`Human`/`Orc`) | **Removed from racials**; weapon skill comes strictly from items/talents (`+8` = `95.0%` Glancing avg cap). |
+| **Weapon Skill Racials** | `+5` Vanilla weapon-skill racials mandatory (`Human` Sword/Mace) | **Removed from racials**; weapon skill comes strictly from items/talents (`+8` = `95.0%` Glancing avg cap). |
 | **Armor Shred Stacking** | `Sunder` + `Faerie Fire` + `CoR` + `Annihilator` all stacked | **2-bucket system (`EV-0256`):** `Major` (`Sunder`/`Expose`, `-2,250`) + `Minor` (`FF`/`CoR`/`Dust Cloud`/`Annihilator`, **`-505` max, non-stacking**!). |
 | **Spell Amp Debuffs** | `CoS` + `CoE` split; `Scorch`, `Shadow Weaving`, `Stormstrike` raid-wide | **`CoE [1311680]` covers ALL 6 magic schools** (`CoS` removed); `Fire Vuln`, `Shadow Weaving`, `Stormstrike`, `Winter's Chill` are **PERSONAL (`FROM_CASTER`)**! |
 | **Boss Debuff & Buff Caps** | Hard `16` debuff / `32` buff slot limits | **Unlimited** modern client slots (no knock-offs; exclusive categories & single-instance debuffs still apply). |
 | **AoE Damage Cap** | Uncapped on most Vanilla AoEs | **20-target soft cap (`R-0061`):** `100%` up to `20` targets, `20 / N` damage share per target past `20`. |
 | **Spell Batching & Queue** | `400ms` batching | **`10ms` Spell Batch Window**, up to **`400ms` Spell Queue Window**. |
 | **Ranged Auto Shot Clipping** | `Aimed`/`Multi-Shot` clipped `Auto Shot` constantly | **`0.00s` clipping while stationary!** Only movement cancels the `500ms / RangedHaste` windup. |
+| **Raid Buffs & Shaman Cooldowns** | World Buffs mandatory; Alliance lacked Shamans | **Alliance has BOTH Paladins & Dwarf Shamans**; **World Buffs disabled** (`0/180` logs); **NO `Bloodlust` or `Heroism` in Phase 1** (`0/180` logs). |
 
 ---
 
@@ -178,7 +156,7 @@ Every rating on Classic+ Forever gear converts at **Level 60** using exact const
 | **`310`** | `+10` | **`5.50%`** (`55` Rat.) | `24.50%` | `5.50%` | `14.00%` | `40.0%` | `91.0% – 99.0%` | `95.00%` | `4.80%` | `59.30%` | **`40.30%`** |
 | **`315`** | `+15` | **`5.00%`** (`50` Rat.) | `24.00%` | `5.00%` | `14.00%` | `40.0%` | `91.0% – 99.0%` | `95.00%` | `4.80%` | `59.80%` | **`40.80%`** |
 
-*Note on Tank Combat Table:* Level 63 bosses have a **`15.0%` Crushing Blow** (`1.5×` damage) chance on melee autos (never on enemy specials, `EV-0294`). Pushing Crushing Blows off the table requires **`102.4%` combined Miss + Dodge + Parry + Block** (`CombatTableCoverageCap = 1.024`). **Parry Haste** reduces a parrying unit's remaining MH swing time by `40%` of swing speed down to a `20%` swing-speed floor — melee DPS standing in front of a boss directly spikes tank DTPS. **Hardcasting while tanking** (e.g., `1.0s` `Thorium Grenade` or heals) drops Dodge, Parry, and Block to **`0%`** during the cast!
+*Note on Tank Combat Table:* Level 63 bosses have a **`15.0%` Crushing Blow** (`1.5×` damage) chance on melee autos (never on enemy specials, `EV-0294`). Pushing Crushing Blows off the table requires **`102.4%` combined Miss + Dodge + Parry + Block** (`CombatTableCoverageCap = 1.024`). **Parry Haste** reduces a parrying unit's remaining MH swing time by `40%` of swing speed down to a `20%` swing-speed floor — melee DPS standing in front of a boss directly spikes tank DTPS. **Hardcasting while tanking** (e.g., `1.0s` `Dense Dynamite [item=18641]` / `SAF-T Clever Dynamite [item=260814]` or heals) drops Dodge, Parry, and Block to **`0%`** during the cast!
 
 ---
 
@@ -245,7 +223,7 @@ $$\text{ArmorDR} = \min\left(0.75,\; \frac{\text{EffectiveArmor}}{\text{Effectiv
 
 1. **Multiplicative Haste Formulas:**
    - `HasteRatingMult = 1 + HasteRating / 1000` (`10` Rating = `+1%`).
-   - `TotalSpellHaste = CastSpeedMultiplier × HasteRatingMult` (e.g., Skyborne `1.02` × `Berserking` `1.10` × `10%` Rating `1.10` = `1.2342×`).
+   - `TotalSpellHaste = CastSpeedMultiplier × HasteRatingMult` (e.g., High Order Skyborne `1.02` × `10%` Haste Rating `1.10` = `1.122×`).
    - `TotalMeleeHaste = AttackSpeedMultiplier × MeleeSpeedMultiplier × HasteRatingMult`.
    - `TotalRangedHaste = AttackSpeedMultiplier × RangedSpeedMultiplier × HasteRatingMult`.
    - **Spell GCD Scaling:** Spell Haste lowers **both cast times AND the `1.500s` GCD** (`hastedGCD = 1.5s / TotalSpellHaste`), hard-capped at **`GCDMin = 1.000s`** (reached at **`50.0%` Spell Haste**). Physical Rogue/Cat Energy abilities retain a `1.000s` base GCD.
@@ -254,8 +232,8 @@ $$\text{ArmorDR} = \min\left(0.75,\; \frac{\text{EffectiveArmor}}{\text{Effectiv
 | Total Haste % | `1.50s` Spell GCD (`1.0s` Floor) | `2.50s` Cast Time | `3.00s` Cast Time | Hunter `Auto Shot` Windup (`500ms` base) |
 | :---: | :---: | :---: | :---: | :---: |
 | **`0%`** | `1.500s` | `2.500s` | `3.000s` | `0.500s` |
-| **`2%`** *(Skyborne)* | `1.471s` | `2.451s` | `2.941s` | `0.490s` |
-| **`10%`** *(Berserking / 100 Rat.)* | `1.364s` | `2.273s` | `2.727s` | `0.455s` |
+| **`2%`** *(High Order Skyborne)* | `1.471s` | `2.451s` | `2.941s` | `0.490s` |
+| **`10%`** *(100 Haste Rat.)* | `1.364s` | `2.273s` | `2.727s` | `0.455s` |
 | **`15%`** *(Quiver)* | `1.304s` | `2.174s` | `2.609s` | **`0.435s`** |
 | **`20%`** | `1.250s` | `2.083s` | `2.500s` | `0.417s` |
 | **`30%`** *(Flurry / SnD)* | `1.154s` | `1.923s` | `2.308s` | `0.385s` |
@@ -276,23 +254,28 @@ $$\text{ArmorDR} = \min\left(0.75,\; \frac{\text{EffectiveArmor}}{\text{Effectiv
 
 ### 3.1 Verified `forever.warcraftlogs.com` Zones & Data Endpoints
 
-- **Active Phase 1 Zone IDs:** `3002` = **[Hyjal Summit](../bosses/hyjal-summit.md)** (`20`-man, `13` bosses) · `3003` = **[The Barrow Deeps](../bosses/barrow-deeps.md)** (`10`-man, `9` bosses). Complete-raid speed rankings use encounter ID `30001`.
+- **Active Phase 1 Raids:** `3002` = **[Hyjal Summit](../bosses/hyjal-summit.md)** (`20`-man, `13` bosses) · `3003` = **[The Barrow Deeps](../bosses/barrow-deeps.md)** (`10`-man, `9` bosses) · **[Onyxia's Lair](../bosses/onyxia.md)** (`40`-man, `1` boss — note Hyjal/Barrow zone-bonus flasks do **NOT** activate here!). Complete-raid speed rankings use encounter ID `30001`.
 - **Key Forensic Paths:** `/reports/fights-and-participants/${code}/0`, `/reports/summary/${code}/${f}/${s}/${e}/${id}/...` (gear, enchants, talents, stats), `/reports/table/${ty}/...` (`-2` = All Bosses, `0` = All Trash), `/reports/auras/${code}/...` (buffs & enemy debuffs), `/reports/deaths/${code}/...`, `/reports/casts-events/${code}/...` (`0.01s` cast timestamps; `hostility=1` for enemy casts), and `/reports/interrupts-events/` + `/reports/dispels-events/`.
 
 ### 3.2 Ten Verified Classic+ Forever Combat-Log Quirks (Never Misdiagnose!)
 
-#### Quirk 1 — Flask Display Strings & Exact `sp=` IDs
-Never search `[BUFFS]` for the substring `"Flask"`! Two core flasks omit `"Flask"` from their aura display names in Warcraft Logs:
+#### Quirk 1 — Flask Display Strings, Exact `sp=` IDs & Hyjal/Barrow Zone-Bonus Natural Flasks
+Never search `[BUFFS]` for the substring `"Flask"`! Two core flasks omit `"Flask"` from their aura display names in Warcraft Logs, and Classic+ Forever adds **zone-bonus Natural Flasks** verified across our **180 live endgame logs**:
 
-| Consumable | Exact WCL Buff Display Name | Exact `sp=` ID | Verified Effect (2h, Persists Through Death) |
-| :--- | :--- | :---: | :--- |
-| **Flask of Supreme Power** | `Supreme Power` *(no "Flask"!)* | **`[sp=17628]`** | `+150` Spell Damage (all 6 magic schools). |
-| **Flask of Distilled Wisdom** | `Distilled Wisdom` *(no "Flask"!)* | **`[sp=17627]`** | `+2,000` Maximum Mana. |
-| **Flask of the Titans** | `Flask of the Titans` | **`[sp=17626]`** | `+1,200` Maximum Health (multiplied by Tauren `Endurance`!). |
-| **Flask of Natural Accuracy** | `Flask of Natural Accuracy` | **`[sp=1293740]`** | `+30` Stamina + **`+2%` All Hit** (inside Mount Hyjal, Hyjal Summit, & Barrow Deeps). |
-| **Flask of Natural Aggression** | `Flask of Natural Aggression` | **`[sp=1293741]`** | `+30` Stamina + **`+2%` All Crit** (inside Mount Hyjal, Hyjal Summit, & Barrow Deeps). |
+| Consumable | Exact WCL Buff Display Name | Exact IDs (`item=` / `sp=`) | Live Sightings (of `180`) | Verified Effect (`2h`, Persists Through Death) |
+| :--- | :--- | :---: | :---: | :--- |
+| **Flask of Supreme Power** | `Supreme Power` *(no "Flask"!)* | `[item=13512]` / **`[sp=17628]`** | **`82/180`** | `+150` Spell Damage (all 6 magic schools). Mandatory for all Caster DPS + Ret/Prot Paladins. |
+| **Flask of Natural Aggression** | `Flask of Natural Aggression` | `[item=274274]` / **`[sp=1293741]`** | **`30/180`** | `+30` Stamina + **`+2%` ALL Crit (Melee, Ranged & Spell)** inside **Mount Hyjal, Hyjal Summit & The Barrow Deeps**! **BiS Physical DPS Flask.** |
+| **Flask of Distilled Wisdom** | `Distilled Wisdom` *(no "Flask"!)* | `[item=13511]` / **`[sp=17627]`** | **`30/180`** | `+2,000` Maximum Mana (Resto Druid, Holy Priest, mana-heavy long kills). |
+| **Flask of Natural Accuracy** | `Flask of Natural Accuracy` | `[item=274273]` / **`[sp=1293740]`** | **`6/180`** | `+30` Stamina + **`+2%` Physical & Spell Hit** inside **Mount Hyjal, Hyjal Summit & The Barrow Deeps**! Used by Guardian tanks, Hunters, and hit-starved specs. |
+| **Flask of the Titans** | `Flask of the Titans` | `[item=13510]` / **`[sp=17626]`** | **`6/180`** | `+1,200` Maximum Health (progression tank survivability). |
+| **Flask of Chromatic Resistance** | `Flask of Chromatic Resistance` | `[item=13513]` / **`[sp=17629]`** | **`3/180`** | `+25` All Resistances (situational resist checks). |
 
-*Coaching Rule:* Hit-capped physical DPS (`Fury`, `Arms`, `Rogue`, `MM Hunter`, `Feral`) MUST run **`Flask of Natural Aggression [sp=1293741]`**, never redundant `Natural Accuracy [1293740]` or `Distilled Wisdom [17627]`. See [Consumables & Enchants](./consumables-and-enchants.md) for full class flask tables.
+> [!IMPORTANT]
+> **Hyjal / Barrow Zone-Bonus Natural Flasks — NOT Active in Onyxia's Lair!**
+> - **`Flask of Natural Aggression [item=274274]`** (`[sp=1293741]`, **`+2%` ALL Crit**, `30/180` live logs) and **`Flask of Natural Accuracy [item=274273]`** (`[sp=1293740]`, **`+2%` Physical & Spell Hit**, `6/180` live logs) grant their `+2%` combat bonus **ONLY inside Mount Hyjal, [Hyjal Summit](../bosses/hyjal-summit.md), and [The Barrow Deeps](../bosses/barrow-deeps.md)** — inside **[Onyxia's Lair](../bosses/onyxia.md)**, they grant **only `+30` Stamina**!
+> - Hit-capped physical DPS (`Fury`, `Arms`, `Rogue`, `MM Hunter`, `Feral`, `Enhancement`) MUST run **`Flask of Natural Aggression [item=274274]`** in Hyjal & Barrow Deeps, never redundant `Natural Accuracy [item=274273]` or `Distilled Wisdom [item=13511]`. (`Flask of Natural Precision [item=274275]` / `[sp=1293742]` `+2%` Expertise and `Flask of Natural Swiftness [item=274276]` / `[sp=1293743]` `+2%` Haste exist in the game DB at `0/180` live logs — top parses overwhelmingly favor `Natural Aggression` or `Natural Accuracy`.)
+> - **Universal Crit Elixir (`164/180` Live Logs):** **`Elixir of the Mongoose [item=13452]`** (`[sp=17538]`) grants `+25` Agility + **`+2%` ALL Crit (including Spell Crit)** and is used across melee, hunters, casters, AND healers alongside custom Forever alts `Elixir of the Owl [item=250337]` (`[sp=1250940]`) and `Elixir of the Whale [item=250348]` (`[sp=1250981]`). See [Consumables & Enchants](./consumables-and-enchants.md) for the complete 180-log consumable ledger.
 
 #### Quirk 2 — `Well Fed XP Boost [sp=1243969]` vs. Real Stat `Well Fed` IDs
 Every character on Forever carries a passive `Well Fed XP Boost [sp=1243969]` (`+5%` XP) aura that shares the `"Well Fed"` prefix. **Always key `[BUFFS]` maps by `(name, spellId)`**—never deduplicate by display name alone!
@@ -310,31 +293,37 @@ Every character on Forever carries a passive `Well Fed XP Boost [sp=1243969]` (`
 | `Well Fed` | **`[sp=1249926]`** | Spirit | Valid Priest / Resto Druid drink-food |
 | `Well Fed` | **`[sp=1249927]`** | Healing Power | Valid Healer drink-food |
 
-#### Quirk 3 — Shaman Ground Totems Omit `[BUFFS]` Rows
+#### Quirk 3 — Shaman Ground Totems Omit `[BUFFS]` Rows (and No `Bloodlust` / `Heroism`)
 Classic+ Forever does **not** emit `SPELL_AURA_APPLIED` rows in WCL `[BUFFS]` for `Strength of Earth`, `Grace of Air`, `Mana Spring`, or `Windfury Totem` (even on `#1` parses).
-- **How to Audit Shaman Totems:** Check cast events for **`Totemic Call [sp=437009]`** (deploys all 4 configured totems in **1 GCD**, `30s` CD) and **`Totemic Recall [sp=36936]`** (destroys totems to refund `25%` mana), and verify `Windfury Totem` coverage via **`Windfury Totem [sp=10610]`** extra-attack hits on raid members' damage tables!
+- **How to Audit Alliance Dwarf Shaman Totems:** Check cast events for **`Totemic Call [sp=437009]`** (deploys all 4 configured totems in **1 GCD**, `30s` CD) and **`Totemic Recall [sp=36936]`** (destroys totems to refund `25%` mana), and verify `Windfury Totem` coverage via **`Windfury Totem [sp=10610]`** extra-attack hits on raid members' damage tables!
 - **Stacking Verified:** `Windfury Totem [sp=10610]` **stacks with the Enhancement Shaman's own 2H `Windfury Weapon [sp=439440]`** AND with `Grace of Air Totem` (`EV-0102`)! (However, `Windfury Totem` hits and `Windfury Weapon` hits do *not* trigger each other, nor do shield strikes or off-hand autos roll `Windfury Totem`.)
+- **No `Bloodlust` or `Heroism` in Phase 1 (`0/180` Live Logs):** Never flag a Shaman for missing `Bloodlust` or `Heroism` — neither spell exists in Classic+ Forever Phase 1!
 
-#### Quirk 4 — Temporary Weapon Stones/Oils Stack With Poisons & Windfury
+#### Quirk 4 — Temporary Weapon Stones/Oils Stack With Poisons & Windfury (180-Log Ground Truth)
 Unlike 2004 Vanilla where Windfury Totem, Rogue Poisons, and Sharpening Stones/Oils fought over the single weapon-enchant slot, **Classic+ Forever separates Temporary Weapon Stones/Oils from Poisons AND from `Windfury Totem` / `Windfury Weapon`**:
-- **Warriors / Prot Tanks / Ret / Enhancement:** Permanent enchant (`Crusader` or `+65 SP [ench=7662]`) + **`Elemental Sharpening Stone (+2% Crit)`** (or `Dense Sharpening Stone +8` / `Wizard Oil`) + **`Windfury Totem [sp=10610]`** (and **`Windfury Weapon [sp=439440]`** on Enhancement) ALL stack simultaneously!
-- **Rogues:** Permanent weapon enchants + **`Elemental/Dense Sharpening Stone`** (or Weightstone) + **`Instant Poison VI` / `Deadly Poison IV`** + **`Windfury Totem [sp=10610]`** ALL stack simultaneously! A bare weapon lacking a stone/oil is always an unforced error.
+- **Warriors / Prot Tanks / Ret / Enhancement / Feral:** Permanent enchant (`Crusader` or `+65 SP [ench=7662]`) + **`Elemental Sharpening Stone [item=18262]`** (`+2%` Crit, `38/180` live logs), **`Dense Weightstone [item=12643]`** (`+8` dmg, `12/180` — BiS Feral maces & Mace Warriors), **`Dense Sharpening Stone [item=12404]`** (`+8` dmg, `10/180` — BiS Feral polearms), or **`Wizard Oil [item=20750]`** (`+24` SP) + **`Windfury Totem [sp=10610]`** (and **`Windfury Weapon [sp=439440]`** on Enhancement) ALL stack simultaneously!
+- **Casters, Healers & Hunter Stat-Sticks:** Live Phase 1 logs confirm **`100%` of live casters use `Wizard Oil [item=20750]`** (`60/180` logs) and healers / MM Hunters use **`Lesser Mana Oil [item=20747]`** (`34/180` logs — `6/6` MM Hunters, `5/6` Resto Druids, `5/6` Holy Priests).
+- **Warlock `Major Spellstone [item=13603]` / Firestone Logging Caveat:** Although `wowsims/forever` models a second class-imbue slot for Warlock stones, live WCL gear logs across all `180` endgame audits show **`0/180` Spellstone/Firestone sightings** (`11/12` top Warlocks show only `Wizard Oil [item=20750]` in `tempEnchName`). Never treat Warlock Spellstone dual-stacking as WCL-verified!
+- **Rogues:** Permanent weapon enchants + **`Elemental Sharpening Stone [item=18262]`** / **`Dense Sharpening Stone [item=12404]`** (or **`Dense Weightstone [item=12643]`**) + **`Instant Poison VI` / `Deadly Poison IV`** + **`Windfury Totem [sp=10610]`** ALL stack simultaneously! A bare weapon lacking a stone/oil is always an unforced error.
 
 #### Quirk 5 — Shared `20.0s` `Blackhand's Breadth [sp=1318944]` Enemy Debuff
-On Forever, **`Blackhand's Breadth [item=13965]`** grants passive `+1%` Crit plus an on-use `5m` CD (`[sp=1318944]`, `20.0s` duration) that marks the boss for **`+5%` Crit for the caster** (**doubled to `+10%` vs. Orcs and Ogres**).
+On Forever, **`Blackhand's Breadth [item=13965]`** grants passive `+1%` Crit plus an on-use `5m` CD (`[sp=1318944]`, `20.0s` duration) that marks the boss for **`+5%` Crit for the caster** (**doubled to `+10%` vs. Blackrock/Ogre creature targets**).
 - **Live Adoption (2026-12-30 Top-20 Meta):** Equipped on **`1,422 / 3,640` (`39.1%`)** physical/hybrid parses in [Hyjal Summit](../bosses/hyjal-summit.md) (`95.0%` BM, `92.3%` Feral, `90.8%` MM, `62.3%` Survival, `56.9%` Enhancement) and **`1,086 / 2,508` (`43.3%`)** in [The Barrow Deeps](../bosses/barrow-deeps.md) (`95.0%` BM, `93.3%` Feral, `89.4%` MM).
 - **The Live Overwrite Trap:** In WCL Forever combat logs, `[sp=1318944]` occupies a **shared single-instance enemy debuff slot** — when two raiders press it within `20.0s` of each other, the second activation overwrites the first! (In Hyjal log `zaw8bdDGL9qJThPH`, `9` overlapping pops wasted `98.44s` directly—including a triple-stack inside `13.6s` on Ancient of Decay—plus `2` late clips for `133.1s` total lost crit uptime.)
 - **Mandatory Raid Rule:** Never blind-macro `Blackhand's Breadth` onto opener macros across multiple raiders; assign a strict **`20.0s` stagger order** (`0:05 → 0:25 → 0:45 → 1:05`).
 
-#### Quirk 6 — Live Patch Nerfs & Pre-Nerf Log Contamination (`Shadow Oil`, `Dragonbreath Chili`, `Flame Lash`)
+#### Quirk 6 — Live Patch Nerfs, Pre-Nerf Log Contamination & Live-Log-Verified `Heart of Wyrmthalak [item=22321]`
 > [!WARNING]
-> **Critical Benchmarking Warning for Analysts:** Older Phase 1 `#1` logs on `forever.warcraftlogs.com` still reflect **pre-nerf 100% Spell Power scaling** on `Dragonbreath Chili` and `Shadow Oil`. **NEVER coach a current raider to chase pre-nerf proc numbers or swap onto post-nerf `Shadow Oil`!**
+> **Critical Benchmarking & Attribution Rules (180-Log Ground Truth):**
+> 1. Older Phase 1 `#1` logs on `forever.warcraftlogs.com` still reflect **pre-nerf 100% Spell Power scaling** on `Dragonbreath Chili` and `Shadow Oil`. **NEVER coach a current raider to chase pre-nerf proc numbers or swap physical melee off `Elemental Sharpening Stone [item=18262]` onto post-nerf `Shadow Oil`!**
+> 2. **`Flame Lash [sp=27655]` (`46/180` Live Logs) Is `Heart of Wyrmthalak [item=22321]` — NOT a Fire Imbue Scroll!** Always attribute `Flame Lash [sp=27655]` strictly to the **`Heart of Wyrmthalak [item=22321]`** trinket proc.
+> 3. **Alliance Hyjal Forest/Grassland Biome Trinkets:** In [Hyjal Summit](../bosses/hyjal-summit.md) (`13/13` Forest/Grassland bosses), Alliance raiders gain tripled outdoor bonuses from **`Cleansed Vilebranch Icon [item=270276]`** (Casters) and **`Cleansed Vilebranch Medallion [item=270275]`** (Physical DPS).
 
-| Item / Proc | Exact IDs | Live Patch 1.60.1 Engine Reality | Pre-Nerf `#1` Log Artifact vs. Post-Nerf Reality | Actionable Coaching Rule |
+| Item / Proc | Exact IDs | Live Patch 1.60.1 Engine Reality | Live 180-Log & Top-20 Meta Reality | Actionable Coaching Rule |
 | :--- | :--- | :--- | :--- | :--- |
-| **Shadow Oil** | `[item=3824]`<br>`Shadow Bolt [sp=350026]` | **`10.0s` ICD** (`EV-0016`), `15%` proc chance, **`0%` SP scaling (`SPCoef = 0`)**. | Pre-nerf SP hybrids hit `373.3` avg (`18–25 DPS`). **Post-nerf (live 2026-12-30 logs):** hits only **`78.6` avg (`3.1–4.8 DPS`)**! | **STOP USING on melee/Enhancement!** Swapping off `Elemental Sharpening Stone (+2% Crit)` onto `Shadow Oil` dropped Enhancement `Flurry` from `88.8% → 72.9%` and lost `50–160 DPS`. Even Prot Paladins outperform it post-nerf with `Wizard Oil`. *(Discrepancy: some older pre-nerf Prot Paladin `#1` deep-dives still show `17–24 DPS` Shadow Oil.)* |
-| **Dragonbreath Chili** | `[item=12217]`<br>Buff `[sp=15852]`<br>Dmg `[sp=15851]` | **Stacks ON TOP of `Well Fed`!** `5%` proc on melee hit, **`10.0s` ICD**, `10 yd` frontal Fire cone, `65` base dmg, **`0%` SP scaling (`SPCoef = 0`)**. | Pre-nerf SP hybrids hit `308–664` avg (**`252.1 DPS`** on pre-nerf `#1` Council Enh!). **Post-nerf:** **`~62–76` avg (`0.7–3 DPS` ST / `~9 DPS` AoE)**. | **Still eat 100% of the time** on melee/tanks because it stacks freely alongside `Well Fed` for zero slot cost — just **subtract pre-nerf Chili gaps** when comparing against older `#1` benchmarks! |
-| **Flame Lash** *(Heart of Wyrmthalak)* | `[item=22321]`<br>Trig `[sp=27656]`<br>Dmg `[sp=27655]` | **`1.95 PPM`** (`EV-0133`) on all landed melee & ranged hits; **`112–168` Fire dmg** (`140` avg), **`3×` dmg vs. Orcs**, **`0%` SP scaling (`SPCoef = 0`)**, `+13` Fire Res. | Still the **#1 universal physical/hybrid staple trinket** (`12–21 DPS` ST): **`2,065 / 3,640` (`56.7%`)** Hyjal Top-20 (`88.5%` SV, `86.9%` Fury, `79.6%` Enh, `77.7%` Arms) & **`1,630 / 2,508` (`65.0%`)** Barrow Top-20 (`94.4%` SV, `87.2%` Fury/Assassination, `85.6%` Enh). | Keep equipped across almost all physical/hybrid specs (and ignore outdated claims that Fire Power elixirs scale `Flame Lash`). |
+| **Flame Lash** *(Heart of Wyrmthalak)* | `[item=22321]`<br>Trig `[sp=27656]`<br>Dmg `[sp=27655]` | **`1.95 PPM`** (`EV-0133`) on all landed melee & ranged hits; **`112–168` Fire dmg** (`140` avg), **`3×` dmg vs. Blackrock Spire creature targets**, **`0%` SP scaling (`SPCoef = 0`)**, `+13` Fire Res. | **Confirmed in `46/180` live endgame logs** & **#1 universal physical/hybrid staple trinket** (`12–21 DPS` ST): **`2,065 / 3,640` (`56.7%`)** Hyjal Top-20 (`88.5%` SV, `86.9%` Fury, `79.6%` Enh, `77.7%` Arms) & **`1,630 / 2,508` (`65.0%`)** Barrow Top-20 (`94.4%` SV, `87.2%` Fury/Assassination, `85.6%` Enh). | Keep equipped across almost all physical/hybrid specs; `Flame Lash [sp=27655]` comes strictly from `Heart of Wyrmthalak [item=22321]` (ignore outdated claims that Fire Power elixirs scale it or that it comes from a weapon imbue). |
+| **Dragonbreath Chili** | `[item=12217]`<br>Buff `[sp=15852]`<br>Dmg `[sp=15851]` | **Stacks ON TOP of `Well Fed`!** `5%` proc on melee hit, **`10.0s` ICD**, `10 yd` frontal Fire cone, `65` base dmg, **`0%` SP scaling (`SPCoef = 0`)**. | **Confirmed in `51/180` live logs.** Pre-nerf SP hybrids hit `308–664` avg (**`252.1 DPS`** on pre-nerf `#1` Council Enh!). **Post-nerf:** **`~62–76` avg (`0.7–3 DPS` ST / `~9 DPS` AoE)**. | **Still eat 100% of the time** on melee/tanks because it stacks freely alongside `Well Fed` for zero slot cost — just **subtract pre-nerf Chili gaps** when comparing against older `#1` benchmarks! |
+| **Shadow Oil** | `[item=3824]`<br>`Shadow Bolt [sp=350026]` | **`10.0s` ICD** (`EV-0016`), `15%` proc chance, **`0%` SP scaling (`SPCoef = 0`)**. | Seen in `13/180` live logs (`4/6` Ret, `4/6` Enh, `2/6` Prot Pal), down sharply from pre-nerf `373.3` avg (`18–25 DPS`) to **`78.6` avg (`3.1–4.8 DPS`)** post-nerf! | **Prefer `Elemental Sharpening Stone [item=18262]` (`+2%` Crit) on physical/Enhancement** (swapping off it dropped Enhancement `Flurry` from `88.8% → 72.9%` and lost `50–160 DPS`) and **`Wizard Oil [item=20750]`** on Prot Paladins. *(Discrepancy: older pre-nerf `#1` logs still show `17–24 DPS` Shadow Oil.)* |
 
 #### Quirk 7 — Chained Trash Mobs Stripped From Boss Parse Damage
 If a raid chains live trash mobs into a boss pull (e.g., `Deepscar Seer` into `Chillhowl` in [The Barrow Deeps](../bosses/barrow-deeps.md)), WCL **keeps the full pull duration in the boss DPS denominator while stripping `100%` of damage dealt to the trash mob (`0` parse credit)**. Whenever an entire raid mysteriously grey/green-parses a single encounter, inspect `[DAMAGE_TAKEN_BY_EACH_ENEMY_TARGET]` before blaming rotations.
@@ -433,7 +422,7 @@ Bosses can receive at most **ONE `MajorArmorReduction` (`-2,250`) + ONE `MinorAr
 | **Blood Pact** (R5) | `[sp=11767]` | **Party-Only `20–30 yd`** | **`+54` Stamina** (Imp passive) | **Tank Group** on lethal tank-buster bosses (`Nythus`, `Umbrinoth`). |
 | **Dark Inspiration** | `[sp=1326168]` | **Party-Only** (`10s` proc) | **`+3%–15%` Spirit** on Shadow Priest `Mind Blast` & full `Mind Flay` | **Healer / Holy Priest / Resto Druid Group!** |
 | **Power Infusion** *(Individual)* | `[sp=10060]` | Target + **Self** (`15s`, `3m` CD) | **`+20%` Spell Damage AND `+20%` Healing Done** to **BOTH** target and Priest caster! | Sync with caster burst or heavy raid-healing windows! |
-| **Party Gear Auras** | `Atiesh` (`28142–28145`), `Darkspear [16939]`, `Admiral's Hat [12022]`, `Headmaster's Charge [18264]` | **Party-Only** | Crit / SP / MP5 / Healing / Stam / Int | Place holders in matching DPS/Healer parties (`Atiesh` stacks per staff in party). |
+| **Party Gear & Proc Auras** | `Atiesh` (`28142–28145`), `Admiral's Hat [sp=12022]`, `Headmaster's Charge [sp=18264]`, `Gnomish Battle Chicken [item=10725]` (`Battle Squawk [sp=23060]`) | **Party-Only** | Crit / SP / MP5 / Healing / Stam / Int / `+5%` Melee Haste (`12/180` live logs) | Place holders in matching DPS/Healer parties (`Atiesh` stacks per staff in party; stack `Battle Chicken` procs in the top melee party). |
 
 #### Classic+ Forever Camp Structure Buffs (1-Hour Raid-Buff Fallbacks)
 
@@ -457,7 +446,7 @@ When a class buff is missing in 10-man ([The Barrow Deeps](../bosses/barrow-deep
 
 - **Consumables, Flasks, Food & Enchants (`sp=` / `ench=`):** [Consumables & Enchants Ledger](./consumables-and-enchants.md)
 - **Sim APL Rotations (`wowsims/forever`):** [APL Repository Index](../apls/README.md)
-- **Phase 1 Raid Boss & Speedrun Brains:** [Hyjal Summit (Zone 3002, 20m)](../bosses/hyjal-summit.md) · [The Barrow Deeps (Zone 3003, 10m)](../bosses/barrow-deeps.md)
+- **Phase 1 Raid Boss & Speedrun Brains:** [Hyjal Summit (Zone 3002, 20m)](../bosses/hyjal-summit.md) · [The Barrow Deeps (Zone 3003, 10m)](../bosses/barrow-deeps.md) · [Onyxia's Lair (40m)](../bosses/onyxia.md)
 - **Class & Spec Brains:**
   - **Warriors:** [Arms](../classes/warrior-arms.md) · [Fury](../classes/warrior-fury.md) · [Protection](../classes/warrior-protection.md)
   - **Paladins:** [Holy](../classes/paladin-holy.md) · [Protection](../classes/paladin-protection.md) · [Retribution](../classes/paladin-retribution.md)

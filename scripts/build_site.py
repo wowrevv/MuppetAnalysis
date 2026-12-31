@@ -124,6 +124,834 @@ FAVICON_DATA_URI = (
 )
 
 FORBIDDEN_RE = re.compile(r"\b(dbm_da|combat[-_ ]?timer|libcync|rotation\s+bot)\b", re.IGNORECASE)
+KNOWN_ITEM_IDS = set()
+KNOWN_SPELL_IDS = set()
+KNOWN_ENCH_IDS = set()
+MARKET_PRICES = {}
+MARKET_META = {}
+RECIPES_DATA = {}
+ICONS_MAP = {"items": {}, "spells": {}, "enchants": {}}
+SPEC_CONSUMABLES = {}
+CACHED_ICON_FILES = set()
+CURRENT_REL_ROOT = ""
+
+
+def load_market_data():
+    """Load cached TSM US PvP Alliance prices, crafting recipes, Wowhead icon map, and spec loadouts."""
+    global MARKET_PRICES, MARKET_META, RECIPES_DATA, ICONS_MAP, SPEC_CONSUMABLES, CACHED_ICON_FILES
+    data_dir = WIKI_DIR / "data"
+    p_file = data_dir / "prices_us_pvp_alliance.json"
+    if p_file.exists():
+        raw = json.loads(p_file.read_text(encoding="utf-8"))
+        MARKET_PRICES = raw.get("items", {})
+        MARKET_META = {k: raw.get(k, "") for k in ("realm", "faction", "updatedAt", "count")}
+    r_file = data_dir / "recipes_forever.json"
+    if r_file.exists():
+        RECIPES_DATA = json.loads(r_file.read_text(encoding="utf-8"))
+    i_file = data_dir / "icons_map.json"
+    if i_file.exists():
+        ICONS_MAP = json.loads(i_file.read_text(encoding="utf-8"))
+    s_file = data_dir / "spec_consumables.json"
+    if s_file.exists():
+        SPEC_CONSUMABLES = json.loads(s_file.read_text(encoding="utf-8"))
+    icons_dir = ASSETS_DIR / "icons"
+    CACHED_ICON_FILES = {p.stem for p in icons_dir.glob("*.jpg")} if icons_dir.exists() else set()
+
+
+def item_price_copper(item_id):
+    p = MARKET_PRICES.get(str(item_id))
+    if p:
+        val = int(p.get("min") or p.get("mkt") or 0)
+        if val > 0:
+            return val
+    m = (RECIPES_DATA.get("materials") or {}).get(str(item_id))
+    if m and m.get("vendor"):
+        return int(m["vendor"])
+    return 0
+
+
+def item_name_resolved(item_id, fallback=""):
+    p = MARKET_PRICES.get(str(item_id))
+    if p and p.get("name"):
+        return p["name"]
+    m = (RECIPES_DATA.get("materials") or {}).get(str(item_id))
+    if m and m.get("name"):
+        return m["name"]
+    return fallback or f"Item {item_id}"
+
+
+def fmt_gold_html(copper):
+    c = int(round(copper or 0))
+    if c <= 0:
+        return '<span class="gold-price" style="color:var(--text-dim);">—</span>'
+    g, rem = divmod(c, 10000)
+    s, cop = divmod(rem, 100)
+    parts = []
+    if g:
+        parts.append(f'<span class="g">{g:,}g</span>')
+    if s or g:
+        parts.append(f'<span class="s">{s:02d}s</span>' if g else f'<span class="s">{s}s</span>')
+    if not g and cop:
+        parts.append(f'<span class="c">{cop:02d}c</span>' if s else f'<span class="c">{cop}c</span>')
+    return f'<span class="gold-price">{" ".join(parts)}</span>'
+
+
+def fmt_gold_plain(copper):
+    c = int(round(copper or 0))
+    if c <= 0:
+        return "—"
+    g, rem = divmod(c, 10000)
+    s, cop = divmod(rem, 100)
+    if g:
+        return f"{g:,}g {s:02d}s"
+    if s:
+        return f"{s}s {cop:02d}c" if cop else f"{s}s"
+    return f"{cop}c"
+
+
+def icon_img_html(kind, eid, rel_root="", fallback_icon=""):
+    """Return local 16x16 WoW icon <img> if cached in assets/icons/."""
+    ic = ""
+    if kind == "item":
+        ic = ICONS_MAP.get("items", {}).get(str(eid), "")
+    elif kind == "spell":
+        ic = ICONS_MAP.get("spells", {}).get(str(eid), "")
+    ic = (ic or fallback_icon or "").strip().lower()
+    if ic and ic in CACHED_ICON_FILES:
+        return f'<img class="wh-icon" src="{rel_root}assets/icons/{ic}.jpg" alt="" loading="lazy" width="16" height="16"/>'
+    return ""
+
+
+def wh_item_link_html(item_id, name, rel_root=""):
+    lbl = html.escape(name)
+    url = html.escape(wh_url("item", int(item_id), name), quote=True)
+    ic = icon_img_html("item", item_id, rel_root)
+    return f'<a class="wh-link" href="{url}" target="_blank" rel="noopener">{ic}{lbl}</a>'
+
+
+def wh_spell_link_html(spell_id, name, rel_root="", fallback_icon="spell_holy_greaterheal"):
+    lbl = html.escape(name)
+    url = html.escape(wh_url("spell", int(spell_id), name), quote=True)
+    ic = icon_img_html("spell", spell_id, rel_root, fallback_icon=fallback_icon)
+    return f'<a class="wh-link" href="{url}" target="_blank" rel="noopener">{ic}{lbl}</a>'
+
+
+def auctionator_shopping_list(list_name, items):
+    """Exact MalteNilsson/WoWCraft Auctionator import format: ListName^\"Name\";;;;;;;;;;;;;qty^..."""
+    clean_title = re.sub(r"[\r\n^]+", " ", list_name).strip()
+    terms = []
+    for it in items:
+        nm = re.sub(r'["^]+', "", (it.get("name") or "")).strip()
+        qty = max(1, int(it.get("qty") or 1))
+        if nm:
+            terms.append(f'"{nm}";;;;;;;;;;;;;{qty}')
+    return "^".join([clean_title] + terms) if terms else ""
+
+
+def tsm_shopping_string(items):
+    terms = []
+    for it in items:
+        iid = int(it.get("itemId") or 0)
+        qty = max(1, int(it.get("qty") or 1))
+        if iid > 0:
+            terms.append(f"i:{iid}/x{qty}")
+    return ";".join(terms)
+
+
+def compute_spec_consumables(slug):
+    """Resolve cheapest live US PvP Alliance option per slot + total 2h cost + shopping list."""
+    spec = SPEC_CONSUMABLES.get(slug)
+    if not spec:
+        return None
+    resolved_rows = []
+    shop_agg = {}  # itemId -> {itemId, name, qty}
+    core_total = 0
+    opt_total = 0
+    for sl in spec.get("slots", []):
+        opts = sl.get("options", [])
+        if not opts:
+            continue
+        ah_opts = [o for o in opts if not o.get("bop") and item_price_copper(o["itemId"]) > 0]
+        priced_opts = []
+        for o in opts:
+            cp = 0 if o.get("bop") else item_price_copper(o["itemId"])
+            priced_opts.append({**o, "copper": cp})
+
+        cheapest_saved = 0
+        cheapest_vs = None
+        if sl.get("pick_cheapest", True) and len(ah_opts) > 1:
+            priced_ah = [o for o in priced_opts if not o.get("bop") and o["copper"] > 0]
+            best = min(priced_ah, key=lambda o: o["copper"])
+            alts = [o for o in priced_opts if o["itemId"] != best["itemId"]]
+            pricier = [o for o in priced_ah if o["itemId"] != best["itemId"]]
+            if pricier:
+                ref = max(pricier, key=lambda o: o["copper"])
+                cheapest_saved = ref["copper"] - best["copper"]
+                cheapest_vs = ref
+        else:
+            best = priced_opts[0]
+            alts = priced_opts[1:]
+
+        qty = int(sl.get("qty") or 1)
+        line_cost = best["copper"] * qty
+        is_core = sl.get("tier", "core") == "core"
+        if is_core:
+            core_total += line_cost
+            if not best.get("bop"):
+                iid = int(best["itemId"])
+                if iid in shop_agg:
+                    shop_agg[iid]["qty"] += qty
+                else:
+                    shop_agg[iid] = {"itemId": iid, "name": item_name_resolved(iid, best["name"]), "qty": qty}
+        else:
+            opt_total += line_cost
+
+        resolved_rows.append({
+            "slot": sl["slot"],
+            "qty": qty,
+            "tier": sl.get("tier", "core"),
+            "best": best,
+            "alts": alts,
+            "line_cost": line_cost,
+            "saved": cheapest_saved,
+            "saved_vs": cheapest_vs,
+            "pick_cheapest": sl.get("pick_cheapest", True),
+        })
+
+    shop_items = list(shop_agg.values())
+    auct_str = auctionator_shopping_list(f"Muppets {spec['label']} Raid", shop_items)
+    tsm_str = tsm_shopping_string(shop_items)
+    return {
+        "spec": spec,
+        "rows": resolved_rows,
+        "shop_items": shop_items,
+        "core_total": core_total,
+        "opt_total": opt_total,
+        "auct_str": auct_str,
+        "tsm_str": tsm_str,
+    }
+
+
+def render_spec_consumables_widget(slug, rel_root=""):
+    data = compute_spec_consumables(slug)
+    if not data:
+        return ""
+    spec = data["spec"]
+    updated = (MARKET_META.get("updatedAt") or "")[:16].replace("T", " ") + " UTC"
+    auct_js = html.escape(json.dumps(data["auct_str"]), quote=True)
+    tsm_js = html.escape(json.dumps(data["tsm_str"]), quote=True)
+
+    tr_rows = []
+    for r in data["rows"]:
+        best = r["best"]
+        b_link = wh_item_link_html(best["itemId"], best["name"], rel_root)
+        badge = ""
+        if r["saved"] > 0 and r["saved_vs"]:
+            badge = f'<span class="cheapest-pill" title="Auto-selected cheapest equivalent buff">Cheapest · saves {fmt_gold_plain(r["saved"])}</span>'
+        elif best.get("bop"):
+            badge = '<span class="bop-pill">BoP / Farm</span>'
+        if r["tier"] != "core":
+            badge += '<span class="bop-pill" style="background:rgba(245,158,11,0.12);color:#fbbf24;border-color:rgba(245,158,11,0.3);">Situational</span>'
+
+        alt_parts = []
+        if best.get("note"):
+            alt_parts.append(html.escape(best["note"]))
+        for a in r["alts"]:
+            a_price = "BoP" if a.get("bop") else fmt_gold_plain(a["copper"])
+            alt_parts.append(f'Alt: {wh_item_link_html(a["itemId"], a["name"], rel_root)} ({html.escape(a_price)})')
+        alt_html = f'<span class="alt-note">{" · ".join(alt_parts)}</span>' if alt_parts else ""
+
+        unit_html = '<span class="bop-pill">BoP</span>' if best.get("bop") else fmt_gold_html(best["copper"])
+        tot_html = "—" if best.get("bop") else fmt_gold_html(r["line_cost"])
+        tr_rows.append(
+            f'<tr>'
+            f'<td class="col-sticky col-key" data-label="Slot"><strong>{html.escape(r["slot"])}</strong></td>'
+            f'<td class="col-wide" data-label="Recommended (Cheapest Equiv)">{b_link}{badge}{alt_html}</td>'
+            f'<td class="col-num" data-label="2h Qty" style="text-align:center">{r["qty"]}×</td>'
+            f'<td class="col-num" data-label="Unit AH" style="text-align:right">{unit_html}</td>'
+            f'<td class="col-num" data-label="2h Total" style="text-align:right">{tot_html}</td>'
+            f'</tr>'
+        )
+
+    return f"""
+    <section id="raid-consumables-shopping-list" class="shop-card">
+      <div class="shop-head">
+        <div>
+          <h2 class="shop-title" style="margin:0;border:none;padding:0;">Raid Consumables &amp; Live US PvP Alliance Shopping List</h2>
+          <p class="shop-sub">Every top-tier consumable &amp; Engineering item for <strong>{html.escape(spec['label'])}</strong> · Cheapest equivalent buffs auto-selected · TSM Forever PvP US Alliance ({html.escape(updated)})</p>
+        </div>
+        <div class="shop-total-box">
+          <div class="shop-total-pill">2h Core Raid Cost: {fmt_gold_html(data['core_total'])}</div>
+        </div>
+      </div>
+      <p style="margin:0 0 0.65rem;font-size:0.84rem;color:var(--text-body);">{html.escape(spec.get('notes', ''))}</p>
+      <div class="shop-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick='copyText({auct_js}, "Copied Auctionator Shopping List for {html.escape(spec["label"])}!")'>Copy Auctionator Shopping List ({len(data['shop_items'])} items)</button>
+        <button type="button" class="btn btn-sm" onclick='copyText({tsm_js}, "Copied TSM Shopping Search!")'>Copy TSM Search</button>
+        <a class="btn btn-sm btn-ghost" href="{rel_root}wiki/mechanics/consumables-and-enchants.html">All 28 Specs &amp; Enchant Costs →</a>
+      </div>
+      <details style="margin-bottom:0.75rem;">
+        <summary style="cursor:pointer;font-size:0.78rem;color:var(--text-muted);font-weight:600;">Preview Auctionator Import String (Auctionator → Shopping → Import)</summary>
+        <div class="shop-preview">{html.escape(data['auct_str'])}</div>
+      </details>
+      <div class="table-shell mobile-cards">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-sticky" style="text-align:left">Slot</th>
+                <th class="col-wide" style="text-align:left">Recommended (Cheapest Equivalent Auto-Selected)</th>
+                <th class="col-num" style="text-align:center">2h Qty</th>
+                <th class="col-num" style="text-align:right">Unit AH</th>
+                <th class="col-num" style="text-align:right">2h Total</th>
+              </tr>
+            </thead>
+            <tbody>{"".join(tr_rows)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>"""
+
+
+def resolve_enchant_cost(entry):
+    """Resolve exact reagent breakdown, live US PvP Alliance crafting cost, and AH buy list for one missing enchant."""
+    by_spell = RECIPES_DATA.get("by_spell") or {}
+    by_item = RECIPES_DATA.get("by_item") or {}
+    manual = RECIPES_DATA.get("manual") or {}
+
+    mats = {}
+    vendor_copper = 0
+    bop_note = ""
+    ah_buy_items = []
+    rec_link_kind = "spell"
+    rec_link_id = 0
+    rec_icon = "spell_holy_greaterheal"
+
+    if entry.get("buyItemId"):
+        iid = int(entry["buyItemId"])
+        rec_link_kind, rec_link_id = "item", iid
+        rec_icon = ICONS_MAP.get("items", {}).get(str(iid), "inv_misc_armorkit_09")
+        ah_unit = item_price_copper(iid)
+        # Compare finished AH price vs crafting mats if recipe exists
+        craft_rec = by_item.get(str(iid))
+        craft_tot = 0
+        craft_mats = {}
+        if craft_rec and craft_rec.get("materials"):
+            for mid, q in craft_rec["materials"].items():
+                craft_mats[str(mid)] = int(q)
+                craft_tot += item_price_copper(mid) * int(q)
+        if craft_tot > 0 and (ah_unit == 0 or craft_tot < ah_unit):
+            mats = craft_mats
+            total_cost = craft_tot
+            bop_note = f"Craft cheaper ({fmt_gold_plain(craft_tot)}) than AH buyout ({fmt_gold_plain(ah_unit)})" if ah_unit else "Craft from mats"
+        else:
+            total_cost = ah_unit
+            ah_buy_items = [{"itemId": iid, "name": item_name_resolved(iid, entry["rec"]), "qty": 1, "copper": ah_unit}]
+            if craft_tot > 0:
+                bop_note = f"Direct AH buyout ({fmt_gold_plain(ah_unit)}) beats crafting mats ({fmt_gold_plain(craft_tot)})"
+    elif entry.get("manualKey") and entry["manualKey"] in manual:
+        m = manual[entry["manualKey"]]
+        rec_link_kind = "item" if m.get("itemId") else "spell"
+        rec_link_id = int(m.get("itemId") or m.get("spellId") or 0)
+        rec_icon = m.get("icon", "inv_misc_gem_02")
+        mats = {str(k): int(v) for k, v in (m.get("materials") or {}).items()}
+        vendor_copper = int(m.get("vendor_copper") or 0)
+        bop_note = m.get("bop_note", "")
+        total_cost = vendor_copper + sum(item_price_copper(mid) * q for mid, q in mats.items())
+    elif entry.get("recipeSpellId"):
+        sid = str(entry["recipeSpellId"])
+        rec_link_kind, rec_link_id = "spell", int(sid)
+        r = by_spell.get(sid) or {}
+        rec_icon = r.get("icon") or "spell_holy_greaterheal"
+        mats = {str(k): int(v) for k, v in (r.get("materials") or {}).items()}
+        total_cost = sum(item_price_copper(mid) * q for mid, q in mats.items())
+    else:
+        total_cost = 0
+
+    mat_rows = []
+    if ah_buy_items:
+        mat_rows = ah_buy_items
+    else:
+        for mid, q in mats.items():
+            u = item_price_copper(mid)
+            nm = item_name_resolved(mid)
+            mat_rows.append({"itemId": int(mid), "name": nm, "qty": q, "copper": u, "bop": u == 0})
+
+    return {
+        "total_cost": total_cost,
+        "vendor_copper": vendor_copper,
+        "bop_note": bop_note,
+        "mat_rows": mat_rows,
+        "link_kind": rec_link_kind,
+        "link_id": rec_link_id,
+        "icon": rec_icon,
+    }
+
+
+def render_missing_enchants_widget(att, rel_root=""):
+    missing = att.get("missing_enchants") or []
+    if not missing:
+        return ""
+
+    rows_html = []
+    agg_ah = {}  # itemId -> {itemId, name, qty, copper}
+    grand_total = 0
+    total_vendor = 0
+
+    for entry in missing:
+        res = resolve_enchant_cost(entry)
+        grand_total += res["total_cost"]
+        total_vendor += res["vendor_copper"]
+
+        eq_html = wh_item_link_html(entry["itemId"], entry["item"], rel_root) if entry.get("itemId") else html.escape(entry.get("item", "—"))
+        if res["link_id"]:
+            rec_html = (
+                wh_item_link_html(res["link_id"], entry["rec"], rel_root)
+                if res["link_kind"] == "item"
+                else wh_spell_link_html(res["link_id"], entry["rec"], rel_root, fallback_icon=res["icon"])
+            )
+        else:
+            rec_html = html.escape(entry["rec"])
+
+        mat_parts = []
+        for mr in res["mat_rows"]:
+            iid, qty, nm, u = mr["itemId"], mr["qty"], mr["name"], mr["copper"]
+            if not mr.get("bop") and u > 0:
+                if iid in agg_ah:
+                    agg_ah[iid]["qty"] += qty
+                else:
+                    agg_ah[iid] = {"itemId": iid, "name": nm, "qty": qty, "copper": u}
+                mat_parts.append(f'{qty}× {wh_item_link_html(iid, nm, rel_root)} ({fmt_gold_plain(u)})')
+            else:
+                mat_parts.append(f'{qty}× {wh_item_link_html(iid, nm, rel_root)} <span class="bop-pill">BoP</span>')
+        if res["vendor_copper"]:
+            mat_parts.append(f'+ {fmt_gold_plain(res["vendor_copper"])} quest fee')
+        if res["bop_note"]:
+            mat_parts.append(f'<span class="alt-note">{html.escape(res["bop_note"])}</span>')
+
+        mats_cell = ", ".join(p for p in mat_parts if not p.startswith("<span class=\"alt-note")) + "".join(p for p in mat_parts if p.startswith("<span class=\"alt-note"))
+        rows_html.append(
+            f'<tr>'
+            f'<td class="col-sticky col-key" data-label="Slot"><strong>{html.escape(entry["slot"])}</strong></td>'
+            f'<td data-label="Equipped">{eq_html}<span class="alt-note" style="color:#f87171;">{html.escape(entry.get("current", "Bare"))}</span></td>'
+            f'<td class="col-wide" data-label="Recommended Enchant">{rec_html}</td>'
+            f'<td class="col-wide" data-label="Crafting Mats / Source">{mats_cell or "—"}</td>'
+            f'<td class="col-num" data-label="Est. Cost" style="text-align:right">{fmt_gold_html(res["total_cost"])}</td>'
+            f'</tr>'
+        )
+
+    shop_items = sorted(agg_ah.values(), key=lambda x: -(x["copper"] * x["qty"]))
+    auct_str = auctionator_shopping_list(f"Muppets {att['name']} Missing Enchants", shop_items)
+    tsm_str = tsm_shopping_string(shop_items)
+    updated = (MARKET_META.get("updatedAt") or "")[:16].replace("T", " ") + " UTC"
+
+    chips_html = "".join(
+        f'<span class="reagent-chip">{it["qty"]}× {wh_item_link_html(it["itemId"], it["name"], rel_root)} {fmt_gold_html(it["copper"] * it["qty"])}</span>'
+        for it in shop_items
+    )
+
+    actions_html = ""
+    preview_html = ""
+    if auct_str:
+        auct_js = html.escape(json.dumps(auct_str), quote=True)
+        tsm_js = html.escape(json.dumps(tsm_str), quote=True)
+        actions_html = f"""
+        <div class="shop-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick='copyText({auct_js}, "Copied Missing Enchants Auctionator List for {html.escape(att["name"])}!")'>Copy Missing Enchants Auctionator List ({len(shop_items)} mats)</button>
+          <button type="button" class="btn btn-sm" onclick='copyText({tsm_js}, "Copied TSM Enchant Mats Search!")'>Copy TSM Search</button>
+        </div>"""
+        preview_html = f"""
+        <details style="margin-top:0.55rem;">
+          <summary style="cursor:pointer;font-size:0.78rem;color:var(--text-muted);font-weight:600;">Consolidated AH Reagent List &amp; Auctionator Import String</summary>
+          <div class="reagent-chips">{chips_html}</div>
+          <div class="shop-preview">{html.escape(auct_str)}</div>
+        </details>"""
+
+    return f"""
+    <section id="missing-enchants-shopping-list" class="shop-card enchant-card">
+      <div class="shop-head">
+        <div>
+          <h2 class="shop-title" style="margin:0;border:none;padding:0;">Missing &amp; Upgrade Enchants — Crafting Cost &amp; Auctionator List ({len(missing)} Slots)</h2>
+          <p class="shop-sub">Exact crafting reagents &amp; live Forever PvP US Alliance AH costs ({html.escape(updated)}) for <strong>{html.escape(att['name'])}</strong></p>
+        </div>
+        <div class="shop-total-box">
+          <div class="shop-total-pill" style="border-color:rgba(167,139,250,0.45);background:rgba(167,139,250,0.14);color:#ddd6fe;">Total Enchant Cost: {fmt_gold_html(grand_total)}</div>
+        </div>
+      </div>
+      {actions_html}
+      <div class="table-shell mobile-cards">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-sticky" style="text-align:left">Slot</th>
+                <th style="text-align:left">Equipped / Current</th>
+                <th class="col-wide" style="text-align:left">Recommended BiS Enchant</th>
+                <th class="col-wide" style="text-align:left">Reagents &amp; Source</th>
+                <th class="col-num" style="text-align:right">Est. Cost</th>
+              </tr>
+            </thead>
+            <tbody>{"".join(rows_html)}</tbody>
+          </table>
+        </div>
+      </div>
+      {preview_html}
+    </section>"""
+
+
+def render_consumables_hub_widget(rel_root=""):
+    """Injected at top of wiki/mechanics/consumables-and-enchants.html: Live All-28-Spec Directory + Enchant Costs."""
+    if not SPEC_CONSUMABLES:
+        return ""
+    updated = (MARKET_META.get("updatedAt") or "")[:16].replace("T", " ") + " UTC"
+    spec_rows = []
+    for slug in sorted(SPEC_CONSUMABLES):
+        d = compute_spec_consumables(slug)
+        if not d:
+            continue
+        sp = d["spec"]
+        col = CLASS_COLORS.get(sp["class"], "#f59e0b")
+        auct_js = html.escape(json.dumps(d["auct_str"]), quote=True)
+        flask_row = d["rows"][0] if d["rows"] else None
+        flask_html = wh_item_link_html(flask_row["best"]["itemId"], flask_row["best"]["name"], rel_root) if flask_row else "—"
+        oil_row = d["rows"][1] if len(d["rows"]) > 1 else None
+        oil_html = wh_item_link_html(oil_row["best"]["itemId"], oil_row["best"]["name"], rel_root) if oil_row else "—"
+        spec_rows.append(
+            f'<tr>'
+            f'<td class="col-sticky col-key" data-label="Spec"><a style="color:{col};font-weight:800;" href="../classes/{slug}.html#raid-consumables-shopping-list">{html.escape(sp["label"])}</a></td>'
+            f'<td data-label="Flask">{flask_html}</td>'
+            f'<td data-label="Oil / Stone">{oil_html}</td>'
+            f'<td class="col-num" data-label="2h Cost" style="text-align:right">{fmt_gold_html(d["core_total"])}</td>'
+            f'<td style="text-align:right" data-label="Shopping List"><button type="button" class="btn btn-xs btn-primary" onclick=\'copyText({auct_js}, "Copied {html.escape(sp["label"])} Auctionator List!")\'>Copy Auctionator</button></td>'
+            f'</tr>'
+        )
+
+    # Top Endgame Enchants Live Crafting Cost Table
+    KEY_ENCHANTS = [
+        ("2H Weapon", "Enchant 2H Weapon - Spellblasting (+65 SP)", {"recipeSpellId": 1219580}),
+        ("Weapon", "Enchant Weapon - Crusader", {"recipeSpellId": 20034}),
+        ("Weapon", "Enchant Weapon - Insight (Healer)", {"recipeSpellId": 1248757}),
+        ("Weapon", "Enchant Weapon - Revelation (Caster)", {"recipeSpellId": 1248805}),
+        ("2H Weapon", "Enchant 2H Weapon - Superior Impact (+9 Dmg, Feral)", {"recipeSpellId": 20030}),
+        ("2H Weapon", "Enchant 2H Weapon - Agility (+25 Agi)", {"recipeSpellId": 27837}),
+        ("1H Weapon", "Enchant Weapon - Spell Power (+30 SP)", {"recipeSpellId": 22749}),
+        ("Off-Hand", "Enchant Off-Hand - Wisdom (+6 Int, +5 Spi)", {"recipeSpellId": 1219579}),
+        ("Head / Legs", "Arcanum of Focus (+8 SP)", {"manualKey": "arcanum_focus"}),
+        ("Head / Legs", "Arcanum of Rapidity (+1% Haste)", {"manualKey": "arcanum_rapidity"}),
+        ("Head / Legs", "Lesser Arcanum of Voracity (+8 Agi/Str/Spi)", {"manualKey": "arcanum_voracity_agi"}),
+        ("Neck", "Enchant Necklace - Spell Power (+6 SP)", {"recipeSpellId": 1249057}),
+        ("Neck", "Enchant Necklace - Agility (+5 Agi)", {"recipeSpellId": 1249059}),
+        ("Neck", "Enchant Necklace - Strength (+5 Str)", {"recipeSpellId": 1249019}),
+        ("Neck", "Enchant Necklace - Healing Power (+11 Heal)", {"recipeSpellId": 1249058}),
+        ("Back", "Enchant Cloak - Agility (+5 Agi)", {"recipeSpellId": 1219587}),
+        ("Back", "Enchant Cloak - Greater Resistance (+5 All)", {"recipeSpellId": 20014}),
+        ("Chest / Armor", "Enchant Chest - Greater Stats (+4 All Stats)", {"recipeSpellId": 20025}),
+        ("Chest / Armor", "Mystic Rugged Armor Kit (+6 SP, +40 Armor)", {"buyItemId": 252487}),
+        ("Chest / Armor", "Forceful Rugged Armor Kit (+10 AP, +40 Armor)", {"buyItemId": 252488}),
+        ("Chest / Armor", "Wild Leather Armor Kit (+4 Def, +10 Stam)", {"buyItemId": 279258}),
+        ("Wrist", "Enchant Bracer - Greater Spellpower (+16 SP)", {"recipeSpellId": 1220624}),
+        ("Wrist", "Enchant Bracer - Superior Agility (+9 Agi)", {"recipeSpellId": 1248599}),
+        ("Wrist", "Enchant Bracer - Superior Strength (+9 Str)", {"recipeSpellId": 20010}),
+        ("Wrist", "Enchant Bracer - Healing Power (+24 Heal)", {"recipeSpellId": 23802}),
+        ("Hands", "Enchant Gloves - Greater Agility (+10 Agi)", {"recipeSpellId": 20012}),
+        ("Hands", "Enchant Gloves - Greater Strength (+10 Str)", {"recipeSpellId": 20013}),
+        ("Hands", "Enchant Gloves - Minor Haste (+1% Haste)", {"recipeSpellId": 13948}),
+        ("Hands", "Enchant Gloves - Holy Power (+20 Holy SP)", {"recipeSpellId": 1213622}),
+        ("Hands", "Enchant Gloves - Arcane Power (+20 Arcane SP)", {"recipeSpellId": 1213626}),
+        ("Feet", "Enchant Boots - Speed (+8% Run Speed)", {"recipeSpellId": 1328948}),
+        ("Feet", "Enchant Boots - Greater Agility (+7 Agi)", {"recipeSpellId": 20023}),
+        ("Shield", "Thorium Shield Spike", {"buyItemId": 12645}),
+        ("Ranged", "SAF-T Ultra Precision Scope (+2% Crit)", {"buyItemId": 279272}),
+    ]
+    ench_rows = []
+    for slot, name, spec_e in KEY_ENCHANTS:
+        entry = {"slot": slot, "rec": name, **spec_e}
+        res = resolve_enchant_cost(entry)
+        link = (
+            wh_item_link_html(res["link_id"], name, rel_root)
+            if res["link_kind"] == "item"
+            else wh_spell_link_html(res["link_id"], name, rel_root, fallback_icon=res["icon"])
+        )
+        shop_items = [mr for mr in res["mat_rows"] if not mr.get("bop") and mr["copper"] > 0]
+        auct_str = auctionator_shopping_list(f"Muppets {name[:32]}", shop_items)
+        auct_btn = (
+            f'<button type="button" class="btn btn-xs" onclick=\'copyText({html.escape(json.dumps(auct_str), quote=True)}, "Copied Auctionator mats for {html.escape(name)}!")\'>Copy Mats</button>'
+            if auct_str
+            else "—"
+        )
+        mats_lbl = ", ".join(f'{mr["qty"]}× {mr["name"]}' for mr in res["mat_rows"])
+        if res["vendor_copper"]:
+            mats_lbl += f' + {fmt_gold_plain(res["vendor_copper"])}'
+        ench_rows.append(
+            f'<tr>'
+            f'<td class="col-sticky col-key" data-label="Slot">{html.escape(slot)}</td>'
+            f'<td class="col-wide" data-label="Enchant">{link}</td>'
+            f'<td class="col-wide" data-label="Materials" style="font-size:0.78rem;color:var(--text-muted);">{html.escape(mats_lbl)}</td>'
+            f'<td class="col-num" data-label="Craft Cost" style="text-align:right">{fmt_gold_html(res["total_cost"])}</td>'
+            f'<td style="text-align:right" data-label="Auctionator">{auct_btn}</td>'
+            f'</tr>'
+        )
+
+    return f"""
+    <section id="live-spec-shopping-hub" class="shop-card">
+      <div class="shop-head">
+        <div>
+          <h2 class="shop-title" style="margin:0;border:none;padding:0;">Live Forever PvP US (Alliance) — Spec-by-Spec Auctionator Shopping Lists</h2>
+          <p class="shop-sub">TSM Public Data snapshot ({html.escape(updated)} · {MARKET_META.get('count', 0):,} live AH items) · Includes Engineering items &amp; auto-selects cheapest equivalent buffs per slot</p>
+        </div>
+      </div>
+      <div class="table-shell mobile-cards">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-sticky" style="text-align:left">Spec (Click for Full Breakdown)</th>
+                <th style="text-align:left">Flask</th>
+                <th style="text-align:left">Weapon Oil / Stone</th>
+                <th class="col-num" style="text-align:right">2h Core Cost</th>
+                <th style="text-align:right">1-Click Import</th>
+              </tr>
+            </thead>
+            <tbody>{"".join(spec_rows)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section id="live-enchant-crafting-costs" class="shop-card enchant-card">
+      <div class="shop-head">
+        <div>
+          <h2 class="shop-title" style="margin:0;border:none;padding:0;">Endgame Enchant Crafting Costs &amp; Auctionator Mats (Forever US PvP Alliance)</h2>
+          <p class="shop-sub">Live reagent crafting cost vs. direct AH buyout (Armor Kits / Scopes / Spikes) — click <strong>Copy Mats</strong> to import reagents straight into Auctionator</p>
+        </div>
+      </div>
+      <div class="table-shell mobile-cards">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-sticky" style="text-align:left">Slot</th>
+                <th class="col-wide" style="text-align:left">Endgame Enchant</th>
+                <th class="col-wide" style="text-align:left">Materials</th>
+                <th class="col-num" style="text-align:right">Live Cost</th>
+                <th style="text-align:right">Auctionator</th>
+              </tr>
+            </thead>
+            <tbody>{"".join(ench_rows)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>"""
+
+
+def collect_entity_ids():
+    """Scan markdown sources once to classify bare [ID] references cleanly into Wowhead items vs spells."""
+    KNOWN_ITEM_IDS.clear()
+    KNOWN_SPELL_IDS.clear()
+    KNOWN_ENCH_IDS.clear()
+    for base in (WIKI_DIR, RAIDS_DIR):
+        if not base.exists():
+            continue
+        for p in base.rglob("*.md"):
+            if "raw" in p.parts:
+                continue
+            txt = p.read_text(encoding="utf-8", errors="ignore")
+            for m in re.finditer(r"\bitem=(\d+)", txt):
+                KNOWN_ITEM_IDS.add(int(m.group(1)))
+            for m in re.finditer(r"\b(?:sp|spell)=(\d+)", txt):
+                KNOWN_SPELL_IDS.add(int(m.group(1)))
+            for m in re.finditer(r"\b(?:ench|enchId|eff|temp)=(\d+)", txt, re.IGNORECASE):
+                KNOWN_ENCH_IDS.add(int(m.group(1)))
+
+
+def wh_url(kind, eid, label=""):
+    sl = slugify(label) if label else ""
+    return f"https://www.wowhead.com/forever/{kind}={eid}/{sl}" if sl else f"https://www.wowhead.com/forever/{kind}={eid}"
+
+
+# Bracket/paren payload containing only ID specs (e.g. "item=250955 / sp=1252559", "ench=2544 / sp=22843", "sp=1305105/1302989", "270276")
+_ID_TOK = r"(?:(?:buff|proc|rank)\s+)?(?:(?:item|sp|spell|ench|enchId|eff|temp)=\d{1,7}|\d{4,7}(?:/\d{4,7})*)"
+_ID_SPEC = rf"{_ID_TOK}(?:\s*[/,;+]\s*{_ID_TOK})*"
+_PURE_ID_RE = re.compile(rf"^{_ID_SPEC}$", re.IGNORECASE)
+_BRACKET_ID_RE = re.compile(rf"\[({_ID_SPEC})\]", re.IGNORECASE)
+_DBC_ONLY_RE = re.compile(r"\b(?:ench|enchId|eff|temp)=\d+", re.IGNORECASE)
+
+
+def _pick_entity_id(spec):
+    """Resolve an ID spec string to one canonical (wowhead_kind, id), or None if DBC-only/synthetic."""
+    m_item = re.search(r"\bitem=(\d{2,7})\b", spec, re.IGNORECASE)
+    if m_item:
+        return ("item", int(m_item.group(1)))
+    m_sp = re.search(r"\b(?:sp|spell)=(\d{2,7})\b", spec, re.IGNORECASE)
+    if m_sp:
+        eid = int(m_sp.group(1))
+        # Also check if a bare known item ID sits alongside sp= (e.g., "13444 / sp=17531")
+        for mb in re.finditer(r"(?<![=\d])(\d{4,7})(?!\d)", spec):
+            bid = int(mb.group(1))
+            if bid in KNOWN_ITEM_IDS and bid not in KNOWN_SPELL_IDS:
+                return ("item", bid)
+        return ("spell", eid) if eid >= 10 else None
+    # Strip pure ench=/eff=/temp= specs without any item=/sp=
+    if _DBC_ONLY_RE.search(spec):
+        return None
+    m_bare = re.search(r"(?<![=\d])(\d{4,7})(?!\d)", spec)
+    if m_bare:
+        eid = int(m_bare.group(1))
+        if eid in KNOWN_ENCH_IDS and eid not in KNOWN_ITEM_IDS and eid not in KNOWN_SPELL_IDS:
+            return None
+        wh_k = "item" if (eid in KNOWN_ITEM_IDS and eid not in KNOWN_SPELL_IDS) else "spell"
+        return (wh_k, eid)
+    return None
+
+
+def linkify_wowhead(text):
+    """Turn [item=ID], [sp=ID], (`item=ID`), `sp=ID`, and Name [ID] into clean Wowhead Forever hyperlinks."""
+    stashed = []
+
+    def stash(val):
+        stashed.append(val)
+        return f"\x01WH{len(stashed) - 1}\x01"
+
+    def mk_link(name, spec_or_kind, eid=None):
+        if eid is None:
+            picked = _pick_entity_id(spec_or_kind)
+            if not picked:
+                return name.strip()
+            wh_k, eid = picked
+        else:
+            if eid < 10:
+                return name.strip()
+            k = (spec_or_kind or "").lower()
+            wh_k = "item" if (k == "item" or (not k and eid in KNOWN_ITEM_IDS and eid not in KNOWN_SPELL_IDS)) else "spell"
+        clean_name = name.strip()
+        if not clean_name or re.match(r"^(?:sp|spell|item|id)=?$", clean_name, re.I):
+            return stash(f"[Wowhead ↗]({wh_url(wh_k, eid)})")
+        return stash(f"[{clean_name}]({wh_url(wh_k, eid, clean_name)})")
+
+    # 0. Protect already-existing Markdown links `[label](url)` from being modified
+    text = re.sub(r"\[[^\]]+\]\([^)]+\)", lambda m: stash(m.group(0)), text)
+
+    # 1. Handle `` `Name` (`item|sp=ID`, ...) `` BEFORE backtick stashing
+    def repl_bt_paren(m):
+        name, kind, eid, rest = m.group(1), m.group(2), int(m.group(3)), m.group(4)
+        if _PURE_ID_RE.fullmatch(name.strip()):
+            out = mk_link("", name)
+        elif kind.lower() not in ("ench", "enchid", "eff", "temp"):
+            out = mk_link(name, kind, eid)
+        else:
+            out = stash(f"`{name}`")
+        rest_clean = re.sub(r"^\s*[,;/]\s*", "", rest).strip()
+        return f"{out} ({rest_clean})" if rest_clean else out
+
+    text = re.sub(
+        r"`([^`\n\[\]]{2,56}?)`\s*\(\s*`?(item|sp|spell|ench|enchId|eff|temp)=(\d{1,7})`?([^)\n]*)\)",
+        repl_bt_paren,
+        text,
+        flags=re.IGNORECASE,
+    )
+
+    # 2. Process EVERY backtick span once & stash so no regex ever injects Markdown links inside <code>!
+    def process_backtick(m):
+        inner = m.group(1)
+        # Leave standalone bare ID tags like `item=2243` / `sp=11551` / `temp=2627` for outer name/paren rules
+        if re.fullmatch(r"\s*(?:item|sp|spell|ench|enchId|eff|temp)=\d{1,7}\s*", inner, re.IGNORECASE):
+            return m.group(0)
+        # Pure named entity inside backticks: `Wizard Oil [item=20750 / sp=25121]` or `Arcanum [ench=2544 / sp=22843]`
+        m_ent = re.fullmatch(rf"([^`\n\[\]]{{2,64}}?)\s+\[({_ID_SPEC})\]", inner.strip(), re.IGNORECASE)
+        if m_ent:
+            name, spec = m_ent.group(1).strip(), m_ent.group(2)
+            picked = _pick_entity_id(spec)
+            if picked:
+                return mk_link(name, picked[0], picked[1])
+            return stash(f"`{name}`")
+        # Complex code/rotation span (e.g. `-2s Premed → 0.0s Garrote (Poised [sp=1328826])` or `+5 Agi ench=904`):
+        # strip embedded raw ID brackets & DBC ench/eff/temp tokens cleanly without injecting markdown links into <code>
+        cleaned = _BRACKET_ID_RE.sub("", inner)
+        cleaned = re.sub(r"\s*\b(?:ench|enchId|eff|temp)=\d+\b", "", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r"\s*\b(?:sp|spell|item)=[0-9]{1,7}\b", "", cleaned, flags=re.IGNORECASE)
+        cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
+        cleaned = re.sub(r"\s+([),;])", r"\1", cleaned)
+        return stash(f"`{cleaned}`") if cleaned else ""
+
+    text = re.sub(r"`([^`\n]+)`", process_backtick, text)
+
+    # 3. Strip DBC-only enchant/eff/temp/synthetic-0/1 parens & brackets outside code spans
+    text = re.sub(r"\s*\(\s*(?:`?(?:ench|enchId|eff|temp)=\d+|sp=[01]`?[\s,/]*)+\)", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\(\s*`?(?:ench|enchId|eff|temp)=\d+`?\s*,\s*", "(", text, flags=re.IGNORECASE)
+    text = re.sub(r",\s*`?(?:ench|enchId|eff|temp)=\d+`?", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s*`?(?:ench|enchId|eff|temp)=\d+`?", "", text, flags=re.IGNORECASE)
+
+    # Title-case proper noun phrase (1..6 words, allowing short connectors)
+    PROPER = r"(?:[A-Z][A-Za-z0-9'\-:]*(?:\s+(?:of|the|in|to|and|for|on|with|by|from|vs\.?|[A-Z][A-Za-z0-9'\-:]*)){0,5})"
+
+    def repl_wrapped_paren(m):
+        pre, name, post, kind, eid, rest = m.group(1), m.group(2), m.group(3), m.group(4), int(m.group(5)), m.group(6)
+        out = f"{pre}{mk_link(name, kind, eid)}{post}"
+        rest_clean = re.sub(r"^\s*[,;/]\s*", "", rest).strip()
+        return f"{out} ({rest_clean})" if rest_clean else out
+
+    # 4. `**Name** (`item=ID`, ...)` and `Proper Name (`item=ID`, ...)`
+    text = re.sub(
+        r"(\*\*)([^*\n\[\]\x01]{2,56}?)(\*\*)\s*\(\s*`?(item|sp|spell)=(\d{1,7})`?([^)\n]*)\)",
+        repl_wrapped_paren,
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        rf"()({PROPER})()\s*\(\s*`?(item|sp|spell)=(\d{{1,7}})`?([^)\n]*)\)",
+        repl_wrapped_paren,
+        text,
+    )
+
+    # 5. Inline space-separated backtick tag: `**Name** `item=2243`` or `Hand of Edward `item=2243``
+    text = re.sub(
+        r"(\*\*)([^*\n\[\]\x01]{2,56}?)(\*\*)\s+`(item|sp|spell)=(\d{1,7})`",
+        lambda m: f"{m.group(1)}{mk_link(m.group(2), m.group(4), int(m.group(5)))}{m.group(3)}",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        rf"({PROPER})\s+`(item|sp|spell)=(\d{{1,7}})`",
+        lambda m: mk_link(m.group(1), m.group(2), int(m.group(3))),
+        text,
+    )
+
+    # 6. Bracketed ID specs after bold/proper name: `**Name** [ID_SPEC]` or `Name [ID_SPEC]`
+    text = re.sub(
+        rf"(\*\*)([^*\n\[\]\x01]{{2,56}}?)(\*\*)\s+\[({_ID_SPEC})\]",
+        lambda m: f"{m.group(1)}{mk_link(m.group(2), m.group(4))}{m.group(3)}",
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        rf"({PROPER})\s+\[({_ID_SPEC})\]",
+        lambda m: mk_link(m.group(1), m.group(2)),
+        text,
+    )
+
+    # 7. Remaining standalone `[ID_SPEC]`, `(`item|sp=ID`)`, or `` `item|sp=ID` ``
+    text = re.sub(
+        rf"\s*\(\s*`?({_ID_SPEC})`?\s*\)",
+        lambda m: (f" ({mk_link('', m.group(1))})" if _pick_entity_id(m.group(1)) else ""),
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        rf"\s*\[({_ID_SPEC})\]",
+        lambda m: (f" {mk_link('', m.group(1))}" if _pick_entity_id(m.group(1)) else ""),
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        r"(?<!\w)`?(item|sp|spell)=(\d{1,7})`?",
+        lambda m: mk_link("", m.group(1), int(m.group(2))),
+        text,
+        flags=re.IGNORECASE,
+    )
+
+    # Unstash in reverse order (safe even if nested)
+    for idx in range(len(stashed) - 1, -1, -1):
+        text = text.replace(f"\x01WH{idx}\x01", stashed[idx])
+    return text
 ACTION_HEADING_RE = re.compile(r"(priority\s+(fixes|action\s+plan)|coaching\s+tips|top\s+\d*\s*fixes|action\s+plan)", re.IGNORECASE)
 WIDE_HDR_RE = re.compile(r"(headline|verdict|forensic|leak|cause|note|summary|fix|driver|rule|recap|sequence|proof|detail|upgrade|finding|why|takeaway)", re.IGNORECASE)
 CODE_HDR_RE = re.compile(r"^(fight|#|seg|rank|pull|id)$", re.IGNORECASE)
@@ -161,16 +989,18 @@ def slugify(text):
 
 
 def plain_md(text):
-    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    s = linkify_wowhead(text)
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
     s = re.sub(r"`([^`]+)`", r"\1", s)
-    s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"\1", s)
     s = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", s)
     s = re.sub(r"<[^>]+>", "", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
 def render_inline(text):
-    """Render inline Markdown (`code`, **bold**, *italic*, [link](url)) safely."""
+    """Render inline Markdown (`code`, **bold**, *italic*, [link](url)) safely with Wowhead Forever auto-links."""
+    text = linkify_wowhead(text)
     codes = []
 
     def stash_code(m):
@@ -183,10 +1013,15 @@ def render_inline(text):
     def repl_link(m):
         lbl, href = m.group(1), html.unescape(m.group(2))
         ext = ' target="_blank" rel="noopener"' if href.startswith(("http://", "https://")) else ""
+        m_wh = re.match(r"^https://www\.wowhead\.com/forever/(item|spell)=(\d+)", href)
+        if m_wh:
+            ic = icon_img_html(m_wh.group(1), m_wh.group(2), CURRENT_REL_ROOT)
+            if ic:
+                return f'<a class="wh-link" href="{html.escape(href, quote=True)}"{ext}>{ic}{lbl}</a>'
         return f'<a href="{html.escape(href, quote=True)}"{ext}>{lbl}</a>'
 
     text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", repl_link, text)
-    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", text)
 
     for idx, c in enumerate(codes):
@@ -390,7 +1225,8 @@ def md_to_html(md_text, strip_leading_h1=False, strip_leading_wiki_quote=False):
                 has_mermaid = True
                 out.append(f'<pre class="mermaid">{html.escape(body)}</pre>')
             else:
-                out.append(f"<pre><code>{html.escape(body)}</code></pre>")
+                clean_body = _BRACKET_ID_RE.sub("", body)
+                out.append(f"<pre><code>{html.escape(clean_body)}</code></pre>")
             seen_first_block = True
             continue
 
@@ -585,6 +1421,8 @@ def page_shell(title, description, rel_root, breadcrumbs_html, body_html, theme_
   <meta name="theme-color" content="{html.escape(theme_color, quote=True)}"/>
   <link rel="icon" href="{FAVICON_DATA_URI}"/>
   <link rel="stylesheet" href="{rel_root}assets/style.css"/>
+  <script>const whTooltips = {{colorLinks: false, iconizeLinks: false, renameLinks: false}};</script>
+  <script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -752,6 +1590,8 @@ def build_pace_widget(sc):
 
 
 def build_raid_pages(raid):
+    global CURRENT_REL_ROOT
+    CURRENT_REL_ROOT = "../../"
     rid = raid["id"]
     out_dir = DOCS_DIR / "raids" / rid
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -843,7 +1683,7 @@ def build_raid_pages(raid):
             </div>
           </div>
           {hm_html}
-          {f'<p class="raider-headline">{html.escape(att["headline"])}</p>' if att.get("headline") else ""}
+          {f'<p class="raider-headline">{render_inline(att["headline"])}</p>' if att.get("headline") else ""}
           {actions_html}
         </article>""")
 
@@ -920,7 +1760,7 @@ def build_raid_pages(raid):
         if att:
             col = CLASS_COLORS.get(att["class"], "#f59e0b")
             pg_title = f"{att['name']} ({att['spec']} {att['class']}) — {raid['zone']} ({raid['date']})"
-            pg_desc = f"{att['boss_val']} Boss {att['metric']} (avg {att['avg_parse']}%, best {att.get('best_parse', att['avg_parse'])}%) · {att.get('headline', '')}"
+            pg_desc = f"{att['boss_val']} Boss {att['metric']} (avg {att['avg_parse']}%, best {att.get('best_parse', att['avg_parse'])}%) · {plain_md(att.get('headline', ''))}"
             share_url = f"{SITE_BASE}/raids/{rid}/{rep_slug}.html"
 
             hm_cells = []
@@ -937,12 +1777,18 @@ def build_raid_pages(raid):
 
             spec_slug = SPEC_BRAIN_SLUGS.get((att["class"], att.get("spec", "")))
             wiki_links = []
+            consumes_deep_href = "../../wiki/mechanics/consumables-and-enchants.html"
             if spec_slug:
                 wiki_links.append(f'<a href="../../wiki/classes/{spec_slug}.html">{html.escape(att["spec"])} {html.escape(att["class"])} Wiki</a>')
+                consumes_deep_href = f"../../wiki/classes/{spec_slug}.html#raid-consumables-shopping-list"
+            wiki_links.append(f'<a href="{consumes_deep_href}"><strong>Consumables &amp; Auctionator List</strong></a>')
             wiki_links.append('<a href="../../wiki/apls/README.html">Sim APLs</a>')
             if zone_wiki:
                 wiki_links.append(f'<a href="../../wiki/bosses/{zone_wiki[0]}.html">{html.escape(zone_wiki[1])}</a>')
-            wiki_links.append('<a href="../../wiki/mechanics/consumables-and-enchants.html">Consumables &amp; Enchants</a>')
+
+            missing_ench_html = render_missing_enchants_widget(att, "../../")
+            if missing_ench_html:
+                toc.insert(0, (2, "missing-enchants-shopping-list", f"Missing Enchants ({len(att.get('missing_enchants', []))}) & Costs"))
 
             dm_card = ""
             if att.get("discord_dm"):
@@ -963,6 +1809,11 @@ def build_raid_pages(raid):
                   <div class="dm-preview">{html.escape(full_dm)}</div>
                 </details>"""
 
+            ench_jump_btn = (
+                f'<a class="btn btn-sm" href="#missing-enchants-shopping-list">Missing Enchants ({len(att.get("missing_enchants", []))}) ↓</a>'
+                if missing_ench_html
+                else ""
+            )
             header_banner = f"""
             <section class="raider-card raider-hero" style="--cls-color:{col};margin-bottom:1rem;">
               <div class="raider-top">
@@ -985,11 +1836,16 @@ def build_raid_pages(raid):
                 <div class="r-stat"><span class="k">Deaths</span><span class="v">{att.get('deaths', 0)}</span></div>
               </div>
               {hm_strip}
-              <div class="hero-footer-links">
+              <div class="hero-footer-links hero-cta-row">
                 <div class="wiki-mini-links"><span>References:</span> {' · '.join(wiki_links)}</div>
+                <div class="btn-row">
+                  <a class="btn btn-primary btn-sm" href="{consumes_deep_href}">Raid Consumables &amp; Auctionator List →</a>
+                  {ench_jump_btn}
+                </div>
               </div>
             </section>
-            {dm_card}"""
+            {dm_card}
+            {missing_ench_html}"""
         else:
             col = "#f59e0b"
             first_h1 = next((l.lstrip("# ").strip() for l in md_raw.splitlines() if l.startswith("# ")), rep_slug)
@@ -1039,6 +1895,8 @@ def build_raid_pages(raid):
 
 
 def build_index(raids):
+    global CURRENT_REL_ROOT
+    CURRENT_REL_ROOT = "./"
     att_counts = {}
     for r in raids:
         for a in r.get("attendees", []):
@@ -1262,6 +2120,8 @@ def rewrite_wiki_links(md_text):
         path = parts[0]
         frag = f"#{parts[1]}" if len(parts) > 1 else ""
         if path.endswith(".md"):
+            if "/raw/" in f"/{path}":
+                return lbl
             path = path[:-3] + ".html"
         elif re.match(r"^(?:\./|\.\./)*apls/[^/]+/?$", path):
             prefix = path.split("apls/")[0]
@@ -1415,6 +2275,7 @@ def build_wiki_pages():
             (f"{rel_wiki}mechanics/consumables-and-enchants.html", "Consumables & Enchants", "#34d399"),
             (f"{rel_wiki}bosses/hyjal-summit.html", "Hyjal Meta", "#f87171"),
             (f"{rel_wiki}bosses/barrow-deeps.html", "Barrow Deeps Meta", "#c084fc"),
+            (f"{rel_wiki}bosses/onyxia.html", "Onyxia", "#fb923c"),
             (f"{rel_wiki}{meta_rel}", "Weekly Meta", "#fbbf24"),
             (f"{rel_wiki}apls/README.html", "52 Sim APLs", "#38bdf8"),
         ]
@@ -1426,9 +2287,22 @@ def build_wiki_pages():
         out_html = out_wiki / rel.with_suffix(".html")
         out_html.parent.mkdir(parents=True, exist_ok=True)
 
+        global CURRENT_REL_ROOT
+        CURRENT_REL_ROOT = rel_root
         raw_md = rewrite_wiki_links(md_path.read_text(encoding="utf-8"))
         rendered, toc, has_mermaid, has_details = md_to_html(raw_md)
         first_h1 = next((l.lstrip("# ").strip() for l in raw_md.splitlines() if l.startswith("# ")), rel.stem)
+
+        # Inject Spec-by-Spec Live Consumables & Auctionator Shopping List on every spec brain page!
+        if rel.parts[0] == "classes" and rel.stem in SPEC_CONSUMABLES:
+            shop_widget = render_spec_consumables_widget(rel.stem, rel_root)
+            rendered = shop_widget + rendered
+            toc.insert(0, (2, "raid-consumables-shopping-list", "Consumables & Auctionator List"))
+        elif cur_rel == "mechanics/consumables-and-enchants.html":
+            hub_widget = render_consumables_hub_widget(rel_root)
+            rendered = hub_widget + rendered
+            toc.insert(0, (2, "live-enchant-crafting-costs", "Live Enchant Crafting Costs"))
+            toc.insert(0, (2, "live-spec-shopping-hub", "All 28 Specs Shopping Lists"))
 
         cls_key = rel.stem.split("-", 1)[0].title() if rel.parts[0] == "classes" else ""
         col = CLASS_COLORS.get(cls_key, "#f59e0b")
@@ -1472,6 +2346,8 @@ def build_wiki_pages():
 
 
 def build_all():
+    collect_entity_ids()
+    load_market_data()
     if DOCS_DIR.exists():
         shutil.rmtree(DOCS_DIR)
     DOCS_DIR.mkdir(parents=True)
@@ -1498,12 +2374,26 @@ def run_self_checks(raids):
         assert "&amp;amp;" not in txt and "&amp;#x27;" not in txt and "&amp;gt;" not in txt, f"Double-escaped HTML entity in {hf}"
         assert 'data-label=""' not in txt, f"Empty mobile data-label in {hf}"
         assert "UI/tool spoilers" not in txt, f"Internal phrasing leaked in {hf}"
+        no_dm = re.sub(r'<(?:div|pre) class="dm-preview"[^>]*>.*?</(?:div|pre)>', "", txt, flags=re.S)
+        assert "[Wowhead" not in no_dm, f"Broken nested Wowhead markdown in {hf}"
+        assert "forever/[" not in no_dm, f"Broken nested Wowhead URL in {hf}"
+        no_attrs = re.sub(r'(?:href|onclick)=(?:"[^"]*"|\'[^\']*\')', "", no_dm)
+        m_raw = re.search(r"\b(?:item|sp|spell|ench|enchId|eff|temp)=\d+", no_attrs)
+        assert not m_raw, f"Raw ID '{m_raw.group(0)}' leaked into visible HTML in {hf}"
         m_forb = FORBIDDEN_RE.search(txt)
         assert not m_forb, f"Forbidden term '{m_forb.group(0)}' found in {hf}"
         assert 'property="og:title"' in txt, f"Missing OpenGraph meta in {hf}"
         for m in re.finditer(r'href="(\.[^"#?]+\.html)', txt):
             target = (hf.parent / m.group(1)).resolve()
             assert target.exists(), f"Broken relative link {m.group(1)} in {hf} -> {target}"
+        for m in re.finditer(r'src="([^"]+assets/icons/[^"]+\.jpg)"', txt):
+            target = (hf.parent / m.group(1)).resolve()
+            assert target.exists(), f"Broken local WoW icon {m.group(1)} in {hf} -> {target}"
+
+    for slug in SPEC_CONSUMABLES:
+        sp_html = (DOCS_DIR / "wiki" / "classes" / f"{slug}.html").read_text(encoding="utf-8")
+        assert 'id="raid-consumables-shopping-list"' in sp_html, f"Missing consumables shopping list on {slug}"
+        assert "Copy Auctionator Shopping List" in sp_html, f"Missing Auctionator copy button on {slug}"
 
     for r in raids:
         rid = r["id"]
